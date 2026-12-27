@@ -1,0 +1,99 @@
+import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import type { FieldDefinition, SchemeDefinition, SupportedLanguage } from '@gsa/shared';
+import { AdminDashboard } from './components/admin/AdminDashboard.tsx';
+import { AssistantWorkspace } from './components/assistant/AssistantWorkspace.tsx';
+import { SchemeExplorer } from './components/explorer/SchemeExplorer.tsx';
+import { Navbar, type ActiveTab } from './components/layout/Navbar.tsx';
+import { fetchFieldSchema, fetchHealth, fetchSchemes } from './services/api.ts';
+
+export function App() {
+  const [activeTab, setActiveTab] = useState<ActiveTab>('assistant');
+  const [language, setLanguage] = useState<SupportedLanguage>('en');
+  const [awsMode, setAwsMode] = useState<'local' | 'aws'>('local');
+  const [fields, setFields] = useState<FieldDefinition[]>([]);
+  const [schemes, setSchemes] = useState<SchemeDefinition[]>([]);
+
+  const loadBootstrapData = useCallback(async () => {
+    try {
+      const [health, schemaFields, schemeList] = await Promise.all([
+        fetchHealth(),
+        fetchFieldSchema(),
+        fetchSchemes(),
+      ]);
+      setAwsMode(health.awsMode);
+      setFields(schemaFields);
+      setSchemes(schemeList);
+    } catch {
+      // Handled smoothly on individual user actions if API is warming up
+    }
+  }, []);
+
+  useEffect(() => {
+    loadBootstrapData();
+  }, [loadBootstrapData]);
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Navbar
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        language={language}
+        onSelectLanguage={setLanguage}
+        awsMode={awsMode}
+      />
+
+      <main className="flex-1">
+        <AnimatePresence mode="wait">
+          {activeTab === 'assistant' && (
+            <motion.div
+              key="assistant"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+            >
+              <AssistantWorkspace
+                language={language}
+                onLanguageDetected={setLanguage}
+                fieldDefinitions={fields}
+              />
+            </motion.div>
+          )}
+
+          {activeTab === 'explorer' && (
+            <motion.div
+              key="explorer"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+            >
+              <SchemeExplorer schemes={schemes} language={language} />
+            </motion.div>
+          )}
+
+          {activeTab === 'admin' && (
+            <motion.div
+              key="admin"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+            >
+              <AdminDashboard language={language} onSchemeAdded={loadBootstrapData} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+
+      <footer className="border-t border-civic-border bg-white/70 py-4 text-center text-xs text-civic-slate">
+        <div className="mx-auto max-w-7xl px-4">
+          SevaSetu Government Scheme Eligibility Assistant — Deterministic Official Rule Verification with Voice and Chat Support (EN / TE / HI)
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+export default App;

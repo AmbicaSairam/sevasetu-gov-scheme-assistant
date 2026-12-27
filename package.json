@@ -1,0 +1,26 @@
+{
+  "name": "gov-scheme-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Government Scheme Eligibility Assistant with Multilingual Voice and Chat Support (Central & Andhra Pradesh)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node infra/scripts/dev.mjs",
+    "dev:aws-local": "node infra/scripts/start-local-aws.mjs",
+    "seed:local": "node infra/scripts/seed-local-aws.mjs",
+    "dev:server": "npm run dev --workspace=@gsa/server",
+    "dev:client": "npm run dev --workspace=@gsa/client",
+    "build": "npm run build --workspace=@gsa/shared && npm run build --workspace=@gsa/server && npm run build --workspace=@gsa/client",
+    "typecheck": "npm run build --workspace=@gsa/shared && npm run typecheck --workspace=@gsa/server && npm run typecheck --workspace=@gsa/client",
+    "test:unit": "npm run test:unit --workspace=@gsa/server",
+    "test:integration": "npm run test:integration --workspace=@gsa/server",
+    "test:e2e": "npm run test:e2e --workspace=@gsa/client",
+    "test:all": "npm run test:unit && npm run test:integration && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

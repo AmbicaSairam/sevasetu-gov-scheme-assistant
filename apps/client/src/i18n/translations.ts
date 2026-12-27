@@ -1,0 +1,303 @@
+import type { SupportedLanguage } from '@gsa/shared';
+
+export interface UiStrings {
+  brandTitle: string;
+  brandSubtitle: string;
+  navAssistant: string;
+  navExplorer: string;
+  navAdmin: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  placeholder: string;
+  send: string;
+  speakPrompt: string;
+  recordingHint: string;
+  processingSpeech: string;
+  autoSpeakLabel: string;
+  playAudio: string;
+  stopAudio: string;
+  resetSession: string;
+  confirmHeading: string;
+  confirmYes: string;
+  confirmEdit: string;
+  saveCorrection: string;
+  profileTitle: string;
+  profileEmpty: string;
+  tabEligible: string;
+  tabNeedsInfo: string;
+  tabNotEligible: string;
+  emptyEligible: string;
+  emptyNeedsInfo: string;
+  emptyNotEligible: string;
+  docsTitle: string;
+  stepsTitle: string;
+  officeTitle: string;
+  rulesPassedTitle: string;
+  rulesFailedTitle: string;
+  howToQualify: string;
+  missingInfoNeeded: string;
+  officialSource: string;
+  lastChecked: string;
+  jurisdictionCentral: string;
+  jurisdictionAp: string;
+  jurisdictionTelangana: string;
+  starterTitle: string;
+  starters: Array<{ label: string; prompt: string }>;
+  explorerTitle: string;
+  explorerSubtitle: string;
+  searchPlaceholder: string;
+  allJurisdictions: string;
+  allCategories: string;
+  viewDetails: string;
+  close: string;
+  adminTitle: string;
+  adminSubtitle: string;
+  totalSessions: string;
+  totalTurns: string;
+  voiceTurns: string;
+  eligibleMatches: string;
+  topSchemesChart: string;
+  languageChart: string;
+  awsInfraTitle: string;
+  addSchemeTitle: string;
+}
+
+export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
+  en: {
+    brandTitle: 'SevaSetu',
+    brandSubtitle: 'Central, Andhra Pradesh & Telangana Scheme Assistant',
+    navAssistant: 'Eligibility Assistant',
+    navExplorer: 'Scheme Directory',
+    navAdmin: 'Analytics & Rules',
+    heroTitle: 'Find government schemes you qualify for, in your own language.',
+    heroSubtitle:
+      'Speak or type naturally in English, Telugu, or Hindi. Decisions are verified strictly against official Central, Andhra Pradesh, and Telangana rules.',
+    placeholder: 'Describe your situation (e.g., age, state, land, income, occupation)...',
+    send: 'Check Eligibility',
+    speakPrompt: 'Speak Now',
+    recordingHint: 'Listening... Tap to finish',
+    processingSpeech: 'Transcribing voice...',
+    autoSpeakLabel: 'Voice Replies',
+    playAudio: 'Listen',
+    stopAudio: 'Stop',
+    resetSession: 'New Check',
+    confirmHeading: 'Please confirm this detail',
+    confirmYes: 'Yes, correct',
+    confirmEdit: 'Correct value',
+    saveCorrection: 'Update',
+    profileTitle: 'Your Verified Details',
+    profileEmpty: 'Details you mention in voice or chat will appear here for live inspection and editing.',
+    tabEligible: 'Eligible',
+    tabNeedsInfo: 'Need More Info',
+    tabNotEligible: 'Not Eligible',
+    emptyEligible: 'Share a few more details in chat or voice to unlock matching eligible schemes.',
+    emptyNeedsInfo: 'All candidate schemes have been resolved.',
+    emptyNotEligible: 'No schemes ruled out yet.',
+    docsTitle: 'Documents to Carry',
+    stepsTitle: 'Steps to Apply',
+    officeTitle: 'Office & Portal to Visit',
+    rulesPassedTitle: 'Verified Rules Met',
+    rulesFailedTitle: 'Rule Not Met',
+    howToQualify: 'What would make you eligible',
+    missingInfoNeeded: 'Details still needed to confirm',
+    officialSource: 'Official Portal',
+    lastChecked: 'Rules verified on',
+    jurisdictionCentral: 'Central Govt',
+    jurisdictionAp: 'Andhra Pradesh',
+    jurisdictionTelangana: 'Telangana',
+    starterTitle: 'Try a real citizen scenario',
+    starters: [
+      {
+        label: '65yo AP Citizen Without Pension',
+        prompt: 'I am 65 years old, I live alone in Andhra Pradesh and I have no pension. I have a White Ration Card and rural monthly income Rs 6000 with 1 acre land.',
+      },
+      {
+        label: 'Telangana Farmer & Household',
+        prompt: 'I am a farmer in Telangana with 3 acres of land, White Ration Card, active LPG connection, and 150 units monthly electricity.',
+      },
+      {
+        label: 'AP / TG Engineering Student',
+        prompt: 'I am an engineering student in Telangana from BC category admitted via convener quota in urban Hyderabad with annual family income Rs 1.8 lakh.',
+      },
+      {
+        label: 'Senior Citizen 72 Years',
+        prompt: 'I am 72 years old and not covered by CGHS or ECHS. Which health cover can I get?',
+      },
+    ],
+    explorerTitle: 'Official Central, Andhra Pradesh & Telangana Scheme Directory',
+    explorerSubtitle: 'Browse verified rules, documents, application steps, and official government portals.',
+    searchPlaceholder: 'Search by scheme name, farmer, pension, scholarship, health...',
+    allJurisdictions: 'All Governments',
+    allCategories: 'All Categories',
+    viewDetails: 'Inspect Rules & Documents',
+    close: 'Close',
+    adminTitle: 'System Analytics & AWS Telemetry',
+    adminSubtitle: 'Live DynamoDB usage metrics, queried scheme trends, and rule dataset management.',
+    totalSessions: 'Citizen Sessions',
+    totalTurns: 'Queries Checked',
+    voiceTurns: 'Voice Queries',
+    eligibleMatches: 'Eligible Matches',
+    topSchemesChart: 'Most Queried Schemes',
+    languageChart: 'Language Distribution',
+    awsInfraTitle: 'AWS & Speech Service Stack',
+    addSchemeTitle: 'Add Data-Driven Scheme Rule (Zero Code Change)',
+  },
+  te: {
+    brandTitle: 'సేవాసేతు',
+    brandSubtitle: 'కేంద్ర, ఆంధ్రప్రదేశ్ & తెలంగాణ ప్రభుత్వ పథకాల సహాయకుడు',
+    navAssistant: 'అర్హత తనిఖీ',
+    navExplorer: 'పథకాల జాబితా',
+    navAdmin: 'విశ్లేషణ & నియమాలు',
+    heroTitle: 'మీకు అర్హత ఉన్న ప్రభుత్వ పథకాలను మీ స్వంత భాషలో తెలుసుకోండి.',
+    heroSubtitle:
+      'తెలుగు, ఇంగ్లీష్ లేదా హిందీలో మాట్లాడండి లేదా టైప్ చేయండి. అర్హత నిర్ణయాలు అధికారిక కేంద్ర, ఆంధ్రప్రదేశ్ మరియు తెలంగాణ నియమాల ప్రకారమే జరుగుతాయి.',
+    placeholder: 'మీ వయస్సు, రాష్ట్రం, భూమి, ఆదాయం లేదా వృత్తిని ఇక్కడ తెలపండి...',
+    send: 'అర్హత తనిఖీ చేయండి',
+    speakPrompt: 'మాట్లాడండి',
+    recordingHint: 'వింటున్నాను... ఆపడానికి నొక్కండి',
+    processingSpeech: 'మీ మాటలను మారుస్తున్నాము...',
+    autoSpeakLabel: 'వాయిస్ సమాధానం',
+    playAudio: 'వినండి',
+    stopAudio: 'ఆపండి',
+    resetSession: 'కొత్త తనిఖీ',
+    confirmHeading: 'దయచేసి ఈ వివరాలను నిర్ధారించండి',
+    confirmYes: 'అవును, సరైనదే',
+    confirmEdit: 'సవరించండి',
+    saveCorrection: 'నవీకరించు',
+    profileTitle: 'మీ నమోదిత వివరాలు',
+    profileEmpty: 'మీరు వాయిస్ లేదా చాట్ ద్వారా చెప్పే వివరాలు ఇక్కడ కనిపిస్తాయి.',
+    tabEligible: 'అర్హులైనవి',
+    tabNeedsInfo: 'మరింత సమాచారం కావాలి',
+    tabNotEligible: 'అర్హత లేనివి',
+    emptyEligible: 'మీకు అర్హత ఉన్న పథకాలను చూడటానికి దయచేసి మరికొన్ని వివరాలు తెలపండి.',
+    emptyNeedsInfo: 'ప్రస్తుతం అదనపు సమాచారం అవసరం ఉన్న పథకాలు లేవు.',
+    emptyNotEligible: 'ఇప్పటివరకు ఏ పథకమూ తిరస్కరించబడలేదు.',
+    docsTitle: 'తీసుకెళ్ళవలసిన పత్రాలు',
+    stepsTitle: 'దరఖాస్తు విధానం',
+    officeTitle: 'సంప్రదించాల్సిన కార్యాలయం & పోర్టల్',
+    rulesPassedTitle: 'సరిపోయిన నియమాలు',
+    rulesFailedTitle: 'సరిపోని నియమం',
+    howToQualify: 'అర్హత పొందడానికి ఏమి అవసరం',
+    missingInfoNeeded: 'నిర్ధారించడానికి కావాల్సిన వివరాలు',
+    officialSource: 'అధికారిక వెబ్‌సైట్',
+    lastChecked: 'చివరిగా తనిఖీ చేసిన తేదీ',
+    jurisdictionCentral: 'కేంద్ర ప్రభుత్వం',
+    jurisdictionAp: 'ఆంధ్రప్రదేశ్',
+    jurisdictionTelangana: 'తెలంగాణ',
+    starterTitle: 'ఒక ఉదాహరణను ప్రయత్నించండి',
+    starters: [
+      {
+        label: '65 ఏళ్ళ వృద్ధులు (ఆంధ్రప్రదేశ్)',
+        prompt: 'నా వయస్సు 65 సంవత్సరాలు, నేను ఆంధ్రప్రదేశ్‌లో ఒంటరిగా ఉంటున్నాను, పింఛను లేదు. నాకు తెల్ల రేషన్ కార్డు ఉంది మరియు నెల ఆదాయం రూ. 6000.',
+      },
+      {
+        label: 'తెలంగాణ రైతు & గృహజ్యోతి',
+        prompt: 'నేను తెలంగాణ రైతును, నాకు 3 ఎకరాల భూమి ఉంది, తెల్ల రేషన్ కార్డు, గ్యాస్ కనెక్షన్ మరియు నెల కరెంట్ 150 యూనిట్లు.',
+      },
+      {
+        label: 'ఇంజనీరింగ్ విద్యార్థి',
+        prompt: 'నేను ఆంధ్రప్రదేశ్ లో బీసీ వర్గానికి చెందిన బీటెక్ విద్యార్థిని, కన్వీనర్ కోటాలో చదువుతున్నాను, వార్షిక ఆదాయం రూ. 1.8 లక్షలు.',
+      },
+      {
+        label: '72 ఏళ్ళ సీనియర్ సిటిజన్',
+        prompt: 'నా వయస్సు 72 సంవత్సరాలు. నాకు ఏ ఆరోగ్య బీమా పథకం లభిస్తుంది?',
+      },
+    ],
+    explorerTitle: 'అధికారిక కేంద్ర, ఆంధ్రప్రదేశ్ & తెలంగాణ పథకాల డైరెక్టరీ',
+    explorerSubtitle: 'అర్హత నియమాలు, అవసరమైన పత్రాలు మరియు దరఖాస్తు వివరాలను చూడండి.',
+    searchPlaceholder: 'పథకం పేరు, రైతు, పింఛన్, స్కాలర్‌షిప్, ఆరోగ్యం...',
+    allJurisdictions: 'అన్ని ప్రభుత్వాలు',
+    allCategories: 'అన్ని విభాగాలు',
+    viewDetails: 'నియమాలు & పత్రాలు చూడండి',
+    close: 'మూసివేయండి',
+    adminTitle: 'సిస్టమ్ విశ్లేషణ & AWS డేటా',
+    adminSubtitle: 'DynamoDB వినియోగ గణాంకాలు, ఎక్కువగా అడిగిన పథకాలు మరియు నియమాల నిర్వహణ.',
+    totalSessions: 'మొత్తం సెషన్లు',
+    totalTurns: 'మొత్తం ప్రశ్నలు',
+    voiceTurns: 'వాయిస్ ప్రశ్నలు',
+    eligibleMatches: 'గుర్తించిన అర్హతలు',
+    topSchemesChart: 'ఎక్కువగా అడిగిన పథకాలు',
+    languageChart: 'భాషల వినియోగం',
+    awsInfraTitle: 'AWS & స్పీచ్ సేవల స్థితి',
+    addSchemeTitle: 'కొత్త పథకం నియమాన్ని డేటా ద్వారా జోడించండి',
+  },
+  hi: {
+    brandTitle: 'सेवासेतु',
+    brandSubtitle: 'केंद्रीय, आंध्र प्रदेश एवं तेलंगाना सरकारी योजना सहायक',
+    navAssistant: 'पात्रता जांच',
+    navExplorer: 'योजना निर्देशिका',
+    navAdmin: 'विश्लेषण एवं नियम',
+    heroTitle: 'अपनी भाषा में जानें कि आप किन सरकारी योजनाओं के पात्र हैं।',
+    heroSubtitle:
+      'अंग्रेजी, तेलुगु या हिंदी में बोलें या लिखें। पात्रता का निर्णय पूरी तरह से सत्यापित आधिकारिक नियमों पर आधारित है।',
+    placeholder: 'अपनी आयु, राज्य, भूमि, आय या व्यवसाय के बारे में लिखें...',
+    send: 'पात्रता जांचें',
+    speakPrompt: 'बोलें',
+    recordingHint: 'सुन रहा हूँ... समाप्त करने के लिए दबाएं',
+    processingSpeech: 'आवाज को पाठ में बदला जा रहा है...',
+    autoSpeakLabel: 'आवाज में उत्तर',
+    playAudio: 'सुनें',
+    stopAudio: 'रोकें',
+    resetSession: 'नई जांच',
+    confirmHeading: 'कृपया इस विवरण की पुष्टि करें',
+    confirmYes: 'हाँ, सही है',
+    confirmEdit: 'सुधार करें',
+    saveCorrection: 'अपडेट करें',
+    profileTitle: 'आपका सत्यापित विवरण',
+    profileEmpty: 'बातचीत या आवाज के माध्यम से दी गई जानकारी यहाँ दिखाई देगी।',
+    tabEligible: 'पात्र योजनाएं',
+    tabNeedsInfo: 'अधिक जानकारी चाहिए',
+    tabNotEligible: 'अपात्र',
+    emptyEligible: 'पात्र योजनाएं देखने के लिए कृपया कुछ और विवरण साझा करें।',
+    emptyNeedsInfo: 'सभी संभावित योजनाओं का मूल्यांकन पूरा हो चुका है।',
+    emptyNotEligible: 'अभी तक कोई योजना अस्वीकृत नहीं हुई है।',
+    docsTitle: 'आवश्यक दस्तावेज',
+    stepsTitle: 'आवेदन करने के चरण',
+    officeTitle: 'संपर्क कार्यालय एवं पोर्टल',
+    rulesPassedTitle: 'पूर्ण हुए नियम',
+    rulesFailedTitle: 'असफल नियम',
+    howToQualify: 'पात्र बनने के लिए क्या आवश्यक है',
+    missingInfoNeeded: 'पुष्टि के लिए शेष जानकारी',
+    officialSource: 'आधिकारिक पोर्टल',
+    lastChecked: 'नियम सत्यापन तिथि',
+    jurisdictionCentral: 'केंद्र सरकार',
+    jurisdictionAp: 'आंध्र प्रदेश',
+    jurisdictionTelangana: 'तेलंगाना',
+    starterTitle: 'एक उदाहरण आजमाएं',
+    starters: [
+      {
+        label: '65 वर्षीय नागरिक (आंध्र प्रदेश)',
+        prompt: 'मेरी उम्र 65 साल है, मैं आंध्र प्रदेश में अकेले रहता हूँ और मुझे कोई पेंशन नहीं मिलती। मेरे पास सफेद राशन कार्ड है और मासिक आय 6000 रुपये है।',
+      },
+      {
+        label: 'तेलंगाना किसान और गृह ज्योति',
+        prompt: 'मैं तेलंगाना का किसान हूँ, मेरे पास 3 एकड़ जमीन, सफेद राशन कार्ड, सक्रिय एलपीजी कनेक्शन और 150 यूनिट मासिक बिजली खपत है।',
+      },
+      {
+        label: 'इंजीनियरिंग छात्र',
+        prompt: 'मैं आंध्र प्रदेश में OBC वर्ग का इंजीनियरिंग छात्र हूँ, नियमित कन्वीनर कोटा से पढ़ रहा हूँ और वार्षिक आय 1.8 लाख रुपये है।',
+      },
+      {
+        label: '72 वर्षीय वरिष्ठ नागरिक',
+        prompt: 'मेरी उम्र 72 वर्ष है और मेरे पास CGHS नहीं है। मुझे कौन सा स्वास्थ्य बीमा मिल सकता है?',
+      },
+    ],
+    explorerTitle: 'केंद्रीय, आंध्र प्रदेश एवं तेलंगाना योजना निर्देशिका',
+    explorerSubtitle: 'आधिकारिक नियम, आवश्यक दस्तावेज, आवेदन चरण और सरकारी पोर्टल देखें।',
+    searchPlaceholder: 'योजना का नाम, किसान, पेंशन, छात्रवृत्ति, स्वास्थ्य खोजें...',
+    allJurisdictions: 'सभी सरकारें',
+    allCategories: 'सभी श्रेणियां',
+    viewDetails: 'नियम और दस्तावेज देखें',
+    close: 'बंद करें',
+    adminTitle: 'सिस्टम विश्लेषण एवं AWS टेलीमेट्री',
+    adminSubtitle: 'लाइव DynamoDB उपयोग आंकड़े, सर्वाधिक पूछी गई योजनाएं और नियम डेटाबेस।',
+    totalSessions: 'कुल सत्र',
+    totalTurns: 'कुल जांच',
+    voiceTurns: 'आवाज द्वारा जांच',
+    eligibleMatches: 'पात्र मिलान',
+    topSchemesChart: 'सबसे अधिक पूछी गई योजनाएं',
+    languageChart: 'भाषा वितरण',
+    awsInfraTitle: 'AWS और वाणी सेवा स्थिति',
+    addSchemeTitle: 'डेटा के माध्यम से नई योजना नियम जोड़ें',
+  },
+};

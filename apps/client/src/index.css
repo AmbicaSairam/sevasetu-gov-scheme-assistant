@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #faf8f4;
+    background-image:
+      radial-gradient(at 15% 0%, rgba(194, 89, 26, 0.05) 0px, transparent 50%),
+      radial-gradient(at 88% 12%, rgba(27, 54, 93, 0.06) 0px, transparent 55%);
+    min-height: 100vh;
+  }
+}
+
+/* Custom thin scrollbars for chat & inspection panels */
+.civic-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.civic-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.civic-scroll::-webkit-scrollbar-thumb {
+  background: #d8cfc0;
+  border-radius: 9999px;
+}
+.civic-scroll::-webkit-scrollbar-thumb:hover {
+  background: #bcae98;
+}
+
+@keyframes subtlePulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.mic-pulse-ring {
+  animation: subtlePulseRing 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}

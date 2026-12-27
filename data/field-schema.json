@@ -1,0 +1,895 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-12-27",
+  "fields": [
+    {
+      "key": "state",
+      "type": "enum",
+      "label": {
+        "en": "State of Residence",
+        "te": "నివాస రాష్ట్రం",
+        "hi": "निवास राज्य"
+      },
+      "questionPrompt": {
+        "en": "Which state do you permanently reside in — Andhra Pradesh, Telangana, or another Indian state?",
+        "te": "మీరు శాశ్వతంగా ఏ రాష్ట్రంలో నివసిస్తున్నారు — ఆంధ్రప్రదేశ్, తెలంగాణ లేదా మరో రాష్ట్రమా?",
+        "hi": "आप स्थायी रूप से किस राज्य में रहते हैं — आंध्र प्रदेश, तेलंगाना या किसी अन्य भारतीय राज्य में?"
+      },
+      "options": [
+        {
+          "value": "andhra_pradesh",
+          "label": {
+            "en": "Andhra Pradesh",
+            "te": "ఆంధ్రప్రదేశ్",
+            "hi": "आंध्र प्रदेश"
+          },
+          "synonyms": {
+            "en": ["andhra pradesh", "andhra", "ap", "vijayawada", "visakhapatnam", "vizag", "guntur", "kakinada", "tirupati", "kurnool", "nellore", "rajahmundry", "ananthapur", "kadapa", "eluru", "ongole", "srikakulam", "vizianagaram", "surampalem"],
+            "te": ["ఆంధ్రప్రదేశ్", "ఆంధ్ర", "ఏపీ", "విజయవాడ", "విశాఖపట్నం", "గుంటూరు", "కాకినాడ", "తిరుపతి", "కర్నూలు", "నెల్లూరు", "రాజమండ్రి", "అనంతపురం", "కడప"],
+            "hi": ["आंध्र प्रदेश", "आंध्र", "एपी", "विजयवाड़ा", "विशाखापत्तनम", "गुंटूर", "तिरुपति"]
+          }
+        },
+        {
+          "value": "telangana",
+          "label": {
+            "en": "Telangana",
+            "te": "తెలంగాణ",
+            "hi": "तेलंगाना"
+          },
+          "synonyms": {
+            "en": ["telangana", "tg", "ts", "hyderabad", "warangal", "nizamabad", "karimnagar", "khammam", "nalgonda", "mahabubnagar", "rangareddy", "medchal", "siddipet", "adilabad", "secunderabad"],
+            "te": ["తెలంగాణ", "టీజీ", "టీఎస్", "హైదరాబాద్", "వరంగల్", "నిజామాబాద్", "కరీంనగర్", "ఖమ్మం", "నల్గొండ", "మహబూబ్‌నగర్", "సిద్దిపేట"],
+            "hi": ["तेलंगाना", "टीजी", "टीएस", "हैदराबाद", "वारंगल", "निजामाबाद", "करीमनगर", "खम्मम"]
+          }
+        },
+        {
+          "value": "other",
+          "label": {
+            "en": "Other Indian State",
+            "te": "ఇతర భారతీయ రాష్ట్రం",
+            "hi": "अन्य भारतीय राज्य"
+          },
+          "synonyms": {
+            "en": ["other state", "tamil nadu", "karnataka", "maharashtra", "delhi", "kerala", "odisha", "uttar pradesh", "bihar", "bengaluru", "chennai"],
+            "te": ["తమిళనాడు", "కర్ణాటక", "ఇతర రాష్ట్రం"],
+            "hi": ["उत्तर प्रदेश", "बिहार", "महाराष्ट्र", "दिल्ली", "अन्य राज्य", "दूसरा राज्य"]
+          }
+        }
+      ],
+      "synonyms": {
+        "en": ["state", "andhra pradesh", "telangana", "residence"],
+        "te": ["రాష్ట్రం", "ఆంధ్రప్రదేశ్", "తెలంగాణ"],
+        "hi": ["राज्य", "प्रदेश", "तेलंगाना"]
+      }
+    },
+    {
+      "key": "residenceArea",
+      "type": "enum",
+      "label": {
+        "en": "Area Type (Rural / Urban)",
+        "te": "నివాస ప్రాంతం (గ్రామీణ / పట్టణ)",
+        "hi": "निवास क्षेत्र (ग्रामीण / शहरी)"
+      },
+      "questionPrompt": {
+        "en": "Do you live in a rural village area or an urban town/city area?",
+        "te": "మీరు గ్రామీణ ప్రాంతంలో నివసిస్తున్నారా లేదా పట్టణ/నగర ప్రాంతంలోనా?",
+        "hi": "क्या आप ग्रामीण क्षेत्र (गांव) में रहते हैं या शहरी क्षेत्र (कस्बे/शहर) में?"
+      },
+      "options": [
+        {
+          "value": "rural",
+          "label": { "en": "Rural (Village)", "te": "గ్రామీణ ప్రాంతం", "hi": "ग्रामीण क्षेत्र" },
+          "synonyms": {
+            "en": ["rural", "village", "grama", "panchayat", "mandal", "gramin"],
+            "te": ["గ్రామీణ", "గ్రామం", "పల్లె", "పల్లెటూరు", "పంచాయతీ"],
+            "hi": ["ग्रामीण", "गांव", "गाँव", "देहात", "ग्राम पंचायत"]
+          }
+        },
+        {
+          "value": "urban",
+          "label": { "en": "Urban (Town / City)", "te": "పట్టణ ప్రాంతం", "hi": "शहरी क्षेत्र" },
+          "synonyms": {
+            "en": ["urban", "city", "town", "municipal", "municipality", "corporation", "ward"],
+            "te": ["పట్టణ", "నగరం", "టౌన్", "మున్సిపాలిటీ", "వార్డు"],
+            "hi": ["शहरी", "शहर", "नगर", "कस्बा", "नगर निगम"]
+          }
+        }
+      ],
+      "synonyms": {
+        "en": ["rural", "urban", "village", "city", "town"],
+        "te": ["గ్రామీణ", "పట్టణ"],
+        "hi": ["ग्रामीण", "शहरी"]
+      }
+    },
+    {
+      "key": "age",
+      "type": "number",
+      "min": 0,
+      "max": 120,
+      "requiresConfirmation": true,
+      "label": { "en": "Age (Years)", "te": "వయస్సు (సంవత్సరాలు)", "hi": "आयु (वर्ष)" },
+      "unit": { "en": "years", "te": "సంవత్సరాలు", "hi": "वर्ष" },
+      "questionPrompt": {
+        "en": "How old are you (in completed years)?",
+        "te": "మీ వయస్సు ఎంత (పూర్తయిన సంవత్సరాలలో)?",
+        "hi": "आपकी आयु कितने वर्ष है?"
+      },
+      "confirmationPrompt": {
+        "en": "You mentioned your age is {value} years, is that correct?",
+        "te": "మీ వయస్సు {value} సంవత్సరాలు అని చెప్పారు, ఇది సరైనదేనా?",
+        "hi": "आपने अपनी आयु {value} वर्ष बताई है, क्या यह सही है?"
+      },
+      "synonyms": {
+        "en": ["age", "years old", "yrs", "yo"],
+        "te": ["వయస్సు", "సంవత్సరాలు", "ఏళ్ళు", "వయసు"],
+        "hi": ["आयु", "उम्र", "साल", "वर्ष"]
+      }
+    },
+    {
+      "key": "gender",
+      "type": "enum",
+      "label": { "en": "Gender", "te": "లింగం", "hi": "लिंग" },
+      "questionPrompt": {
+        "en": "Could you share your gender (Female, Male, or Transgender) so we check gender-specific schemes?",
+        "te": "మహిళా లేదా ఇతర ప్రత్యేక పథకాలను తనిఖీ చేయడానికి మీ లింగం (మహిళ, పురుషుడు లేదా ట్రాన్స్‌జెండర్) చెప్పగలరా?",
+        "hi": "महिला या विशेष योजनाओं की जांच के लिए कृपया अपना लिंग (महिला, पुरुष या ट्रांसजेंडर) बताएं।"
+      },
+      "options": [
+        {
+          "value": "female",
+          "label": { "en": "Female", "te": "మహిళ", "hi": "महिला" },
+          "synonyms": {
+            "en": ["female", "woman", "women", "girl", "mother", "wife", "widow", "lady", "she", "her"],
+            "te": ["మహిళ", "ఆడ", "అమ్మ", "తల్లి", "భార్య", "వితంతువు", "బాలిక"],
+            "hi": ["महिला", "औरत", "स्त्री", "लड़की", "मां", "माँ", "विधवा", "पत्नी"]
+          }
+        },
+        {
+          "value": "male",
+          "label": { "en": "Male", "te": "పురుషుడు", "hi": "पुरुष" },
+          "synonyms": {
+            "en": ["male", "man", "men", "boy", "father", "husband"],
+            "te": ["పురుషుడు", "మగ", "అబ్బాయి", "తండ్రి"],
+            "hi": ["पुरुष", "आदमी", "मर्द", "लड़का", "पिता"]
+          }
+        },
+        {
+          "value": "transgender",
+          "label": { "en": "Transgender", "te": "ట్రాన్స్‌జెండర్", "hi": "ट्रांसजेंडर" },
+          "synonyms": {
+            "en": ["transgender", "trans", "third gender"],
+            "te": ["ట్రాన్స్‌జెండర్", "హిజ్రా", "తృతీయ లింగం"],
+            "hi": ["ट्रांसजेंडर", "किन्नर", "तृतीय लिंग"]
+          }
+        }
+      ],
+      "synonyms": {
+        "en": ["gender", "female", "male", "transgender"],
+        "te": ["లింగం", "మహిళ", "పురుషుడు"],
+        "hi": ["लिंग", "महिला", "पुरुष"]
+      }
+    },
+    {
+      "key": "maritalStatus",
+      "type": "enum",
+      "label": { "en": "Marital Status", "te": "వైవాహిక స్థితి", "hi": "वैवाहिक स्थिति" },
+      "questionPrompt": {
+        "en": "What is your marital status (Married, Unmarried/Single, Widow, or Separated)?",
+        "te": "మీ వైవాహిక స్థితి ఏమిటి (వివాహితులా, అవివాహితులా, వితంతువా లేదా విడిపోయినవారా)?",
+        "hi": "आपकी वैवाहिक स्थिति क्या है (विवाहित, अविवाहित, विधवा, या अलग)?"
+      },
+      "options": [
+        {
+          "value": "widow",
+          "label": { "en": "Widow", "te": "వితంతువు", "hi": "विधवा" },
+          "synonyms": {
+            "en": ["widow", "widowed", "lost my husband", "husband passed away", "husband died"],
+            "te": ["వితంతువు", "భర్త చనిపోయారు", "భర్త లేరు"],
+            "hi": ["विधवा", "पति नहीं हैं", "पति की मृत्यु"]
+          }
+        },
+        {
+          "value": "married",
+          "label": { "en": "Married", "te": "వివాహితులు", "hi": "विवाहित" },
+          "synonyms": {
+            "en": ["married", "spouse", "wife", "husband"],
+            "te": ["వివాహం", "పెళ్ళి", "భార్య", "భర్త"],
+            "hi": ["विवाहित", "शादीशुदा", "शादी"]
+          }
+        },
+        {
+          "value": "single",
+          "label": { "en": "Unmarried / Single", "te": "అవివాహితులు / ఒంటరి", "hi": "अविवाहित / अकेले" },
+          "synonyms": {
+            "en": ["single", "unmarried", "live alone", "living alone"],
+            "te": ["అవివాహిత", "ఒంటరిగా", "ఒంటరి"],
+            "hi": ["अविवाहित", "अकेले", "अकेला", "अकेली"]
+          }
+        },
+        {
+          "value": "divorced_separated",
+          "label": { "en": "Divorced / Separated", "te": "విడాకులు / విడిపోయినవారు", "hi": "तलाकशुदा / अलग" },
+          "synonyms": {
+            "en": ["divorced", "separated", "deserted"],
+            "te": ["విడాకులు", "విడిపోయిన"],
+            "hi": ["तलाकशुदा", "अलग", "परित्यक्ता"]
+          }
+        }
+      ],
+      "synonyms": {
+        "en": ["marital", "widow", "married", "single", "alone"],
+        "te": ["వివాహం", "వితంతువు", "ఒంటరి"],
+        "hi": ["वैवाहिक", "विधवा", "शादी"]
+      }
+    },
+    {
+      "key": "socialCategory",
+      "type": "enum",
+      "label": { "en": "Social Category", "te": "సామాజిక వర్గం", "hi": "सामाजिक वर्ग" },
+      "questionPrompt": {
+        "en": "Which social category do you belong to (General/OC, BC/OBC, EBC, SC, ST, or Minority)?",
+        "te": "మీరు ఏ సామాజిక వర్గానికి చెందినవారు (జనరల్/OC, BC/OBC, EBC, SC, ST లేదా మైనారిటీ)?",
+        "hi": "आप किस सामाजिक वर्ग से संबंधित हैं (सामान्य/OC, OBC/BC, EBC, SC, ST, या अल्पसंख्यक)?"
+      },
+      "options": [
+        {
+          "value": "sc",
+          "label": { "en": "SC (Scheduled Caste)", "te": "SC (షెడ్యూల్డ్ కులం)", "hi": "SC (अनुसूचित जाति)" },
+          "synonyms": {
+            "en": ["sc", "scheduled caste", "dalit"],
+            "te": ["ఎస్సీ", "షెడ్యూల్డ్ కులం"],
+            "hi": ["एससी", "अनुसूचित जाति"]
+          }
+        },
+        {
+          "value": "st",
+          "label": { "en": "ST (Scheduled Tribe)", "te": "ST (షెడ్యూల్డ్ తెగ)", "hi": "ST (अनुसूचित जनजाति)" },
+          "synonyms": {
+            "en": ["st", "scheduled tribe", "tribal", "adivasi"],
+            "te": ["ఎస్టీ", "షెడ్యూల్డ్ తెగ", "గిరిజన"],
+            "hi": ["एसटी", "अनुसूचित जनजाति", "आदिवासी"]
+          }
+        },
+        {
+          "value": "obc",
+          "label": { "en": "OBC / BC", "te": "OBC / BC (వెనుకబడిన తరగతి)", "hi": "OBC (अन्य पिछड़ा वर्ग)" },
+          "synonyms": {
+            "en": ["obc", "bc", "backward class", "other backward class", "mbc"],
+            "te": ["బీసీ", "ఓబీసీ", "వెనుకబడిన తరగతి"],
+            "hi": ["ओबीसी", "पिछड़ा वर्ग", "बीसी"]
+          }
+        },
+        {
+          "value": "ebc",
+          "label": { "en": "EBC / EWS / Kapu", "te": "EBC / కాపు", "hi": "EBC / EWS" },
+          "synonyms": {
+            "en": ["ebc", "ews", "kapu", "economically backward"],
+            "te": ["ఈబీసీ", "కాపు"],
+            "hi": ["ईबीसी", "ईडब्ल्यूएस"]
+          }
+        },
+        {
+          "value": "minority",
+          "label": { "en": "Minority", "te": "మైనారిటీ", "hi": "अल्पसंख्यक" },
+          "synonyms": {
+            "en": ["minority", "muslim", "christian", "sikh", "buddhist", "jain"],
+            "te": ["మైనారిటీ", "ముస్లిం", "క్రిస్టియన్"],
+            "hi": ["अल्पसंख्यक", "मुस्लिम", "ईसाई", "सिख"]
+          }
+        },
+        {
+          "value": "general",
+          "label": { "en": "General / OC", "te": "జనరల్ / OC", "hi": "सामान्य (General)" },
+          "synonyms": {
+            "en": ["general", "oc", "open category", "unreserved"],
+            "te": ["జనరల్", "ఓసీ"],
+            "hi": ["सामान्य", "जनरल"]
+          }
+        }
+      ],
+      "synonyms": {
+        "en": ["category", "caste", "sc", "st", "obc", "bc", "general"],
+        "te": ["కులం", "వర్గం"],
+        "hi": ["जाति", "वर्ग", "श्रेणी"]
+      }
+    },
+    {
+      "key": "occupation",
+      "type": "enum",
+      "label": { "en": "Primary Occupation", "te": "ప్రధాన వృత్తి", "hi": "मुख्य व्यवसाय" },
+      "questionPrompt": {
+        "en": "What is your main occupation (e.g., Farmer, Student, Artisan, Street Vendor, Fisherman, Homemaker, Retired, or Unemployed)?",
+        "te": "మీ ప్రధాన వృత్తి ఏమిటి (ఉదాహరణకు రైతు, విద్యార్థి, చేతివృత్తి, వీధి వ్యాపారి, మత్స్యకారుడు, గృహిణి లేదా ఉద్యోగం లేనివారా)?",
+        "hi": "आपका मुख्य व्यवसाय क्या है (जैसे किसान, छात्र, कारीगर, रेहड़ी-पटरी विक्रेता, मछुआरा, गृहिणी, सेवानिवृत्त या बेरोजगार)?"
+      },
+      "options": [
+        {
+          "value": "farmer",
+          "label": { "en": "Landowning Farmer", "te": "భూమి ఉన్న రైతు", "hi": "किसान (भूमिधारक)" },
+          "synonyms": {
+            "en": ["farmer", "farming", "agriculture", "cultivator", "kisan", "rythu", "paddy"],
+            "te": ["రైతు", "వ్యవసాయం", "సాగు", "పంట"],
+            "hi": ["किसान", "खेती", "कृषि", "काश्तकार"]
+          }
+        },
+        {
+          "value": "tenant_farmer",
+          "label": { "en": "Tenant / RoFR Farmer", "te": "కౌలు రైతు", "hi": "बटाईदार / किराएदार किसान" },
+          "synonyms": {
+            "en": ["tenant farmer", "lease farmer", "rofr", "sharecropper", "koul", "koulu"],
+            "te": ["కౌలు రైతు", "కౌలు"],
+            "hi": ["बटाईदार", "किराएदार किसान"]
+          }
+        },
+        {
+          "value": "student",
+          "label": { "en": "Student", "te": "విద్యార్థి", "hi": "छात्र / छात्रा" },
+          "synonyms": {
+            "en": ["student", "studying", "college", "school", "university", "btech", "degree", "diploma", "polytechnic", "iti", "intermediate", "postgrad"],
+            "te": ["విద్యార్థి", "చదువుతున్నాను", "కాలేజీ", "స్కూల్"],
+            "hi": ["छात्र", "छात्रा", "विद्यार्थी", "पढ़ाई", "कॉलेज", "स्कूल"]
+          }
+        },
+        {
+          "value": "artisan",
+          "label": { "en": "Traditional Artisan / Craftsperson", "te": "సంప్రదాయ చేతివృత్తిదారు", "hi": "पारंपरिक कारीगर / शिल्पकार" },
+          "synonyms": {
+            "en": ["artisan", "carpenter", "blacksmith", "goldsmith", "potter", "tailor", "cobbler", "mason", "barber", "washerman", "dhobi", "sculptor", "vishwakarma", "craftsperson"],
+            "te": ["చేతివృత్తి", "వడ్రంగి", "కుమ్మరి", "దర్జీ", "చెప్పులు కుట్టేవారు", "తాపీ", "మంగలి", "రజక", "కమ్మరి"],
+            "hi": ["कारीगर", "बढ़ई", "लोहार", "सुनार", "कुम्हार", "दर्जी", "मोची", "राजमिस्त्री", "नाई", "धोबी"]
+          }
+        },
+        {
+          "value": "weaver",
+          "label": { "en": "Handloom Weaver", "te": "చేనేత కార్మికుడు", "hi": "हथकरघा बुनकर" },
+          "synonyms": {
+            "en": ["weaver", "handloom", "loom", "nethanna"],
+            "te": ["చేనేత", "నేత", "మగ్గం"],
+            "hi": ["बुनकर", "हथकरघा"]
+          }
+        },
+        {
+          "value": "fisherman",
+          "label": { "en": "Fisherman / Fisherfolk", "te": "మత్స్యకారుడు", "hi": "मछुआरा" },
+          "synonyms": {
+            "en": ["fisherman", "fisherfolk", "fishing", "marine", "matsyakara"],
+            "te": ["మత్స్యకారుడు", "చేపలు పట్టే", "జాలరి"],
+            "hi": ["मछुआरा", "मछली पालन"]
+          }
+        },
+        {
+          "value": "street_vendor",
+          "label": { "en": "Urban Street Vendor", "te": "వీధి వ్యాపారి", "hi": "स्ट्रीट वेंडर (रेहड़ी-पटरी)" },
+          "synonyms": {
+            "en": ["street vendor", "hawker", "pushcart", "vegetable seller", "fruit seller", "tea stall", "roadside vendor"],
+            "te": ["వీధి వ్యాపారి", "తోపుడు బండి", "కూరగాయల వ్యాపారి"],
+            "hi": ["रेहड़ी", "पटरी", "फेरीवाला", "ठेला", "सब्जी बेचने"]
+          }
+        },
+        {
+          "value": "govt_employee",
+          "label": { "en": "Regular Government Employee", "te": "ప్రభుత్వ ఉద్యోగి", "hi": "सरकारी कर्मचारी" },
+          "synonyms": {
+            "en": ["govt employee", "government employee", "government job", "public sector", "civil servant"],
+            "te": ["ప్రభుత్వ ఉద్యోగి", "ప్రభుత్వ ఉద్యోగం"],
+            "hi": ["सरकारी कर्मचारी", "सरकारी नौकरी"]
+          }
+        },
+        {
+          "value": "homemaker",
+          "label": { "en": "Homemaker", "te": "గృహిణి", "hi": "गृहिणी" },
+          "synonyms": {
+            "en": ["homemaker", "housewife"],
+            "te": ["గృహిణి"],
+            "hi": ["गृहिणी"]
+          }
+        },
+        {
+          "value": "daily_wage",
+          "label": { "en": "Daily Wage / Agricultural Labourer", "te": "రోజువారీ కూలీ", "hi": "दैनिक मजदूर / श्रमिक" },
+          "synonyms": {
+            "en": ["daily wage", "labourer", "laborer", "worker", "coolie", "contract worker"],
+            "te": ["కూలీ", "కార్మికుడు", "పని"],
+            "hi": ["मजदूर", "दिहाड़ी", "श्रमिक"]
+          }
+        },
+        {
+          "value": "unemployed",
+          "label": { "en": "Not Working / Unemployed / Retired", "te": "పని చేయనివారు / విరమణ", "hi": "बेरोजगार / सेवानिवृत्त" },
+          "synonyms": {
+            "en": ["unemployed", "no job", "not working", "retired", "jobless"],
+            "te": ["ఉద్యోగం లేదు", "పని లేదు", "విశ్రాంత"],
+            "hi": ["बेरोजगार", "काम नहीं", "सेवानिवृत्त"]
+          }
+        }
+      ],
+      "synonyms": {
+        "en": ["occupation", "job", "work", "profession"],
+        "te": ["వృత్తి", "పని", "ఉద్యోగం"],
+        "hi": ["व्यवसाय", "काम", "पेशा", "नौकरी"]
+      }
+    },
+    {
+      "key": "annualHouseholdIncome",
+      "type": "number",
+      "min": 0,
+      "max": 100000000,
+      "requiresConfirmation": true,
+      "label": { "en": "Annual Family Income (INR)", "te": "వార్షిక కుటుంబ ఆదాయం (రూ.)", "hi": "वार्षिक पारिवारिक आय (रु.)" },
+      "unit": { "en": "INR/year", "te": "రూ./సంవత్సరం", "hi": "रु./वर्ष" },
+      "questionPrompt": {
+        "en": "What is your total annual household income (in rupees per year)?",
+        "te": "మీ కుటుంబ మొత్తం వార్షిక ఆదాయం ఎంత (సంవత్సరానికి రూపాయలలో)?",
+        "hi": "आपके परिवार की कुल वार्षिक आय (प्रति वर्ष रुपये में) कितनी है?"
+      },
+      "confirmationPrompt": {
+        "en": "You stated an annual family income of Rs {value}, is that right?",
+        "te": "మీ కుటుంబ వార్షిక ఆదాయం రూ. {value} అని చెప్పారు, ఇది సరైనదేనా?",
+        "hi": "आपने परिवार की वार्षिक आय {value} रुपये बताई है, क्या यह सही है?"
+      },
+      "synonyms": {
+        "en": ["annual income", "yearly income", "income", "salary", "earning"],
+        "te": ["ఆదాయం", "వార్షిక ఆదాయం", "సంపాదన"],
+        "hi": ["आय", "वार्षिक आय", "कमाई", "आमदनी"]
+      }
+    },
+    {
+      "key": "monthlyHouseholdIncome",
+      "type": "number",
+      "min": 0,
+      "max": 10000000,
+      "requiresConfirmation": true,
+      "label": { "en": "Monthly Family Income (INR)", "te": "నెలవారీ కుటుంబ ఆదాయం (రూ.)", "hi": "मासिक पारिवारिक आय (रु.)" },
+      "unit": { "en": "INR/month", "te": "రూ./నెల", "hi": "रु./माह" },
+      "questionPrompt": {
+        "en": "What is your total monthly family income (in rupees per month)?",
+        "te": "మీ కుటుంబ మొత్తం నెలవారీ ఆదాయం ఎంత (నెలకు రూపాయలలో)?",
+        "hi": "आपके परिवार की कुल मासिक आय (प्रति माह रुपये में) कितनी है?"
+      },
+      "confirmationPrompt": {
+        "en": "You mentioned a monthly family income of Rs {value}, correct?",
+        "te": "మీ కుటుంబ నెలవారీ ఆదాయం రూ. {value} అని చెప్పారు, సరైనదేనా?",
+        "hi": "आपने मासिक आय {value} रुपये बताई है, क्या यह सही है?"
+      },
+      "synonyms": {
+        "en": ["monthly income", "per month", "month salary"],
+        "te": ["నెలవారీ ఆదాయం", "నెల ఆదాయం"],
+        "hi": ["मासिक आय", "महीने की कमाई"]
+      }
+    },
+    {
+      "key": "ownsAgriculturalLand",
+      "type": "boolean",
+      "label": { "en": "Owns Cultivable Land", "te": "సాగు భూమి ఉందా", "hi": "खेती योग्य भूमि है" },
+      "questionPrompt": {
+        "en": "Does your family own cultivable agricultural land in your name?",
+        "te": "మీ కుటుంబం పేరుతో సాగు చేయగల వ్యవసాయ భూమి ఉందా?",
+        "hi": "क्या आपके परिवार के नाम पर खेती योग्य कृषि भूमि है?"
+      },
+      "synonyms": {
+        "en": ["agricultural land", "cultivable land", "farm land", "landowner"],
+        "te": ["వ్యవసాయ భూమి", "పొలం", "సాగు భూమి"],
+        "hi": ["कृषि भूमि", "खेती की जमीन", "खेत"]
+      }
+    },
+    {
+      "key": "totalLandAcres",
+      "type": "number",
+      "min": 0,
+      "max": 1000,
+      "requiresConfirmation": true,
+      "label": { "en": "Total Agricultural Land (Acres)", "te": "మొత్తం వ్యవసాయ భూమి (ఎకరాలు)", "hi": "कुल कृषि भूमि (एकड़)" },
+      "unit": { "en": "acres", "te": "ఎకరాలు", "hi": "एकड़" },
+      "questionPrompt": {
+        "en": "How many acres of agricultural land does your household own in total (enter 0 if none)?",
+        "te": "మీ కుటుంబానికి మొత్తం ఎన్ని ఎకరాల వ్యవసాయ భూమి ఉంది (లేకపోతే 0 చెప్పండి)?",
+        "hi": "आपके परिवार के पास कुल कितने एकड़ कृषि भूमि है (यदि नहीं है तो 0 बताएं)?"
+      },
+      "confirmationPrompt": {
+        "en": "You said you have {value} acres of land, correct?",
+        "te": "మీకు {value} ఎకరాల భూమి ఉందని చెప్పారు, సరైనదేనా?",
+        "hi": "आपने कहा कि आपके पास {value} एकड़ जमीन है, क्या यह सही है?"
+      },
+      "synonyms": {
+        "en": ["acre", "acres", "land", "hectare", "cents"],
+        "te": ["ఎకరం", "ఎకరాలు", "ఎకరాల", "భూమి", "సెంట్లు"],
+        "hi": ["एकड़", "जमीन", "भूमि", "हेक्टेयर", "बीघा"]
+      }
+    },
+    {
+      "key": "wetLandAcres",
+      "type": "number",
+      "min": 0,
+      "max": 1000,
+      "requiresConfirmation": true,
+      "label": { "en": "Wet Land (Acres)", "te": "మాగాణి భూమి (ఎకరాలు)", "hi": "सिंचित भूमि (एकड़)" },
+      "unit": { "en": "acres", "te": "ఎకరాలు", "hi": "एकड़" },
+      "questionPrompt": {
+        "en": "How many acres of wet (irrigated) land does your household own (0 if none)?",
+        "te": "మీ కుటుంబానికి ఎన్ని ఎకరాల మాగాణి (నీటిపారుదల) భూమి ఉంది (లేకపోతే 0)?",
+        "hi": "आपके परिवार के पास कितनी एकड़ सिंचित भूमि है (नहीं होने पर 0)?"
+      },
+      "confirmationPrompt": {
+        "en": "You stated {value} acres of wet land, is that accurate?",
+        "te": "మీరు {value} ఎకరాల మాగాణి భూమి ఉందని చెప్పారు, సరైనదేనా?",
+        "hi": "आपने {value} एकड़ सिंचित भूमि बताई है, क्या यह सही है?"
+      },
+      "synonyms": {
+        "en": ["wet land", "wetland", "irrigated land"],
+        "te": ["మాగాణి", "తడి భూమి"],
+        "hi": ["सिंचित भूमि", "गीली जमीन"]
+      }
+    },
+    {
+      "key": "dryLandAcres",
+      "type": "number",
+      "min": 0,
+      "max": 1000,
+      "requiresConfirmation": true,
+      "label": { "en": "Dry Land (Acres)", "te": "మెట్ట భూమి (ఎకరాలు)", "hi": "असिंचित भूमि (एकड़)" },
+      "unit": { "en": "acres", "te": "ఎకరాలు", "hi": "एकड़" },
+      "questionPrompt": {
+        "en": "How many acres of dry (rain-fed) land does your household own (0 if none)?",
+        "te": "మీ కుటుంబానికి ఎన్ని ఎకరాల మెట్ట (వర్షాధార) భూమి ఉంది (లేకపోతే 0)?",
+        "hi": "आपके परिवार के पास कितनी एकड़ असिंचित भूमि है (नहीं होने पर 0)?"
+      },
+      "confirmationPrompt": {
+        "en": "You stated {value} acres of dry land, is that accurate?",
+        "te": "మీరు {value} ఎకరాల మెట్ట భూమి ఉందని చెప్పారు, సరైనదేనా?",
+        "hi": "आपने {value} एकड़ असिंचित भूमि बताई है, क्या यह सही है?"
+      },
+      "synonyms": {
+        "en": ["dry land", "dryland", "rainfed land"],
+        "te": ["మెట్ట", "పొడి భూమి"],
+        "hi": ["असिंचित भूमि", "सूखी जमीन", "बारानी"]
+      }
+    },
+    {
+      "key": "isBplOrWhiteRationCard",
+      "type": "boolean",
+      "label": { "en": "BPL / White Ration / Rice / Food Security Card", "te": "BPL / తెల్ల రేషన్ / రైస్ / ఆహార భద్రతా కార్డు", "hi": "BPL / सफेद राशन / चावल / खाद्य सुरक्षा कार्ड" },
+      "questionPrompt": {
+        "en": "Does your household hold a Below Poverty Line (BPL) card, White Ration Card, AP Rice Card, or Telangana Food Security Card?",
+        "te": "మీ కుటుంబానికి BPL కార్డు, తెల్ల రేషన్ కార్డు, AP రైస్ కార్డు లేదా తెలంగాణ ఆహార భద్రతా కార్డు ఉందా?",
+        "hi": "क्या आपके परिवार के पास BPL कार्ड, सफेद राशन कार्ड, AP चावल कार्ड या तेलंगाना खाद्य सुरक्षा कार्ड है?"
+      },
+      "synonyms": {
+        "en": ["bpl", "below poverty line", "white ration card", "rice card", "food security card", "fsc", "ration card", "antyodaya", "aay"],
+        "te": ["బీపీఎల్", "తెల్ల రేషన్ కార్డు", "రైస్ కార్డు", "ఆహార భద్రతా కార్డు", "రేషన్ కార్డు"],
+        "hi": ["बीपीएल", "सफेद राशन कार्ड", "राशन कार्ड", "खाद्य सुरक्षा कार्ड", "गरीबी रेखा", "अंत्योदय"]
+      }
+    },
+    {
+      "key": "receivesOtherGovtPension",
+      "type": "boolean",
+      "label": { "en": "Receiving Existing Pension", "te": "ఇతర ప్రభుత్వ పింఛను పొందుతున్నారా", "hi": "कोई अन्य सरकारी पेंशन मिल रही है" },
+      "questionPrompt": {
+        "en": "Are you currently receiving any other government pension?",
+        "te": "మీరు ప్రస్తుతం ఏదైనా ఇతర ప్రభుత్వ పింఛను పొందుతున్నారా?",
+        "hi": "क्या आपको वर्तमान में कोई अन्य सरकारी पेंशन मिल रही है?"
+      },
+      "synonyms": {
+        "en": ["other pension", "receiving pension", "already getting pension", "no pension"],
+        "te": ["పింఛను లేదు", "పింఛన్", "పెన్షన్"],
+        "hi": ["पेंशन नहीं", "कोई पेंशन", "सरकारी पेंशन"]
+      }
+    },
+    {
+      "key": "isGovtEmployeeOrPensionerInFamily",
+      "type": "boolean",
+      "label": { "en": "Govt Employee / Pensioner in Family", "te": "కుటుంబంలో ప్రభుత్వ ఉద్యోగి / పెన్షనర్", "hi": "परिवार में सरकारी कर्मचारी / पेंशनभोगी" },
+      "questionPrompt": {
+        "en": "Is anyone in your immediate household a regular Central/State government employee or a retired government pensioner?",
+        "te": "మీ కుటుంబంలో ఎవరైనా శాశ్వత ప్రభుత్వ ఉద్యోగి లేదా ప్రభుత్వ పెన్షనర్ ఉన్నారా?",
+        "hi": "क्या आपके परिवार में कोई नियमित सरकारी कर्मचारी या सरकारी पेंशनभोगी है?"
+      },
+      "synonyms": {
+        "en": ["govt employee", "government employee", "government pensioner", "psu employee"],
+        "te": ["ప్రభుత్వ ఉద్యోగి", "ప్రభుత్వ పెన్షనర్"],
+        "hi": ["सरकारी कर्मचारी", "सरकारी पेंशनभोगी"]
+      }
+    },
+    {
+      "key": "isIncomeTaxPayer",
+      "type": "boolean",
+      "label": { "en": "Income Tax Payer in Family", "te": "ఆదాయపు పన్ను చెల్లింపుదారు", "hi": "आयकर दाता (Income Tax)" },
+      "questionPrompt": {
+        "en": "Did anyone in your family pay Income Tax in the last assessment year?",
+        "te": "గత మదింపు సంవత్సరంలో మీ కుటుంబంలో ఎవరైనా ఆదాయపు పన్ను చెల్లించారా?",
+        "hi": "क्या पिछले मूल्यांकन वर्ष में आपके परिवार में किसी ने आयकर (Income Tax) चुकाया है?"
+      },
+      "synonyms": {
+        "en": ["income tax", "taxpayer", "itr", "tax payer"],
+        "te": ["ఆదాయపు పన్ను", "ఇన్కమ్ టాక్స్"],
+        "hi": ["आयकर", "इनकम टैक्स"]
+      }
+    },
+    {
+      "key": "disabilityPercentage",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "requiresConfirmation": true,
+      "label": { "en": "Certified Disability (%)", "te": "ధృవీకరించబడిన వైకల్య శాతం (%)", "hi": "प्रमाणित विकलांगता (%)" },
+      "unit": { "en": "%", "te": "%", "hi": "%" },
+      "questionPrompt": {
+        "en": "If you have a physical or certified disability (SADAREM/UDID), what is the disability percentage (enter 0 if none)?",
+        "te": "మీకు వైకల్య ధృవీకరణ (SADAREM/UDID) ఉంటే, వైకల్య శాతం ఎంత (లేకపోతే 0 చెప్పండి)?",
+        "hi": "यदि आपके पास प्रमाणित विकलांगता (UDID/SADAREM) है, तो प्रतिशत क्या है (नहीं होने पर 0 बताएं)?"
+      },
+      "confirmationPrompt": {
+        "en": "You mentioned a certified disability of {value}%, is that right?",
+        "te": "మీ వైకల్య శాతం {value}% అని చెప్పారు, ఇది సరైనదేనా?",
+        "hi": "आपने {value}% विकलांगता बताई है, क्या यह सही है?"
+      },
+      "synonyms": {
+        "en": ["disability", "disabled", "handicapped", "sadarem", "udid", "divyang"],
+        "te": ["వైకల్యం", "దివ్యాంగులు", "వికలాంగులు", "సదరం"],
+        "hi": ["विकलांगता", "दिव्यांग", "विकलांग"]
+      }
+    },
+    {
+      "key": "ownsFourWheelerPrivate",
+      "type": "boolean",
+      "label": { "en": "Owns Private Four-Wheeler", "te": "సొంత నాలుగు చక్రాల వాహనం (కారు)", "hi": "निजी चार पहिया वाहन (कार)" },
+      "questionPrompt": {
+        "en": "Does your family own a private four-wheeler car (commercial autos, tractors, and taxis are exempt)?",
+        "te": "మీ కుటుంబానికి సొంత కారు/నాలుగు చక్రాల వాహనం ఉందా (ఆటోలు, ట్రాక్టర్లు, టాక్సీలకు మినహాయింపు)?",
+        "hi": "क्या आपके परिवार के पास निजी चार पहिया वाहन (कार) है (ऑटो, ट्रैक्टर, टैक्सी को छोड़कर)?"
+      },
+      "synonyms": {
+        "en": ["four wheeler", "car", "jeep", "private vehicle"],
+        "te": ["కారు", "నాలుగు చక్రాల వాహనం"],
+        "hi": ["कार", "चार पहिया वाहन"]
+      }
+    },
+    {
+      "key": "monthlyElectricityUnits",
+      "type": "number",
+      "min": 0,
+      "max": 10000,
+      "label": { "en": "Monthly Electricity Usage (Units)", "te": "నెలవారీ విద్యుత్ వినియోగం (యూనిట్లు)", "hi": "मासिक बिजली खपत (यूनिट)" },
+      "unit": { "en": "units/month", "te": "యూనిట్లు/నెల", "hi": "यूनिट/माह" },
+      "questionPrompt": {
+        "en": "What is your household's average monthly electricity consumption in units?",
+        "te": "మీ ఇంటి సగటు నెలవారీ విద్యుత్ వినియోగం ఎన్ని యూనిట్లు?",
+        "hi": "आपके घर की औसत मासिक बिजली खपत कितने यूनिट है?"
+      },
+      "synonyms": {
+        "en": ["electricity", "power bill", "units", "current bill"],
+        "te": ["కరెంట్ బిల్లు", "విద్యుత్", "యూనిట్లు"],
+        "hi": ["बिजली बिल", "यूनिट"]
+      }
+    },
+    {
+      "key": "hasPuccaHouse",
+      "type": "boolean",
+      "label": { "en": "Owns a Pucca House", "te": "పక్కా ఇల్లు ఉందా", "hi": "पक्का मकान है" },
+      "questionPrompt": {
+        "en": "Does your family already own a permanent (pucca) house anywhere in India?",
+        "te": "భారతదేశంలో ఎక్కడైనా మీ కుటుంబానికి సొంత పక్కా ఇల్లు ఉందా?",
+        "hi": "क्या आपके परिवार के पास भारत में कहीं भी अपना पक्का मकान है?"
+      },
+      "synonyms": {
+        "en": ["pucca house", "own house", "kutcha house", "homeless", "rented house"],
+        "te": ["పక్కా ఇల్లు", "సొంత ఇల్లు", "పూరిల్లు", "ఇల్లు లేదు"],
+        "hi": ["पक्का मकान", "कच्चा मकान", "अपना घर", "किराए का घर"]
+      }
+    },
+    {
+      "key": "hasExistingLpgConnection",
+      "type": "boolean",
+      "label": { "en": "Existing Domestic LPG Connection", "te": "ఇప్పటికే గ్యాస్ కనెక్షన్ ఉందా", "hi": "मौजूदा रसोई गैस (LPG) कनेक्शन" },
+      "questionPrompt": {
+        "en": "Does your household already have an active domestic LPG gas connection?",
+        "te": "మీ ఇంటికి ఇప్పటికే గృహ వినియోగ LPG గ్యాస్ కనెక్షన్ ఉందా?",
+        "hi": "क्या आपके घर में पहले से कोई घरेलू LPG गैस कनेक्शन है?"
+      },
+      "synonyms": {
+        "en": ["lpg", "gas connection", "cylinder", "ujjwala", "deepam"],
+        "te": ["గ్యాస్ కనెక్షన్", "సిలిండర్", "దీపం"],
+        "hi": ["गैस कनेक्शन", "सिलेंडर", "एलपीजी", "उज्ज्वला"]
+      }
+    },
+    {
+      "key": "hasSchoolGoingChildClass1To12",
+      "type": "boolean",
+      "label": { "en": "School Child (Class 1 to 12)", "te": "పాఠశాల విద్యార్థి (1–12 తరగతి)", "hi": "स्कूली बच्चा (कक्षा 1 से 12)" },
+      "questionPrompt": {
+        "en": "Do you have any child currently enrolled and attending Class 1 through Class 12 (including Intermediate)?",
+        "te": "మీ ఇంట్లో 1 నుండి 12వ తరగతి (ఇంటర్మీడియట్ సహా) చదువుతున్న పిల్లలు ఉన్నారా?",
+        "hi": "क्या आपके परिवार में कोई बच्चा कक्षा 1 से 12 (इंटरमीडिएट सहित) में पढ़ रहा है?"
+      },
+      "synonyms": {
+        "en": ["school child", "school going", "class 1 to 12", "intermediate", "kids in school"],
+        "te": ["బడికి వెళ్ళే పిల్లలు", "ఇంటర్మీడియట్", "తరగతి"],
+        "hi": ["स्कूल जाने वाला बच्चा", "कक्षा 1 से 12", "इंटरमीडिएट"]
+      }
+    },
+    {
+      "key": "studentCourseLevel",
+      "type": "enum",
+      "label": { "en": "Current Education Level", "te": "ప్రస్తుత విద్యా స్థాయి", "hi": "वर्तमान शिक्षा स्तर" },
+      "questionPrompt": {
+        "en": "Which course level are you currently enrolled in (Class 1-10, Class 11-12, ITI, Polytechnic, UG/Degree/Engineering, or PG/PhD)?",
+        "te": "మీరు ప్రస్తుతం ఏ కోర్సు చదువుతున్నారు (1-10, ఇంటర్, ITI, పాలిటెక్నిక్, డిగ్రీ/B.Tech, లేదా PG/PhD)?",
+        "hi": "आप वर्तमान में किस स्तर की पढ़ाई कर रहे हैं (कक्षा 1-10, 11-12, ITI, पॉलिटेक्निक, स्नातक/डिग्री या PG/PhD)?"
+      },
+      "options": [
+        {
+          "value": "ug_degree_prof",
+          "label": { "en": "UG / Degree / Engineering / Medicine", "te": "డిగ్రీ / ఇంజనీరింగ్ / మెడిసిన్", "hi": "स्नातक / इंजीनियरिंग / मेडिकल" },
+          "synonyms": {
+            "en": ["ug", "undergraduate", "btech", "be", "bsc", "bcom", "ba", "mbbs", "degree", "engineering", "college"],
+            "te": ["డిగ్రీ", "బీటెక్", "ఇంజనీరింగ్", "కాలేజీ"],
+            "hi": ["स्नातक", "बीटेक", "इंजीनियरिंग", "डिग्री", "कॉलेज"]
+          }
+        },
+        {
+          "value": "pg_phd",
+          "label": { "en": "PG / MBA / MCA / PhD", "te": "పీజీ / ఎంబీఏ / ఎంసీఏ / పీహెచ్‌డీ", "hi": "पीजी / एमबीए / पीएचडी" },
+          "synonyms": {
+            "en": ["pg", "postgraduate", "mtech", "msc", "mba", "mca", "phd", "masters"],
+            "te": ["పీజీ", "ఎంటెక్", "ఎంబీఏ", "మాస్టర్స్"],
+            "hi": ["पीजी", "स्नातकोत्तर", "एमबीए", "एमटेक"]
+          }
+        },
+        {
+          "value": "polytechnic",
+          "label": { "en": "Polytechnic / Diploma", "te": "పాలిటెక్నిక్ / డిప్లొమా", "hi": "पॉलिटेक्निक / डिप्लोमा" },
+          "synonyms": {
+            "en": ["polytechnic", "diploma"],
+            "te": ["పాలిటెక్నిక్", "డిప్లొమా"],
+            "hi": ["पॉलिटेक्निक", "डिप्लोमा"]
+          }
+        },
+        {
+          "value": "iti",
+          "label": { "en": "ITI", "te": "ఐటీఐ (ITI)", "hi": "आईटीआई (ITI)" },
+          "synonyms": {
+            "en": ["iti", "industrial training"],
+            "te": ["ఐటీఐ"],
+            "hi": ["आईटीआई"]
+          }
+        },
+        {
+          "value": "class_11_12_inter",
+          "label": { "en": "Class 11 / 12 / Intermediate", "te": "11 / 12 తరగతి / ఇంటర్మీడియట్", "hi": "कक्षा 11 / 12 / इंटरमीडिएट" },
+          "synonyms": {
+            "en": ["class 11", "class 12", "intermediate", "inter", "junior college"],
+            "te": ["ఇంటర్", "ఇంటర్మీడియట్", "11వ", "12వ"],
+            "hi": ["इंटरमीडिएट", "11वीं", "12वीं"]
+          }
+        },
+        {
+          "value": "class_1_to_10",
+          "label": { "en": "Class 1 to 10", "te": "1 నుండి 10వ తరగతి", "hi": "कक्षा 1 से 10" },
+          "synonyms": {
+            "en": ["class 1", "primary", "high school", "10th"],
+            "te": ["పాఠశాల", "హైస్కూల్"],
+            "hi": ["स्कूल", "कक्षा 10"]
+          }
+        },
+        {
+          "value": "none",
+          "label": { "en": "Not Currently Studying", "te": "ప్రస్తుతం చదవడం లేదు", "hi": "वर्तमान में अध्ययनरत नहीं" },
+          "synonyms": {
+            "en": ["not studying"],
+            "te": ["చదవడం లేదు"],
+            "hi": ["पढ़ाई नहीं"]
+          }
+        }
+      ],
+      "synonyms": {
+        "en": ["course", "degree", "college", "class", "education"],
+        "te": ["కోర్సు", "చదువు", "డిగ్రీ"],
+        "hi": ["कोर्स", "पढ़ाई", "डिग्री"]
+      }
+    },
+    {
+      "key": "isRegularCollegeMode",
+      "type": "boolean",
+      "label": { "en": "Regular Full-Time / Convener Quota Admission", "te": "రెగ్యులర్ / కన్వీనర్ కోటా ప్రవేశం", "hi": "नियमित पूर्णकालिक / कन्वीनर कोटा प्रवेश" },
+      "questionPrompt": {
+        "en": "Are you studying as a regular full-time student admitted via convener/regular counseling (not distance or management quota)?",
+        "te": "మీరు రెగ్యులర్ ఫుల్-టైమ్ విద్యార్థిగా కన్వీనర్ కోటాలో (దూర విద్య కాకుండా) చదువుతున్నారా?",
+        "hi": "क्या आप नियमित पूर्णकालिक छात्र के रूप में (डिस्टेंस या मैनेजमेंट कोटा के बिना) अध्ययन कर रहे हैं?"
+      },
+      "synonyms": {
+        "en": ["regular student", "convener quota", "full time", "distance education"],
+        "te": ["రెగ్యులర్", "కన్వీనర్ కోటా"],
+        "hi": ["नियमित छात्र", "रेगुलर"]
+      }
+    },
+    {
+      "key": "class12Above80Percentile",
+      "type": "boolean",
+      "label": { "en": "Class 12 Score Above 80th Percentile", "te": "12వ తరగతిలో 80 పర్సంటైల్ పైన", "hi": "कक्षा 12 में 80वें पर्सेंटाइल से अधिक" },
+      "questionPrompt": {
+        "en": "Did you score above the 80th percentile in your Class 12 board examination?",
+        "te": "మీరు 12వ తరగతి / ఇంటర్ బోర్డు పరీక్షలలో 80వ పర్సంటైల్ కంటే ఎక్కువ సాధించారా?",
+        "hi": "क्या आपने कक्षा 12 की बोर्ड परीक्षा में 80वें पर्सेंटाइल से अधिक अंक प्राप्त किए हैं?"
+      },
+      "synonyms": {
+        "en": ["80th percentile", "merit", "class 12 marks", "board percentage"],
+        "te": ["80 పర్సంటైల్", "మెరిట్"],
+        "hi": ["80 पर्सेंटाइल", "मेरिट"]
+      }
+    },
+    {
+      "key": "coveredByPublicHealthScheme",
+      "type": "boolean",
+      "label": { "en": "Covered by CGHS / ECHS / CAPF", "te": "CGHS / ECHS / CAPF కవరేజీ", "hi": "CGHS / ECHS / CAPF स्वास्थ्य योजना" },
+      "questionPrompt": {
+        "en": "Are you currently covered under Central Govt health schemes like CGHS, ECHS, or CAPF?",
+        "te": "మీరు ప్రస్తుతం CGHS, ECHS లేదా CAPF వంటి కేంద్ర ప్రభుత్వ ఆరోగ్య పథకాల కింద ఉన్నారా?",
+        "hi": "क्या आप वर्तमान में CGHS, ECHS या CAPF जैसी केंद्रीय स्वास्थ्य योजनाओं के अंतर्गत आते हैं?"
+      },
+      "synonyms": {
+        "en": ["cghs", "echs", "capf", "esic"],
+        "te": ["సిజిహెచ్ఎస్", "ఇసిహెచ్ఎస్"],
+        "hi": ["सीजीएचएस", "ईसीएचएस"]
+      }
+    },
+    {
+      "key": "hasRegisteredFishermanId",
+      "type": "boolean",
+      "label": { "en": "Registered AP Fisherman ID", "te": "నమోదిత మత్స్యకార గుర్తింపు కార్డు", "hi": "पंजीकृत मछुआरा पहचान पत्र" },
+      "questionPrompt": {
+        "en": "Are you registered with the AP Fisheries Department with an active Fisherman ID?",
+        "te": "మీరు AP మత్స్య శాఖలో నమోదై మత్స్యకార ID కార్డు కలిగి ఉన్నారా?",
+        "hi": "क्या आप आंध्र प्रदेश मत्स्य विभाग में पंजीकृत हैं और आपके पास मछुआरा पहचान पत्र है?"
+      },
+      "synonyms": {
+        "en": ["fisherman id", "fisheries department"],
+        "te": ["మత్స్యకార కార్డు"],
+        "hi": ["मछुआरा कार्ड"]
+      }
+    },
+    {
+      "key": "ownsTraditionalHandloom",
+      "type": "boolean",
+      "label": { "en": "Owns Traditional Handloom", "te": "సొంత చేనేత మగ్గం ఉందా", "hi": "पारंपरिक हथकरघा (लूम) है" },
+      "questionPrompt": {
+        "en": "Does your family own and operate a traditional handloom registered with the Handlooms Department?",
+        "te": "మీ కుటుంబానికి చేనేత శాఖలో నమోదైన సొంత చేనేత మగ్గం ఉందా?",
+        "hi": "क्या आपके परिवार के पास पंजीकृत पारंपरिक हथकरघा है?"
+      },
+      "synonyms": {
+        "en": ["handloom", "loom"],
+        "te": ["మగ్గం", "చేనేత"],
+        "hi": ["हथकरघा"]
+      }
+    },
+    {
+      "key": "isRegisteredArtisanTrade",
+      "type": "boolean",
+      "label": { "en": "18 Traditional Vishwakarma Trades", "te": "18 సంప్రదాయ చేతివృత్తులలో ఒకటి", "hi": "18 पारंपरिक विश्वकर्मा व्यापारों में से एक" },
+      "questionPrompt": {
+        "en": "Are you self-employed in one of the 18 traditional hand-tool trades (carpenter, potter, tailor, cobbler, blacksmith, mason, barber, etc.)?",
+        "te": "మీరు 18 సంప్రదాయ చేతివృత్తులలో (వడ్రంగి, కుమ్మరి, దర్జీ, చెప్పులు కుట్టడం, తాపీ, కమ్మరి మొదలైనవి) స్వయం ఉపాధి పొందుతున్నారా?",
+        "hi": "क्या आप 18 पारंपरिक हस्तशिल्प व्यवसायों (बढ़ई, कुम्हार, दर्जी, मोची, लोहार, राजमिस्त्री, नाई आदि) में स्वरोजगार करते हैं?"
+      },
+      "synonyms": {
+        "en": ["traditional trade", "vishwakarma", "artisan trade"],
+        "te": ["సంప్రదాయ వృత్తి", "విశ్వకర్మ"],
+        "hi": ["पारंपरिक व्यवसाय", "विश्वकर्मा"]
+      }
+    },
+    {
+      "key": "hasStreetVendingCertOrLoR",
+      "type": "boolean",
+      "label": { "en": "Certificate of Vending / ULB LoR", "te": "వీధి వ్యాపార సర్టిఫికేట్ / LoR", "hi": "वेंडिंग प्रमाणपत्र / ULB सिफारिश पत्र" },
+      "questionPrompt": {
+        "en": "Do you hold a Certificate of Vending (CoV), ULB ID, or Letter of Recommendation from your Urban Local Body?",
+        "te": "మీ వద్ద మున్సిపాలిటీ జారీ చేసిన వీధి వ్యాపార సర్టిఫికేట్ (CoV) లేదా సిఫార్సు లేఖ (LoR) ఉందా?",
+        "hi": "क्या आपके पास नगर निकाय द्वारा जारी वेंडिंग प्रमाणपत्र (CoV) या सिफारिश पत्र (LoR) है?"
+      },
+      "synonyms": {
+        "en": ["certificate of vending", "cov", "lor", "vending card"],
+        "te": ["వెండింగ్ సర్టిఫికేట్"],
+        "hi": ["वेंडिंग सर्टिफिकेट"]
+      }
+    }
+  ]
+}

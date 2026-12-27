@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: sevasetu-gov-scheme-assistant
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node apps/server/dist/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22.14.0"
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: SERVE_CLIENT
+        value: "true"
+      - key: AWS_MODE
+        value: local
+      - key: AWS_REGION
+        value: ap-south-1
+      - key: USE_AWS_BEDROCK
+        value: "false"
+      - key: USE_AWS_TRANSCRIBE
+        value: "false"
+      - key: USE_AWS_POLLY
+        value: "false"
+      - key: USE_AWS_TRANSLATE
+        value: "false"
+      - key: USE_AWS_CLOUDWATCH
+        value: "false"
+      - key: LOCAL_TTS_ENGINE
+        value: neural-edge
+      - key: ADMIN_PASSCODE
+        generateValue: true

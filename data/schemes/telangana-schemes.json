@@ -1,0 +1,1047 @@
+{
+  "version": "2026.12",
+  "jurisdiction": "telangana",
+  "schemes": [
+    {
+      "id": "tg-rythu-bharosa",
+      "name": {
+        "en": "Rythu Bharosa (Telangana Farmer Investment Support)",
+        "te": "రైతు భరోసా (తెలంగాణ రైతు పెట్టుబడి సహాయం)",
+        "hi": "रैतु भरोसा (तेलंगाना किसान निवेश सहायता)"
+      },
+      "shortDescription": {
+        "en": "Rs 12,000 per acre per year crop investment assistance (Rs 6,000 per season for Vanakalam and Yasangi) for cultivable landholding & ROFR farmers in Telangana.",
+        "te": "తెలంగాణలో సాగు భూమి ఉన్న పట్టాదారు మరియు ROFR రైతులకు ఏడాదికి ఎకరాకు రూ. 12,000 (వానకాలం మరియు యాసంగికి రూ. 6,000 చొప్పున) పెట్టుబడి సహాయం.",
+        "hi": "तेलंगाना में खेती योग्य भूमि वाले पट्टादार और ROFR किसानों को प्रति एकड़ 12,000 रुपये प्रति वर्ष (दोनों फसल मौसमों में 6,000 रुपये) सहायता।"
+      },
+      "jurisdiction": "telangana",
+      "category": "farmer",
+      "benefitAmount": {
+        "en": "Rs 12,000 / acre / year",
+        "te": "ఎకరాకు ఏడాదికి రూ. 12,000",
+        "hi": "12,000 रुपये / एकड़ / वर्ष"
+      },
+      "benefitSummary": {
+        "en": "Direct Benefit Transfer to Pattadar Passbook and ROFR patta cultivators for active agricultural land (non-agricultural, real-estate, and fallow lands excluded).",
+        "te": "సాగులో ఉన్న వ్యవసాయ భూమి కలిగిన పట్టాదారు పాస్‌బుక్ మరియు ROFR పట్టా రైతులకు నేరుగా బ్యాంకు ఖాతాలో జమ.",
+        "hi": "पट्टादार पासबुक और ROFR पट्टा किसानों की सक्रिय कृषि भूमि हेतु सीधे बैंक खाते में डीबीटी सहायता।"
+      },
+      "officialSourceUrl": "https://rythubharosa.telangana.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": {
+        "en": "Department of Agriculture & Cooperation, Govt. of Telangana",
+        "te": "వ్యవసాయ మరియు సహకార శాఖ, తెలంగాణ ప్రభుత్వం",
+        "hi": "कृषि एवं सहकारिता विभाग, तेलंगाना सरकार"
+      },
+      "targetTags": ["farmer", "agriculture", "land", "telangana", "rythu_bharosa"],
+      "priorityQuestionOrder": ["state", "ownsAgriculturalLand", "totalLandAcres", "occupation"],
+      "requiredDocuments": [
+        {
+          "name": {
+            "en": "Pattadar Passbook (Bhu Bharati / Dharani) or ROFR Patta",
+            "te": "పట్టాదార్ పాస్‌బుక్ (భూ భారతి / ధరణి) లేదా ROFR పట్టా",
+            "hi": "पट्टादार पासबुक (भू भारती / धरणी) या ROFR पट्टा"
+          },
+          "mandatory": true
+        },
+        {
+          "name": { "en": "Aadhaar Card", "te": "ఆధార్ కార్డు", "hi": "आधार कार्ड" },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Aadhaar-linked Bank Account Passbook",
+            "te": "ఆధార్ అనుసంధాన బ్యాంకు ఖాతా పాస్‌బుక్",
+            "hi": "आधार-लिंक्ड बैंक खाता पासबुक"
+          },
+          "mandatory": true
+        }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Ensure your cultivable land is verified in Telangana revenue records (Bhu Bharati / Dharani) or ROFR registry.",
+          "Submit Aadhaar, Pattadar Passbook, and bank details to your local Agriculture Extension Officer (AEO) or Rythu Vedika.",
+          "Track Gram Sabha / AEO cultivation verification and seasonal DBT payout via rythubharosa.telangana.gov.in."
+        ],
+        "te": [
+          "మీ సాగు భూమి వివరాలు తెలంగాణ రెవెన్యూ రికార్డులలో (భూ భారతి / ధరణి) లేదా ROFR లో నమోదై ఉన్నాయని నిర్ధారించుకోండి.",
+          "స్థానిక వ్యవసాయ విస్తరణ అధికారి (AEO) లేదా రైతు వేదిక వద్ద ఆధార్, పట్టాదార్ పాస్‌బుక్ మరియు బ్యాంకు వివరాలు ఇవ్వండి.",
+          "గ్రామసభ సాగు ధృవీకరణ మరియు నిధుల జమ స్థితిని rythubharosa.telangana.gov.in లో చూడండి."
+        ],
+        "hi": [
+          "सुनिश्चित करें कि आपकी कृषि भूमि तेलंगाना राजस्व रिकॉर्ड (भू भारती / धरणी) या ROFR में सत्यापित है।",
+          "स्थानीय कृषि विस्तार अधिकारी (AEO) या रैतु वेदिका में आधार, पट्टादार पासबुक और बैंक विवरण जमा करें।",
+          "rythubharosa.telangana.gov.in पर सत्यापन व किस्त की स्थिति ट्रैक करें।"
+        ]
+      },
+      "officeToVisit": {
+        "name": {
+          "en": "Agriculture Extension Officer (AEO) / Rythu Vedika / Mandal Agriculture Office, Telangana",
+          "te": "వ్యవసాయ విస్తరణ అధికారి (AEO) / రైతు వేదిక / మండల వ్యవసాయ కార్యాలయం, తెలంగాణ",
+          "hi": "कृषि विस्तार अधिकारी (AEO) / रैतु वेदिका / मंडल कृषि कार्यालय, तेलंगाना"
+        },
+        "portalUrl": "https://rythubharosa.telangana.gov.in/",
+        "helpline": "040-23383520"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "tg_rythu_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "tg_rythu_state",
+            "field": "state",
+            "op": "eq",
+            "value": "telangana",
+            "label": {
+              "en": "Farmer cultivating land in Telangana",
+              "te": "తెలంగాణ రాష్ట్రంలో సాగు చేసే రైతు",
+              "hi": "तेलंगाना में खेती करने वाला किसान"
+            },
+            "failReason": {
+              "en": "Telangana Rythu Bharosa applies only to agricultural landholders in Telangana.",
+              "te": "తెలంగాణ రైతు భరోసా తెలంగాణ రాష్ట్ర రైతులకు మాత్రమే వర్తిస్తుంది.",
+              "hi": "तेलंगाना रैतु भरोसा केवल तेलंगाना के किसानों के लिए लागू है।"
+            },
+            "remediation": {
+              "en": "Farmers in Andhra Pradesh can apply for Annadata Sukhibhava (Rs 20,000/year), and farmers nationwide can apply for PM-KISAN.",
+              "te": "ఆంధ్రప్రదేశ్ రైతులు అన్నదాత సుఖీభవ పథకానికి మరియు ఇతర రాష్ట్రాల రైతులు PM-KISAN కు దరఖాస్తు చేయవచ్చు.",
+              "hi": "आंध्र प्रदेश के किसान अन्नदाता सुखीभव और अन्य राज्यों के किसान पीएम-किसान का लाभ ले सकते हैं।"
+            }
+          },
+          {
+            "type": "any",
+            "id": "tg_rythu_land",
+            "label": {
+              "en": "Holds cultivable Pattadar or ROFR agricultural land",
+              "te": "సాగుకు యోగ్యమైన పట్టాదారు లేదా ROFR భూమి కలిగి ఉండాలి",
+              "hi": "खेती योग्य पट्टादार या ROFR कृषि भूमि होनी चाहिए"
+            },
+            "failReason": {
+              "en": "Requires cultivable agricultural land (Pattadar passbook or ROFR patta); real-estate, industrial, and fallow plots are excluded.",
+              "te": "సాగులో ఉన్న పట్టాదారు లేదా ROFR భూమి ఉండాలి; బీడు లేదా రియల్ ఎస్టేట్ భూములు అనర్హం.",
+              "hi": "खेती योग्य कृषि भूमि (पट्टादार/ROFR) आवश्यक है; बंजर या गैर-कृषि भूमि पात्र नहीं है।"
+            },
+            "remediation": {
+              "en": "Land must be mutated as active cultivable agricultural land in Bhu Bharati / Dharani or ROFR records.",
+              "te": "భూ భారతి / ధరణి లేదా ROFR లో సాగు భూమిగా పట్టా నమోదై ఉండాలి.",
+              "hi": "भू भारती / धरणी या ROFR में सक्रिय कृषि भूमि के रूप में पंजीकरण होना चाहिए।"
+            },
+            "children": [
+              {
+                "type": "condition",
+                "id": "tg_rythu_land_bool",
+                "field": "ownsAgriculturalLand",
+                "op": "eq",
+                "value": true,
+                "label": { "en": "Owns cultivable agricultural land", "te": "సాగు భూమి ఉంది", "hi": "कृषि भूमि है" },
+                "failReason": { "en": "No agricultural land owned.", "te": "సాగు భూమి లేదు.", "hi": "कृषि भूमि नहीं।" },
+                "remediation": { "en": "Requires Pattadar or ROFR landholding.", "te": "పట్టాదార్ లేదా ROFR భూమి ఉండాలి.", "hi": "पट्टादार या ROFR भूमि आवश्यक है।" }
+              },
+              {
+                "type": "condition",
+                "id": "tg_rythu_acres",
+                "field": "totalLandAcres",
+                "op": "gt",
+                "value": 0,
+                "label": { "en": "Cultivable land > 0 acres", "te": "సాగు భూమి > 0 ఎకరాలు", "hi": "कृषि भूमि > 0 एकड़" },
+                "failReason": { "en": "Land area is 0 acres.", "te": "భూమి విస్తీర్ణం 0 ఎకరాలు.", "hi": "भूमि 0 एकड़।" },
+                "remediation": { "en": "Enter cultivable agricultural acres.", "te": "సాగు భూమి విస్తీర్ణాన్ని తెలపండి.", "hi": "कृषि भूमि का क्षेत्रफल बताएं।" }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tg-cheyutha-oap",
+      "name": {
+        "en": "Cheyutha / Aasara Old Age Pension (Telangana)",
+        "te": "చేయూత / ఆసరా వృద్ధాప్య పింఛన్ (తెలంగాణ)",
+        "hi": "चेयुता / आसरा वृद्धावस्था पेंशन (तेलंगाना)"
+      },
+      "shortDescription": {
+        "en": "Monthly social security pension for eligible BPL senior citizens aged 57 years and above in Telangana.",
+        "te": "తెలంగాణలోని BPL కుటుంబాలకు చెందిన 57 ఏళ్ళు మరియు అంతకంటే ఎక్కువ వయస్సు గల వృద్ధులకు నెలవారీ సామాజిక భద్రతా పింఛన్.",
+        "hi": "तेलंगाना में BPL परिवारों के 57 वर्ष और उससे अधिक आयु के वरिष्ठ नागरिकों के लिए मासिक सामाजिक सुरक्षा पेंशन।"
+      },
+      "jurisdiction": "telangana",
+      "category": "pension",
+      "benefitAmount": {
+        "en": "Rs 2,016 / month (Revised Cheyutha slab up to Rs 4,000)",
+        "te": "నెలకు రూ. 2,016 (చేయూత పెంపు రూ. 4,000 వరకు)",
+        "hi": "2,016 रुपये / माह (चेयुता संशोधित स्लैब 4,000 रुपये तक)"
+      },
+      "benefitSummary": {
+        "en": "Covers Telangana senior citizens aged 57+ with a White Ration / Food Security Card and family income below Rs 1.5L (rural) or Rs 2L (urban).",
+        "te": "తెల్ల రేషన్ / ఆహార భద్రతా కార్డు ఉండి, గ్రామీణ ప్రాంతంలో రూ. 1.5 లక్షల లోపు లేదా పట్టణంలో రూ. 2 లక్షల లోపు ఆదాయం ఉన్న 57+ వృద్ధులకు.",
+        "hi": "सफेद राशन/खाद्य सुरक्षा कार्ड और ग्रामीण आय 1.5 लाख या शहरी आय 2 लाख से कम वाले 57+ नागरिकों के लिए।"
+      },
+      "officialSourceUrl": "https://aasara.telangana.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": {
+        "en": "SERP / Panchayat Raj & Rural Development, Govt. of Telangana",
+        "te": "సెర్ప్ (SERP) / పంచాయతీరాజ్ శాఖ, తెలంగాణ ప్రభుత్వం",
+        "hi": "SERP / पंचायत राज एवं ग्रामीण विकास विभाग, तेलंगाना सरकार"
+      },
+      "targetTags": ["senior", "pension", "telangana", "aasara", "cheyutha", "old_age"],
+      "priorityQuestionOrder": [
+        "state",
+        "age",
+        "isBplOrWhiteRationCard",
+        "receivesOtherGovtPension",
+        "residenceArea",
+        "annualHouseholdIncome",
+        "isGovtEmployeeOrPensionerInFamily",
+        "isIncomeTaxPayer"
+      ],
+      "requiredDocuments": [
+        { "name": { "en": "Aadhaar Card & Age Proof (Voter ID / Birth / SSC)", "te": "ఆధార్ కార్డు & వయస్సు రుజువు", "hi": "आधार कार्ड व आयु प्रमाण" }, "mandatory": true },
+        { "name": { "en": "Telangana White Ration Card / Food Security Card", "te": "తెలంగాణ తెల్ల రేషన్ / ఆహార భద్రతా కార్డు", "hi": "तेलंगाना सफेद राशन / खाद्य सुरक्षा कार्ड" }, "mandatory": true },
+        { "name": { "en": "MeeSeva Income Certificate & Bank/Post Office Passbook", "te": "మీసేవ ఆదాయ ధృవీకరణ పత్రం & బ్యాంకు పాస్‌బుక్", "hi": "मीसेवा आय प्रमाणपत्र व बैंक पासबुक" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Submit your Praja Palana / Aasara pension application at the Gram Panchayat (MPDO office) in rural areas or Municipal / Praja Palana centre in urban areas.",
+          "Attach Aadhaar, White Ration Card, age proof, income certificate, and bank/post office passbook.",
+          "Track verification and beneficiary sanction on aasara.telangana.gov.in or prajapalana.telangana.gov.in."
+        ],
+        "te": [
+          "గ్రామీణ ప్రాంతాల్లో గ్రామ పంచాయతీ/MPDO కార్యాలయంలో లేదా పట్టణ ప్రాంతాల్లో మున్సిపల్/ప్రజాపాలన కేంద్రంలో దరఖాస్తు చేయండి.",
+          "ఆధార్, తెల్ల రేషన్ కార్డు, వయస్సు రుజువు, ఆదాయ ధృవీకరణ మరియు బ్యాంకు పాస్‌బుక్ జత చేయండి.",
+          "aasara.telangana.gov.in లేదా prajapalana.telangana.gov.in లో ఆమోద స్థితిని చూడండి."
+        ],
+        "hi": [
+          "ग्रामीण क्षेत्रों में ग्राम पंचायत/MPDO या शहरी क्षेत्रों में नगर पालिका/प्रजा पालना केंद्र में आवेदन जमा करें।",
+          "आधार, सफेद राशन कार्ड, आयु प्रमाण, आय प्रमाणपत्र और बैंक पासबुक संलग्न करें।",
+          "aasara.telangana.gov.in पर आवेदन की स्थिति देखें।"
+        ]
+      },
+      "officeToVisit": {
+        "name": {
+          "en": "Gram Panchayat / MPDO Office / Municipal Praja Palana Centre, Telangana",
+          "te": "గ్రామ పంచాయతీ / MPDO కార్యాలయం / మున్సిపల్ ప్రజాపాలన కేంద్రం, తెలంగాణ",
+          "hi": "ग्राम पंचायत / MPDO कार्यालय / नगर पालिका प्रजा पालना केंद्र, तेलंगाना"
+        },
+        "portalUrl": "https://aasara.telangana.gov.in/",
+        "helpline": "040-23383520"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "tg_oap_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "tg_oap_state",
+            "field": "state",
+            "op": "eq",
+            "value": "telangana",
+            "label": { "en": "Permanent resident of Telangana", "te": "తెలంగాణ నివాసి", "hi": "तेलंगाना का स्थायी निवासी" },
+            "failReason": { "en": "Aasara/Cheyutha pension applies only to Telangana residents.", "te": "ఆసరా/చేయూత పింఛన్ తెలంగాణ నివాసులకు మాత్రమే వర్తిస్తుంది.", "hi": "आसरा/चेयुता पेंशन केवल तेलंगाना निवासियों के लिए है।" },
+            "remediation": { "en": "AP residents aged 60+ qualify for NTR Bharosa; other states can check Central IGNOAPS.", "te": "AP నివాసులు NTR భరోసా మరియు ఇతర రాష్ట్రాల వారు కేంద్ర IGNOAPS చూడండి.", "hi": "AP निवासी NTR भरोसा और अन्य राज्यों के नागरिक IGNOAPS देखें।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_oap_age",
+            "field": "age",
+            "op": "gte",
+            "value": 57,
+            "label": { "en": "Age 57 years or above", "te": "వయస్సు 57 ఏళ్ళు లేదా అంతకంటే ఎక్కువ", "hi": "आयु 57 वर्ष या अधिक" },
+            "failReason": { "en": "Telangana Old Age Pension starts at age 57 (recorded age: {actualValue}).", "te": "తెలంగాణ వృద్ధాప్య పింఛన్ 57 ఏళ్ళ నుండి ప్రారంభమవుతుంది (మీ వయస్సు: {actualValue}).", "hi": "तेलंगाना वृद्धावस्था पेंशन 57 वर्ष से लागू होती है (आपकी आयु: {actualValue})।" },
+            "remediation": { "en": "You will qualify once you reach 57 years of age; check widow, weaver, or disability categories if applicable.", "te": "57 ఏళ్ళు నిండిన తర్వాత మీరు అర్హులవుతారు.", "hi": "57 वर्ष पूर्ण होने पर आप पात्र हो जाएंगे।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_oap_ration",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Holds Telangana White Ration / Food Security Card", "te": "తెలంగాణ తెల్ల రేషన్ / ఆహార భద్రతా కార్డు", "hi": "तेलंगाना सफेद राशन / खाद्य सुरक्षा कार्ड" },
+            "failReason": { "en": "White Ration Card / Food Security Card is required.", "te": "తెల్ల రేషన్ కార్డు / ఆహార భద్రతా కార్డు తప్పనిసరి.", "hi": "सफेद राशन / खाद्य सुरक्षा कार्ड आवश्यक है।" },
+            "remediation": { "en": "Apply for a Telangana Food Security Card via MeeSeva / Praja Palana if household income qualifies.", "te": "మీసేవ / ప్రజాపాలన ద్వారా తెల్ల రేషన్ కార్డు కోసం దరఖాస్తు చేయండి.", "hi": "मीसेवा / प्रजा पालना से नया खाद्य सुरक्षा कार्ड बनवाएं।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_oap_no_other",
+            "field": "receivesOtherGovtPension",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "Not receiving another government pension", "te": "మరో ప్రభుత్వ పింఛన్ పొందడం లేదు", "hi": "कोई अन्य सरकारी पेंशन नहीं" },
+            "failReason": { "en": "Beneficiaries already receiving another government pension are excluded.", "te": "ఇప్పటికే మరో ప్రభుత్వ పింఛన్ పొందుతున్నవారు అనర్హులు.", "hi": "पहले से अन्य सरकारी पेंशन लेने वाले अपात्र हैं।" },
+            "remediation": { "en": "Only one social security pension per person is allowed.", "te": "ఒక వ్యక్తికి ఒక పింఛన్ మాత్రమే అనుమతి ఉంటుంది.", "hi": "प्रति व्यक्ति केवल एक पेंशन अनुमन्य है।" }
+          },
+          {
+            "type": "when",
+            "id": "tg_oap_income_area",
+            "condition": {
+              "type": "condition",
+              "id": "tg_oap_is_urban",
+              "field": "residenceArea",
+              "op": "eq",
+              "value": "urban",
+              "label": { "en": "Urban area check", "te": "పట్టణ ప్రాంత తనిఖీ", "hi": "शहरी क्षेत्र जांच" },
+              "failReason": { "en": "Rural area.", "te": "గ్రామీణ ప్రాంతం.", "hi": "ग्रामीण क्षेत्र।" },
+              "remediation": { "en": "Rural limit applies.", "te": "గ్రామీణ పరిమితి.", "hi": "ग्रामीण सीमा।" }
+            },
+            "then": {
+              "type": "condition",
+              "id": "tg_oap_inc_u",
+              "field": "annualHouseholdIncome",
+              "op": "lt",
+              "value": 200000,
+              "label": { "en": "Urban annual family income < Rs 2,00,000", "te": "పట్టణ వార్షిక కుటుంబ ఆదాయం రూ. 2,00,000 లోపు", "hi": "शहरी वार्षिक आय < 2,00,000 रुपये" },
+              "failReason": { "en": "Urban annual income Rs {actualValue} reaches or exceeds Rs 2,00,000.", "te": "పట్టణ ఆదాయం రూ. {actualValue} గరిష్ట పరిమితి రూ. 2,00,000 లోపు ఉండాలి.", "hi": "शहरी आय {actualValue} रुपये 2,00,000 की सीमा से अधिक है।" },
+              "remediation": { "en": "Urban household annual income must be under Rs 2,00,000.", "te": "పట్టణ ప్రాంతంలో వార్షిక ఆదాయం రూ. 2,00,000 లోపు ఉండాలి.", "hi": "शहरी वार्षिक आय 2,00,000 रुपये से कम होनी चाहिए।" }
+            },
+            "else": {
+              "type": "condition",
+              "id": "tg_oap_inc_r",
+              "field": "annualHouseholdIncome",
+              "op": "lt",
+              "value": 150000,
+              "label": { "en": "Rural annual family income < Rs 1,50,000", "te": "గ్రామీణ వార్షిక కుటుంబ ఆదాయం రూ. 1,50,000 లోపు", "hi": "ग्रामीण वार्षिक आय < 1,50,000 रुपये" },
+              "failReason": { "en": "Rural annual income Rs {actualValue} reaches or exceeds Rs 1,50,000.", "te": "గ్రామీణ ఆదాయం రూ. {actualValue} గరిష్ట పరిమితి రూ. 1,50,000 లోపు ఉండాలి.", "hi": "ग्रामीण आय {actualValue} रुपये 1,50,000 की सीमा से अधिक है।" },
+              "remediation": { "en": "Rural household annual income must be under Rs 1,50,000.", "te": "గ్రామీణ ప్రాంతంలో వార్షిక ఆదాయం రూ. 1,50,000 లోపు ఉండాలి.", "hi": "ग्रामीण वार्षिक आय 1,50,000 रुपये से कम होनी चाहिए।" }
+            }
+          },
+          {
+            "type": "condition",
+            "id": "tg_oap_no_govt",
+            "field": "isGovtEmployeeOrPensionerInFamily",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "No regular Govt employee in family", "te": "కుటుంబంలో ప్రభుత్వ ఉద్యోగి లేరు", "hi": "परिवार में सरकारी कर्मचारी नहीं" },
+            "failReason": { "en": "Government employee/pensioner families are excluded.", "te": "ప్రభుత్వ ఉద్యోగుల కుటుంబాలు అనర్హులు.", "hi": "सरकारी कर्मचारियों के परिवार अपात्र हैं।" },
+            "remediation": { "en": "Must not have a regular government employee in the family.", "te": "కుటుంబంలో శాశ్వత ప్రభుత్వ ఉద్యోగి ఉండకూడదు.", "hi": "परिवार में नियमित सरकारी कर्मचारी नहीं होना चाहिए।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_oap_no_tax",
+            "field": "isIncomeTaxPayer",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "No Income Tax payer in family", "te": "ఆదాయపు పన్ను చెల్లింపుదారు లేరు", "hi": "परिवार में आयकर दाता नहीं" },
+            "failReason": { "en": "Income tax payers are excluded.", "te": "ఆదాయపు పన్ను చెల్లించేవారు అనర్హులు.", "hi": "आयकर दाता अपात्र हैं।" },
+            "remediation": { "en": "Household must not file/pay Income Tax.", "te": "కుటుంబం ఆదాయపు పన్ను చెల్లించే పరిధిలో ఉండకూడదు.", "hi": "परिवार को आयकर दाता नहीं होना चाहिए।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tg-cheyutha-widow",
+      "name": {
+        "en": "Cheyutha / Aasara Widow & Single Women Pension (Telangana)",
+        "te": "చేయూత / ఆసరా వితంతు & ఒంటరి మహిళా పింఛన్ (తెలంగాణ)",
+        "hi": "चेयुता / आसरा विधवा एवं एकल महिला पेंशन (तेलंगाना)"
+      },
+      "shortDescription": {
+        "en": "Monthly pension assistance for eligible BPL widows (18+) and unmarried/single women (18+) residing in Telangana.",
+        "te": "తెలంగాణలో నివసిస్తున్న BPL వితంతువులు (18+) మరియు ఒంటరి మహిళలకు (18+) నెలవారీ ఆసరా/చేయూత పింఛన్.",
+        "hi": "तेलंगाना में रहने वाली BPL विधवा (18+) और एकल महिलाओं (18+) के लिए मासिक पेंशन सहायता।"
+      },
+      "jurisdiction": "telangana",
+      "category": "pension",
+      "benefitAmount": { "en": "Rs 2,016 / month (Cheyutha slab up to Rs 4,000)", "te": "నెలకు రూ. 2,016 (చేయూత పెంపు)", "hi": "2,016 रुपये / माह" },
+      "benefitSummary": {
+        "en": "Covers widows and single women aged 18+ in Telangana holding a White Ration Card and meeting BPL income norms.",
+        "te": "తెల్ల రేషన్ కార్డు ఉండి ఆదాయ పరిమితిలో ఉన్న 18+ వితంతువులు మరియు ఒంటరి మహిళలకు నెలవారీ పింఛన్.",
+        "hi": "सफेद राशन कार्ड और आय सीमा के अंतर्गत आने वाली 18+ विधवा व एकल महिलाओं के लिए मासिक सहायता।"
+      },
+      "officialSourceUrl": "https://aasara.telangana.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "SERP, Govt. of Telangana", "te": "సెర్ప్ (SERP), తెలంగాణ ప్రభుత్వం", "hi": "SERP, तेलंगाना सरकार" },
+      "targetTags": ["widow", "single_woman", "women", "pension", "telangana", "aasara"],
+      "priorityQuestionOrder": ["state", "gender", "maritalStatus", "age", "isBplOrWhiteRationCard", "receivesOtherGovtPension", "residenceArea", "annualHouseholdIncome"],
+      "requiredDocuments": [
+        { "name": { "en": "Aadhaar Card & Telangana White Ration Card", "te": "ఆధార్ కార్డు & తెలంగాణ తెల్ల రేషన్ కార్డు", "hi": "आधार कार्ड व तेलंगाना सफेद राशन कार्ड" }, "mandatory": true },
+        { "name": { "en": "Husband's Death Certificate (Widow) OR Single Woman Residence/Income Proof", "te": "భర్త మరణ ధృవీకరణ పత్రం లేదా ఒంటరి మహిళా ధృవీకరణ", "hi": "पति का मृत्यु प्रमाणपत्र या एकल महिला प्रमाण" }, "mandatory": true },
+        { "name": { "en": "Bank / Post Office Passbook", "te": "బ్యాంకు లేదా పోస్ట్ ఆఫీస్ పాస్‌బుక్", "hi": "बैंक / डाकघर पासबुक" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Submit the widow/single-woman pension form with death/single-woman certificate at Gram Panchayat/MPDO or Municipal Praja Palana centre.",
+          "Track verification at aasara.telangana.gov.in."
+        ],
+        "te": [
+          "మరణ ధృవీకరణ లేదా ఒంటరి మహిళా ధృవీకరణ పత్రంతో గ్రామ పంచాయతీ/మున్సిపల్ ప్రజాపాలన కేంద్రంలో దరఖాస్తు చేయండి.",
+          "aasara.telangana.gov.in లో స్థితిని తనిఖీ చేయండి."
+        ],
+        "hi": [
+          "मृत्यु प्रमाणपत्र या एकल महिला प्रमाण के साथ ग्राम पंचायत/नगर निगम केंद्र में आवेदन करें।",
+          "aasara.telangana.gov.in पर स्थिति देखें।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Gram Panchayat / MPDO / Municipal Praja Palana Centre, Telangana", "te": "గ్రామ పంచాయతీ / MPDO / మున్సిపల్ ప్రజాపాలన కేంద్రం, తెలంగాణ", "hi": "ग्राम पंचायत / MPDO / नगर प्रजा पालना केंद्र, तेलंगाना" },
+        "portalUrl": "https://aasara.telangana.gov.in/"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "tg_widow_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "tg_widow_state",
+            "field": "state",
+            "op": "eq",
+            "value": "telangana",
+            "label": { "en": "Resident of Telangana", "te": "తెలంగాణ నివాసి", "hi": "तेलंगाना का निवासी" },
+            "failReason": { "en": "Applicable only in Telangana.", "te": "తెలంగాణ నివాసులకు మాత్రమే వర్తిస్తుంది.", "hi": "केवल तेलंगाना निवासियों के लिए लागू।" },
+            "remediation": { "en": "Check Central IGNWPS or your home state's widow pension.", "te": "కేంద్ర IGNWPS లేదా మీ రాష్ట్ర వితంతు పింఛన్ చూడండి.", "hi": "केंद्रीय IGNWPS या अपने राज्य की पेंशन देखें।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_widow_female",
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "label": { "en": "Female applicant", "te": "మహిళా దరఖాస్తుదారు", "hi": "महिला आवेदक" },
+            "failReason": { "en": "Restricted to women.", "te": "మహిళలకు మాత్రమే.", "hi": "केवल महिलाओं के लिए।" },
+            "remediation": { "en": "Men aged 57+ can apply for Old Age Pension.", "te": "57+ పురుషులు వృద్ధాప్య పింఛన్‌కు దరఖాస్తు చేయవచ్చు.", "hi": "57+ पुरुष वृद्धावस्था पेंशन के लिए आवेदन करें।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_widow_status",
+            "field": "maritalStatus",
+            "op": "in",
+            "value": ["widow", "single", "divorced_separated"],
+            "label": { "en": "Widow or Single/Separated woman", "te": "వితంతువు లేదా ఒంటరి/విడిపోయిన మహిళ", "hi": "विधवा या एकल/अलग महिला" },
+            "failReason": { "en": "Marital status ({actualValue}) is not eligible under Widow/Single Women category.", "te": "వైవాహిక స్థితి ({actualValue}) వితంతు/ఒంటరి మహిళా విభాగానికి సరిపోలదు.", "hi": "वैवाहिक स्थिति ({actualValue}) विधवा/एकल महिला श्रेणी के लिए पात्र नहीं है।" },
+            "remediation": { "en": "Married women aged 57+ qualify for Old Age Pension.", "te": "వివాహిత మహిళలు 57 ఏళ్ళ తర్వాత వృద్ధాప్య పింఛన్ పొందవచ్చు.", "hi": "विवाहित महिलाएं 57 वर्ष बाद वृद्धावस्था पेंशन ले सकती हैं।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_widow_age",
+            "field": "age",
+            "op": "gte",
+            "value": 18,
+            "label": { "en": "Age 18 years or above", "te": "వయస్సు 18 ఏళ్ళు లేదా ఎక్కువ", "hi": "आयु 18 वर्ष या अधिक" },
+            "failReason": { "en": "Minimum age is 18 years.", "te": "కనీస వయస్సు 18 ఏళ్ళు.", "hi": "न्यूनतम आयु 18 वर्ष है।" },
+            "remediation": { "en": "Eligible upon turning 18.", "te": "18 ఏళ్ళు నిండిన తర్వాత అర్హులు.", "hi": "18 वर्ष पूरे होने पर पात्र।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_widow_ration",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "White Ration Card / BPL", "te": "తెల్ల రేషన్ కార్డు", "hi": "सफेद राशन कार्ड / BPL" },
+            "failReason": { "en": "Requires Telangana White Ration / Food Security Card.", "te": "తెల్ల రేషన్ కార్డు తప్పనిసరి.", "hi": "सफेद राशन कार्ड आवश्यक है।" },
+            "remediation": { "en": "Apply for a Food Security Card via MeeSeva / Praja Palana.", "te": "మీసేవ ద్వారా ఆహార భద్రతా కార్డు పొందండి.", "hi": "मीसेवा से खाद्य सुरक्षा कार्ड बनवाएं।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_widow_no_other",
+            "field": "receivesOtherGovtPension",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "Not receiving another government pension", "te": "మరో ప్రభుత్వ పింఛన్ లేదు", "hi": "अन्य सरकारी पेंशन नहीं" },
+            "failReason": { "en": "Cannot combine multiple government pensions.", "te": "రెండు పింఛన్లు పొందలేరు.", "hi": "दो पेंशन एक साथ नहीं मिल सकतीं।" },
+            "remediation": { "en": "Eligible only if not drawing another govt pension.", "te": "మరో ప్రభుత్వ పింఛన్ లేనివారికి మాత్రమే.", "hi": "अन्य पेंशन न होने पर ही पात्र।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tg-cheyutha-disability",
+      "name": {
+        "en": "Cheyutha / Aasara Persons with Disabilities Pension (Telangana)",
+        "te": "చేయూత / ఆసరా దివ్యాంగుల పింఛన్ (తెలంగాణ)",
+        "hi": "चेयुता / आसरा दिव्यांग पेंशन (तेलंगाना)"
+      },
+      "shortDescription": {
+        "en": "Rs 4,016 per month financial pension (with no age bar) for Telangana citizens with 40%+ SADAREM-certified disability.",
+        "te": "తెలంగాణలో 40% పైన SADAREM వైకల్యం ఉన్నవారికి వయోపరిమితి లేకుండా నెలకు రూ. 4,016 పింఛన్.",
+        "hi": "तेलंगाना में 40%+ SADAREM प्रमाणित दिव्यांगजनों को बिना आयु सीमा के 4,016 रुपये प्रति माह पेंशन।"
+      },
+      "jurisdiction": "telangana",
+      "category": "pension",
+      "benefitAmount": { "en": "Rs 4,016 / month", "te": "నెలకు రూ. 4,016", "hi": "4,016 रुपये / माह" },
+      "benefitSummary": {
+        "en": "No minimum or maximum age limit; requires >= 40% SADAREM disability certificate and White Ration Card income eligibility.",
+        "te": "వయోపరిమితి లేకుండా 40%+ సదరం సర్టిఫికేట్ మరియు తెల్ల రేషన్ కార్డు ఉన్న దివ్యాంగులకు నెలకు రూ. 4,016.",
+        "hi": "बिना किसी आयु सीमा के 40%+ SADAREM प्रमाणपत्र और सफेद राशन कार्ड धारकों के लिए 4,016 रुपये मासिक।"
+      },
+      "officialSourceUrl": "https://aasara.telangana.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "SERP & Dept. for Empowerment of Persons with Disabilities, Telangana", "te": "దివ్యాంగుల సంక్షేమ & సెర్ప్ శాఖ, తెలంగాణ ప్రభుత్వం", "hi": "दिव्यांगजन सशक्तिकरण एवं SERP विभाग, तेलंगाना" },
+      "targetTags": ["disability", "divyang", "pension", "telangana", "sadarem", "aasara"],
+      "priorityQuestionOrder": ["state", "disabilityPercentage", "isBplOrWhiteRationCard", "receivesOtherGovtPension"],
+      "requiredDocuments": [
+        { "name": { "en": "SADAREM Certificate (>= 40% disability)", "te": "సదరం (SADAREM) సర్టిఫికేట్ (40%+)", "hi": "SADAREM प्रमाणपत्र (40%+)" }, "mandatory": true },
+        { "name": { "en": "Aadhaar Card & Telangana White Ration Card", "te": "ఆధార్ కార్డు & తెల్ల రేషన్ కార్డు", "hi": "आधार कार्ड व सफेद राशन कार्ड" }, "mandatory": true },
+        { "name": { "en": "Bank / Post Office Passbook", "te": "బ్యాంకు లేదా పోస్ట్ ఆఫీస్ పాస్‌బుక్", "hi": "बैंक / डाकघर पासबुक" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Obtain a SADAREM disability certificate (>= 40%) via MeeSeva medical board slot.",
+          "Submit application at Gram Panchayat / MPDO / Municipal Praja Palana centre."
+        ],
+        "te": [
+          "మీసేవ ద్వారా SADAREM మెడికల్ బోర్డు నుండి 40%+ సర్టిఫికేట్ పొందండి.",
+          "గ్రామ పంచాయతీ / MPDO / మున్సిపల్ ప్రజాపాలన కేంద్రంలో దరఖాస్తు చేయండి."
+        ],
+        "hi": [
+          "मीसेवा से मेडिकल बोर्ड स्लॉट बुक कर 40%+ SADAREM प्रमाणपत्र प्राप्त करें।",
+          "ग्राम पंचायत / MPDO / नगर निगम केंद्र में आवेदन जमा करें।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Gram Panchayat / MPDO / Municipal Centre & District SADAREM Hospital, Telangana", "te": "గ్రామ పంచాయతీ / MPDO / జిల్లా SADAREM ఆసుపత్రి, తెలంగాణ", "hi": "ग्राम पंचायत / MPDO / जिला SADAREM अस्पताल, तेलंगाना" },
+        "portalUrl": "https://aasara.telangana.gov.in/"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "tg_dis_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "tg_dis_state",
+            "field": "state",
+            "op": "eq",
+            "value": "telangana",
+            "label": { "en": "Resident of Telangana", "te": "తెలంగాణ నివాసి", "hi": "तेलंगाना का निवासी" },
+            "failReason": { "en": "Telangana state scheme only.", "te": "తెలంగాణ నివాసులకు మాత్రమే.", "hi": "केवल तेलंगाना निवासियों के लिए।" },
+            "remediation": { "en": "AP residents check NTR Bharosa Divyangula; others check Central IGNDPS.", "te": "AP వారు NTR భరోసా మరియు ఇతర రాష్ట్రాల వారు IGNDPS చూడండి.", "hi": "AP निवासी NTR भरोसा और अन्य राज्य के लोग IGNDPS देखें।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_dis_pct",
+            "field": "disabilityPercentage",
+            "op": "gte",
+            "value": 40,
+            "label": { "en": "SADAREM disability >= 40%", "te": "వైకల్య శాతం 40% లేదా ఎక్కువ", "hi": "SADAREM विकलांगता >= 40%" },
+            "failReason": { "en": "Requires >= 40% certified disability (recorded: {actualValue}%).", "te": "కనీసం 40% వైకల్యం ఉండాలి (నమోదైంది: {actualValue}%).", "hi": "कम से कम 40% दिव्यांगता आवश्यक है (दर्ज: {actualValue}%)।" },
+            "remediation": { "en": "Obtain an official SADAREM assessment showing >= 40%.", "te": "40%+ సదరం సర్టిఫికేట్ పొందండి.", "hi": "40%+ SADAREM प्रमाणपत्र प्राप्त करें।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_dis_ration",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "White Ration Card / Food Security Card", "te": "తెల్ల రేషన్ / ఆహార భద్రతా కార్డు", "hi": "सफेद राशन / खाद्य सुरक्षा कार्ड" },
+            "failReason": { "en": "Requires White Ration Card / BPL status.", "te": "తెల్ల రేషన్ కార్డు తప్పనిసరి.", "hi": "सफेद राशन कार्ड अनिवार्य है।" },
+            "remediation": { "en": "Apply for a Food Security Card if household income meets BPL norms.", "te": "ఆదాయ పరిమితిలో ఉంటే ఆహార భద్రతా కార్డు కోసం దరఖాస్తు చేయండి.", "hi": "BPL मानदंड में होने पर खाद्य सुरक्षा कार्ड बनवाएं।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_dis_no_other",
+            "field": "receivesOtherGovtPension",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "Not receiving another government pension", "te": "మరో ప్రభుత్వ పింఛన్ లేదు", "hi": "कोई अन्य सरकारी पेंशन नहीं" },
+            "failReason": { "en": "Cannot receive two government pensions.", "te": "ఒకేసారి రెండు పింఛన్లు పొందలేరు.", "hi": "दो सरकारी पेंशन एक साथ नहीं मिल सकतीं।" },
+            "remediation": { "en": "Eligible only if not receiving another government pension.", "te": "ఇతర ప్రభుత్వ పింఛన్ లేని పక్షంలో అర్హులు.", "hi": "अन्य सरकारी पेंशन न होने पर ही पात्र।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tg-mahalakshmi-lpg",
+      "name": {
+        "en": "Mahalakshmi Rs 500 LPG Cylinder Scheme (Telangana)",
+        "te": "మహాలక్ష్మి రూ. 500 గ్యాస్ సిలిండర్ పథకం (తెలంగాణ)",
+        "hi": "महालक्ष्मी 500 रुपये एलपीजी सिलेंडर योजना (तेलंगाना)"
+      },
+      "shortDescription": {
+        "en": "Provides subsidized domestic LPG gas cylinder refills at Rs 500 for eligible Telangana White Ration Card households with an active LPG connection.",
+        "te": "తెలంగాణలో తెల్ల రేషన్ కార్డు మరియు క్రియాశీల గ్యాస్ కనెక్షన్ ఉన్న కుటుంబాలకు రూ. 500 కే వంట గ్యాస్ సిలిండర్ సబ్సిడీ.",
+        "hi": "तेलंगाना के सफेद राशन कार्ड और सक्रिय एलपीजी कनेक्शन वाले परिवारों को 500 रुपये में रसोई गैस सिलेंडर सब्सिडी।"
+      },
+      "jurisdiction": "telangana",
+      "category": "clean_energy",
+      "benefitAmount": { "en": "LPG Cylinder at Rs 500 (DBT Subsidy)", "te": "రూ. 500 కే గ్యాస్ సిలిండర్", "hi": "500 रुपये में एलपीजी सिलेंडर (डीबीटी)" },
+      "benefitSummary": {
+        "en": "Subsidy differential above Rs 500 per domestic refill is credited directly to the beneficiary's Aadhaar-linked bank account.",
+        "te": "రూ. 500 కంటే అదనంగా చెల్లించిన సబ్సిడీ మొత్తం నేరుగా బ్యాంకు ఖాతాలో జమ చేయబడుతుంది.",
+        "hi": "500 रुपये से ऊपर की पूरी अंतर राशि सीधे बैंक खाते में डीबीटी द्वारा जमा होती है।"
+      },
+      "officialSourceUrl": "https://prajapalana.telangana.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "Civil Supplies & Consumer Affairs, Govt. of Telangana", "te": "పౌర సరఫరాల శాఖ, తెలంగాణ ప్రభుత్వం", "hi": "नागरिक आपूर्ति विभाग, तेलंगाना सरकार" },
+      "targetTags": ["women", "lpg", "gas", "cylinder", "telangana", "mahalakshmi", "cooking"],
+      "priorityQuestionOrder": ["state", "isBplOrWhiteRationCard", "hasExistingLpgConnection", "gender"],
+      "requiredDocuments": [
+        { "name": { "en": "Telangana White Ration Card / Food Security Card", "te": "తెలంగాణ తెల్ల రేషన్ / ఆహార భద్రతా కార్డు", "hi": "तेलंगाना सफेद राशन / खाद्य सुरक्षा कार्ड" }, "mandatory": true },
+        { "name": { "en": "Active Domestic LPG Consumer Number & Gas Book", "te": "క్రియాశీల గృహ LPG కనెక్షన్ వివరాలు", "hi": "सक्रिय घरेलू एलपीजी कनेक्शन विवरण" }, "mandatory": true },
+        { "name": { "en": "Aadhaar Card & Bank Passbook", "te": "ఆధార్ కార్డు & బ్యాంకు పాస్‌బుక్", "hi": "आधार कार्ड व बैंक पासबुक" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Ensure Praja Palana Mahalakshmi gas application & e-KYC linkage of Ration Card, Aadhaar, and LPG consumer number.",
+          "Book cylinder refill normally; subsidy differential above Rs 500 is credited via DBT.",
+          "Track status at prajapalana.telangana.gov.in or your Mandal/Municipal Praja Palana helpdesk."
+        ],
+        "te": [
+          "ప్రజాపాలన ద్వారా రేషన్ కార్డు, ఆధార్ మరియు గ్యాస్ కనెక్షన్ e-KYC లింక్ చేయించుకోండి.",
+          "సాధారణంగా సిలిండర్ బుక్ చేయండి; రూ. 500 పైబడిన సబ్సిడీ నేరుగా బ్యాంకు ఖాతాలో జమ అవుతుంది.",
+          "prajapalana.telangana.gov.in లో దరఖాస్తు స్థితిని తనిఖీ చేయండి."
+        ],
+        "hi": [
+          "प्रजा पालना पोर्टल/केंद्र में राशन कार्ड, आधार और एलपीजी नंबर की ई-केवाईसी लिंक कराएं।",
+          "सामान्य रूप से सिलेंडर बुक करें; 500 रुपये से ऊपर की सब्सिडी सीधे खाते में आएगी।",
+          "prajapalana.telangana.gov.in पर आवेदन की स्थिति जांचें।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Praja Palana Centre / Mandal Civil Supplies Office & Gas Distributor, Telangana", "te": "ప్రజాపాలన కేంద్రం / మండల పౌర సరఫరాల కార్యాలయం & గ్యాస్ ఏజెన్సీ, తెలంగాణ", "hi": "प्रजा पालना केंद्र / मंडल आपूर्ति कार्यालय एवं गैस एजेंसी, तेलंगाना" },
+        "portalUrl": "https://prajapalana.telangana.gov.in/",
+        "helpline": "1967"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "tg_maha_lpg_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "tg_maha_state",
+            "field": "state",
+            "op": "eq",
+            "value": "telangana",
+            "label": { "en": "Resident of Telangana", "te": "తెలంగాణ నివాసి", "hi": "तेलंगाना का निवासी" },
+            "failReason": { "en": "Applicable only to Telangana residents.", "te": "తెలంగాణ నివాసులకు మాత్రమే.", "hi": "केवल तेलंगाना निवासियों के लिए।" },
+            "remediation": { "en": "AP residents can check Deepam 2.0; others can check PMUY 2.0.", "te": "AP వారు దీపం 2.0 మరియు ఇతర రాష్ట్రాల వారు PMUY 2.0 చూడండి.", "hi": "AP निवासी दीपम 2.0 और अन्य राज्य के लोग PMUY 2.0 देखें।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_maha_ration",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Telangana White Ration / Food Security Card", "te": "తెలంగాణ తెల్ల రేషన్ / ఆహార భద్రతా కార్డు", "hi": "तेलंगाना सफेद राशन / खाद्य सुरक्षा कार्ड" },
+            "failReason": { "en": "White Ration Card / Food Security Card is mandatory.", "te": "తెల్ల రేషన్ కార్డు తప్పనిసరి.", "hi": "सफेद राशन कार्ड अनिवार्य है।" },
+            "remediation": { "en": "Apply for a Food Security Card if household income qualifies.", "te": "అర్హత ఉంటే ఆహార భద్రతా కార్డు కోసం దరఖాస్తు చేయండి.", "hi": "पात्र होने पर खाद्य सुरक्षा कार्ड बनवाएं।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_maha_lpg",
+            "field": "hasExistingLpgConnection",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Active domestic LPG connection mapped to household", "te": "క్రియాశీల గృహ LPG గ్యాస్ కనెక్షన్ ఉంది", "hi": "सक्रिय घरेलू एलपीजी कनेक्शन है" },
+            "failReason": { "en": "Subsidy applies to active LPG refills; you indicated no existing LPG connection.", "te": "ఇది గ్యాస్ రీఫిల్ సబ్సిడీ పథకం; మీకు ప్రస్తుత గ్యాస్ కనెక్షన్ లేదు.", "hi": "यह सब्सिडी सक्रिय एलपीजी कनेक्शन पर लागू होती है; आपके पास कनेक्शन नहीं है।" },
+            "remediation": { "en": "Obtain a deposit-free new LPG connection first under Central PMUY 2.0, then avail Rs 500 refills.", "te": "ముందుగా కేంద్ర PM Ujjwala 2.0 ద్వారా కొత్త గ్యాస్ కనెక్షన్ తీసుకుని ఆపై రూ. 500 రీఫిల్ పొందండి.", "hi": "पहले केंद्रीय पीएम उज्ज्वला 2.0 से नया कनेक्शन लें, फिर 500 रुपये सिलेंडर का लाभ लें।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tg-gruha-jyothi",
+      "name": {
+        "en": "Gruha Jyothi (200 Units Free Electricity - Telangana)",
+        "te": "గృహజ్యోతి (200 యూనిట్ల వరకు ఉచిత విద్యుత్ - తెలంగాణ)",
+        "hi": "गृह ज्योति (200 यूनिट मुफ्त बिजली - तेलंगाना)"
+      },
+      "shortDescription": {
+        "en": "Zero monthly electricity bill for Telangana White Ration Card domestic households consuming up to 200 units per month.",
+        "te": "తెలంగాణలో తెల్ల రేషన్ కార్డు ఉండి నెలకు 200 యూనిట్ల లోపు విద్యుత్ వాడే గృహ వినియోగదారులకు జీరో కరెంట్ బిల్లు.",
+        "hi": "तेलंगाना में प्रति माह 200 यूनिट तक बिजली खपत वाले सफेद राशन कार्ड घरेलू उपभोक्ताओं के लिए शून्य बिजली बिल।"
+      },
+      "jurisdiction": "telangana",
+      "category": "clean_energy",
+      "benefitAmount": { "en": "Up to 200 Units / month Free Electricity (Zero Bill)", "te": "నెలకు 200 యూనిట్ల వరకు ఉచిత విద్యుత్", "hi": "प्रति माह 200 यूनिट तक मुफ्त बिजली" },
+      "benefitSummary": {
+        "en": "Domestic electricity consumers with Aadhaar-mapped White Ration Cards pay zero bill when monthly consumption is <= 200 units.",
+        "te": "రేషన్ కార్డుతో ఆధార్ & విద్యుత్ మీటర్ లింక్ అయిన కుటుంబాలకు 200 యూనిట్ల వరకు బిల్లు పూర్తిగా ఉచితం.",
+        "hi": "आधार व बिजली मीटर से जुड़े सफेद राशन कार्ड परिवारों को 200 यूनिट तक शून्य बिल।"
+      },
+      "officialSourceUrl": "https://prajapalana.telangana.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "Energy Department (TGSPDCL / TGNPDCL), Govt. of Telangana", "te": "విద్యుత్ శాఖ (TGSPDCL / TGNPDCL), తెలంగాణ ప్రభుత్వం", "hi": "ऊर्जा विभाग (TGSPDCL / TGNPDCL), तेलंगाना सरकार" },
+      "targetTags": ["electricity", "power", "free_power", "telangana", "gruha_jyothi"],
+      "priorityQuestionOrder": ["state", "isBplOrWhiteRationCard", "monthlyElectricityUnits"],
+      "requiredDocuments": [
+        { "name": { "en": "Telangana White Ration Card / Food Security Card", "te": "తెలంగాణ తెల్ల రేషన్ / ఆహార భద్రతా కార్డు", "hi": "तेलंगाना सफेद राशन / खाद्य सुरक्षा कार्ड" }, "mandatory": true },
+        { "name": { "en": "Domestic Electricity Consumer Meter USC / Service Number", "te": "గృహ విద్యుత్ మీటర్ సర్వీస్ నంబర్ (USC)", "hi": "घरेलू बिजली मीटर सर्विस नंबर" }, "mandatory": true },
+        { "name": { "en": "Aadhaar Card", "te": "ఆధార్ కార్డు", "hi": "आधार कार्ड" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Submit Praja Palana Gruha Jyothi application with Ration Card, Aadhaar, and Electricity USC number.",
+          "Ensure meter mapping is updated at your local MPDO / Municipal Praja Palana helpdesk or electricity section office.",
+          "Zero bill is generated automatically when monthly consumption stays within 200 units."
+        ],
+        "te": [
+          "ప్రజాపాలన కేంద్రం లేదా మీసేవ/విద్యుత్ కార్యాలయంలో రేషన్ కార్డు, ఆధార్ మరియు మీటర్ USC నంబర్‌ను జత చేయండి.",
+          "నెలవారీ వినియోగం 200 యూనిట్ల లోపు ఉన్నప్పుడు జీరో బిల్లు వస్తుంది."
+        ],
+        "hi": [
+          "प्रजा पालना केंद्र या बिजली विभाग कार्यालय में राशन कार्ड, आधार और मीटर सर्विस नंबर लिंक कराएं।",
+          "मासिक खपत 200 यूनिट तक रहने पर शून्य बिल अपने आप जारी होगा।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Praja Palana Centre / Local TGSPDCL or TGNPDCL Electricity Office, Telangana", "te": "ప్రజాపాలన కేంద్రం / TGSPDCL లేదా TGNPDCL విద్యుత్ కార్యాలయం, తెలంగాణ", "hi": "प्रजा पालना केंद्र / स्थानीय बिजली विभाग कार्यालय, तेलंगाना" },
+        "portalUrl": "https://prajapalana.telangana.gov.in/",
+        "helpline": "1912"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "tg_gruha_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "tg_gruha_state",
+            "field": "state",
+            "op": "eq",
+            "value": "telangana",
+            "label": { "en": "Resident of Telangana", "te": "తెలంగాణ నివాసి", "hi": "तेलंगाना का निवासी" },
+            "failReason": { "en": "Gruha Jyothi applies only in Telangana.", "te": "గృహజ్యోతి తెలంగాణ రాష్ట్రానికి మాత్రమే.", "hi": "गृह ज्योति केवल तेलंगाना में लागू है।" },
+            "remediation": { "en": "Applies strictly to domestic meters in Telangana.", "te": "తెలంగాణ గృహ విద్యుత్ మీటర్లకు మాత్రమే వర్తిస్తుంది.", "hi": "केवल तेलंगाना के घरेलू बिजली मीटरों पर लागू।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_gruha_ration",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "White Ration Card / Food Security Card", "te": "తెల్ల రేషన్ / ఆహార భద్రతా కార్డు", "hi": "सफेद राशन / खाद्य सुरक्षा कार्ड" },
+            "failReason": { "en": "White Ration Card is mandatory for Gruha Jyothi.", "te": "తెల్ల రేషన్ కార్డు తప్పనిసరి.", "hi": "सफेद राशन कार्ड आवश्यक है।" },
+            "remediation": { "en": "Apply for a Food Security Card if household meets BPL criteria.", "te": "BPL అర్హత ఉంటే ఆహార భద్రతా కార్డు పొందండి.", "hi": "BPL मानदंड में होने पर खाद्य सुरक्षा कार्ड बनवाएं।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_gruha_units",
+            "field": "monthlyElectricityUnits",
+            "op": "lte",
+            "value": 200,
+            "label": { "en": "Monthly electricity consumption <= 200 units", "te": "నెలవారీ విద్యుత్ వినియోగం <= 200 యూనిట్లు", "hi": "मासिक बिजली खपत <= 200 यूनिट" },
+            "failReason": { "en": "Monthly electricity consumption ({actualValue} units) exceeds the 200-unit Gruha Jyothi ceiling.", "te": "నెలవారీ విద్యుత్ వినియోగం ({actualValue} యూనిట్లు) 200 యూనిట్ల పరిమితిని మించింది.", "hi": "मासिक बिजली खपत ({actualValue} यूनिट) 200 यूनिट की सीमा से अधिक है।" },
+            "remediation": { "en": "Reduce monthly domestic consumption to 200 units or below to receive a zero electricity bill.", "te": "నెలవారీ కరెంట్ వినియోగాన్ని 200 యూనిట్లు లేదా అంతకంటే తక్కువకు తగ్గిస్తే జీరో బిల్లు పొందవచ్చు.", "hi": "मासिक खपत 200 यूनिट या उससे कम होने पर शून्य बिजली बिल का लाभ मिलेगा।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tg-indiramma-indlu",
+      "name": {
+        "en": "Indiramma Indlu Housing Scheme (Telangana)",
+        "te": "ఇందిరమ్మ ఇండ్లు గృహ నిర్మాణ పథకం (తెలంగాణ)",
+        "hi": "इंदिरम्मा इंद्रलु आवास योजना (तेलंगाना)"
+      },
+      "shortDescription": {
+        "en": "Rs 5 Lakh financial assistance for homeless or kutcha-house BPL families in Telangana to construct a pucca house.",
+        "te": "తెలంగాణలో సొంత పక్కా ఇల్లు లేని నిరుపేద కుటుంబాలకు ఇల్లు కట్టుకోవడానికి రూ. 5 లక్షల ఆర్థిక సహాయం.",
+        "hi": "तेलंगाना में बेघर या कच्चे मकान वाले BPL परिवारों को पक्का मकान बनाने के लिए 5 लाख रुपये की सहायता।"
+      },
+      "jurisdiction": "telangana",
+      "category": "housing",
+      "benefitAmount": { "en": "Rs 5,00,000 Housing Construction Assistance", "te": "ఇంటి నిర్మాణానికి రూ. 5,00,000 సహాయం", "hi": "मकान निर्माण हेतु 5,00,000 रुपये सहायता" },
+      "benefitSummary": {
+        "en": "Covers houseless families and residents living in kutcha/dilapidated structures with a White Ration Card.",
+        "te": "పక్కా ఇల్లు లేని తెల్ల రేషన్ కార్డు కుటుంబాలకు ఇంటి నిర్మాణం కోసం దశలవారీగా రూ. 5 లక్షలు.",
+        "hi": "पक्के मकान से वंचित सफेद राशन कार्ड धारक परिवारों को निर्माण हेतु चरणबद्ध 5 लाख रुपये सहायता।"
+      },
+      "officialSourceUrl": "https://prajapalana.telangana.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "Housing Department, Govt. of Telangana", "te": "గృహ నిర్మాణ శాఖ, తెలంగాణ ప్రభుత్వం", "hi": "आवास विभाग, तेलंगाना सरकार" },
+      "targetTags": ["housing", "house", "telangana", "indiramma", "homeless"],
+      "priorityQuestionOrder": ["state", "hasPuccaHouse", "isBplOrWhiteRationCard"],
+      "requiredDocuments": [
+        { "name": { "en": "Aadhaar Card & Telangana White Ration Card", "te": "ఆధార్ కార్డు & తెలంగాణ తెల్ల రేషన్ కార్డు", "hi": "आधार कार्ड व तेलंगाना सफेद राशन कार्ड" }, "mandatory": true },
+        { "name": { "en": "Plot Ownership Document (if building on own plot) & Bank Passbook", "te": "స్థల పత్రాలు (సొంత స్థలం ఉంటే) & బ్యాంకు పాస్‌బుక్", "hi": "भूखंड दस्तावेज (यदि उपलब्ध हो) व बैंक पासबुक" }, "mandatory": false }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Submit Praja Palana / Indiramma Housing application at Gram Sabha / Praja Palana centre.",
+          "Undergo Indiramma Committee & revenue field verification confirming no existing pucca home.",
+          "Receive stage-wise DBT installments directly to bank account upon construction milestones."
+        ],
+        "te": [
+          "ప్రజాపాలన లేదా గ్రామసభలో ఇందిరమ్మ ఇండ్లు దరఖాస్తును సమర్పించండి.",
+          "పక్కా ఇల్లు లేదని ఇందిరమ్మ కమిటీ మరియు రెవెన్యూ క్షేత్రస్థాయి పరిశీలన పూర్తయ్యాక దశలవారీగా నిధులు జమ అవుతాయి."
+        ],
+        "hi": [
+          "ग्राम सभा या प्रजा पालना केंद्र में इंदिरम्मा आवास आवेदन जमा करें।",
+          "पक्का मकान न होने के सत्यापन के बाद निर्माण चरणों के अनुसार खाते में राशि भेजी जाएगी।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Gram Panchayat / Tahsildar / Municipal Praja Palana Office, Telangana", "te": "గ్రామ పంచాయతీ / తహసీల్దార్ / మున్సిపల్ ప్రజాపాలన కార్యాలయం, తెలంగాణ", "hi": "ग्राम पंचायत / तहसीलदार / नगर प्रजा पालना कार्यालय, तेलंगाना" },
+        "portalUrl": "https://prajapalana.telangana.gov.in/"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "tg_housing_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "tg_housing_state",
+            "field": "state",
+            "op": "eq",
+            "value": "telangana",
+            "label": { "en": "Resident of Telangana", "te": "తెలంగాణ నివాసి", "hi": "तेलंगाना का निवासी" },
+            "failReason": { "en": "Indiramma Indlu applies only in Telangana.", "te": "ఇందిరమ్మ ఇండ్లు తెలంగాణ రాష్ట్రానికి మాత్రమే.", "hi": "इंदिरम्मा आवास केवल तेलंगाना के लिए है।" },
+            "remediation": { "en": "Urban residents across India can check PMAY-U 2.0.", "te": "ఇతర ప్రాంతాల పట్టణ నివాసులు PMAY-U 2.0 చూడవచ్చు.", "hi": "अन्य शहरी निवासी PMAY-U 2.0 देख सकते हैं।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_housing_no_pucca",
+            "field": "hasPuccaHouse",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "Does not already own a pucca house", "te": "సొంత పక్కా ఇల్లు లేదు", "hi": "अपना पक्का मकान नहीं है" },
+            "failReason": { "en": "Families already owning a pucca house are excluded.", "te": "ఇప్పటికే పక్కా ఇల్లు ఉన్న కుటుంబాలు అనర్హులు.", "hi": "पक्का मकान रखने वाले परिवार अपात्र हैं।" },
+            "remediation": { "en": "Assistance is strictly for houseless or kutcha-house families.", "te": "పక్కా ఇల్లు లేని కుటుంబాలకు మాత్రమే ఈ పథకం వర్తిస్తుంది.", "hi": "केवल बेघर या कच्चे मकान वाले परिवार पात्र हैं।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_housing_ration",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "White Ration Card / BPL family", "te": "తెల్ల రేషన్ కార్డు / BPL కుటుంబం", "hi": "सफेद राशन कार्ड / BPL परिवार" },
+            "failReason": { "en": "Requires Telangana White Ration / Food Security Card.", "te": "తెల్ల రేషన్ కార్డు తప్పనిసరి.", "hi": "सफेद राशन कार्ड आवश्यक है।" },
+            "remediation": { "en": "Apply via Food Security Card / BPL verification.", "te": "తెల్ల రేషన్ కార్డు ద్వారా దరఖాస్తు చేయండి.", "hi": "खाद्य सुरक्षा कार्ड सत्यापन के बाद आवेदन करें।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tg-rajiv-aarogyasri",
+      "name": {
+        "en": "Rajiv Aarogyasri Health Scheme (Telangana Rs 10 Lakh Cover)",
+        "te": "రాజీవ్ ఆరోగ్యశ్రీ ఆరోగ్య పథకం (తెలంగాణ రూ. 10 లక్షల కవరేజీ)",
+        "hi": "राजीव आरोग्यश्री स्वास्थ्य योजना (तेलंगाना 10 लाख रुपये कवरेज)"
+      },
+      "shortDescription": {
+        "en": "Cashless secondary and tertiary medical treatment up to Rs 10 Lakh per family per year across network hospitals for Telangana BPL / White Ration Card families.",
+        "te": "తెలంగాణలోని తెల్ల రేషన్ కార్డు కుటుంబాలకు నెట్‌వర్క్ ఆసుపత్రులలో ఏడాదికి రూ. 10 లక్షల వరకు ఉచిత నగదు రహిత వైద్య చికిత్స.",
+        "hi": "तेलंगाना के सफेद राशन कार्ड धारक परिवारों को नेटवर्क अस्पतालों में प्रति वर्ष 10 लाख रुपये तक का कैशलेस इलाज।"
+      },
+      "jurisdiction": "telangana",
+      "category": "health",
+      "benefitAmount": { "en": "Up to Rs 10,00,000 / year Cashless Medical Cover", "te": "సంవత్సరానికి రూ. 10,00,000 వరకు ఉచిత వైద్యం", "hi": "10,00,000 रुपये / वर्ष तक कैशलेस उपचार" },
+      "benefitSummary": {
+        "en": "Covers 1,800+ specialty surgical and medical procedures on a family floater basis via Aarogya Mitra hospital desks.",
+        "te": "ఆరోగ్య మిత్ర డెస్క్‌ల ద్వారా 1,800+ ప్రత్యేక శస్త్రచికిత్సలు మరియు వైద్య సేవలు పూర్తిగా నగదు రహితంగా అందుతాయి.",
+        "hi": "आरोग्य मित्र डेस्क के माध्यम से 1,800+ विशेष चिकित्सा व सर्जरी प्रक्रियाओं का मुफ्त कैशलेस कवरेज।"
+      },
+      "officialSourceUrl": "https://www.rajivaarogyasri.telangana.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "Aarogyasri Health Care Trust, Govt. of Telangana", "te": "ఆరోగ్యశ్రీ హెల్త్ కేర్ ట్రస్ట్, తెలంగాణ ప్రభుత్వం", "hi": "आरोग्यश्री हेल्थ केयर ट्रस्ट, तेलंगाना सरकार" },
+      "targetTags": ["health", "hospital", "medical", "telangana", "aarogyasri", "insurance"],
+      "priorityQuestionOrder": ["state", "isBplOrWhiteRationCard"],
+      "requiredDocuments": [
+        { "name": { "en": "Telangana White Ration Card / Food Security Card", "te": "తెలంగాణ తెల్ల రేషన్ / ఆహార భద్రతా కార్డు", "hi": "तेलंगाना सफेद राशन / खाद्य सुरक्षा कार्ड" }, "mandatory": true },
+        { "name": { "en": "Aadhaar Card & Aarogyasri Card (if issued)", "te": "ఆధార్ కార్డు & ఆరోగ్యశ్రీ కార్డు", "hi": "आधार कार्ड व आरोग्यश्री कार्ड" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "No prior online application is required before hospitalization.",
+          "Visit any empanelled government or private network hospital and present your White Ration Card & Aadhaar at the Aarogya Mitra helpdesk.",
+          "Aarogya Mitra initiates cashless pre-authorization directly with the Trust."
+        ],
+        "te": [
+          "చికిత్సకు ముందుగా ప్రత్యేక దరఖాస్తు అవసరం లేదు.",
+          "నెట్‌వర్క్ ఆసుపత్రిలోని ఆరోగ్య మిత్ర హెల్ప్‌డెస్క్ వద్ద మీ తెల్ల రేషన్ కార్డు మరియు ఆధార్ చూపించండి.",
+          "ఆరోగ్య మిత్ర నగదు రహిత వైద్య ఆమోదాన్ని ప్రారంభిస్తారు."
+        ],
+        "hi": [
+          "इलाज से पहले अलग ऑनलाइन आवेदन की आवश्यकता नहीं है।",
+          "किसी भी सूचीबद्ध अस्पताल के आरोग्य मित्र डेस्क पर सफेद राशन कार्ड व आधार प्रस्तुत करें।",
+          "आरोग्य मित्र सीधे कैशलेस पूर्व-अनुमोदन की प्रक्रिया पूरा करेगा।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Empanelled Network Hospital Aarogya Mitra Helpdesk, Telangana", "te": "నెట్‌వర్క్ ఆసుపత్రి ఆరోగ్య మిత్ర హెల్ప్‌డెస్క్, తెలంగాణ", "hi": "सूचीबद्ध अस्पताल आरोग्य मित्र हेल्पडेस्क, तेलंगाना" },
+        "portalUrl": "https://www.rajivaarogyasri.telangana.gov.in/",
+        "helpline": "104"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "tg_arogya_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "tg_arogya_state",
+            "field": "state",
+            "op": "eq",
+            "value": "telangana",
+            "label": { "en": "Resident of Telangana", "te": "తెలంగాణ నివాసి", "hi": "तेलंगाना का निवासी" },
+            "failReason": { "en": "Rajiv Aarogyasri covers residents of Telangana.", "te": "రాజీవ్ ఆరోగ్యశ్రీ తెలంగాణ నివాసులకు మాత్రమే వర్తిస్తుంది.", "hi": "राजीव आरोग्यश्री केवल तेलंगाना निवासियों के लिए है।" },
+            "remediation": { "en": "AP residents check Dr. NTR Vaidya Seva; seniors 70+ anywhere qualify for AB PM-JAY Vay Vandana.", "te": "AP నివాసులు డా. NTR వైద్య సేవ మరియు 70+ వారు ఆయుష్మాన్ వయ వందన చూడండి.", "hi": "AP निवासी डॉ. NTR वैद्य सेवा और 70+ नागरिक आयुष्मान वय वंदना देखें।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_arogya_ration",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Holds Telangana White Ration / Food Security Card (BPL)", "te": "తెలంగాణ తెల్ల రేషన్ / ఆహార భద్రతా కార్డు కలిగి ఉన్నారు", "hi": "तेलंगाना सफेद राशन / खाद्य सुरक्षा कार्ड धारक" },
+            "failReason": { "en": "Requires an active Telangana White Ration Card / Food Security Card.", "te": "చెల్లుబాటు అయ్యే తెల్ల రేషన్ కార్డు / ఆహార భద్రతా కార్డు తప్పనిసరి.", "hi": "वैध सफेद राशन / खाद्य सुरक्षा कार्ड आवश्यक है।" },
+            "remediation": { "en": "Obtain a Food Security Card if your family meets BPL criteria; seniors 70+ qualify for AB PM-JAY Vay Vandana without ration card.", "te": "BPL అర్హత ఉంటే ఆహార భద్రతా కార్డు పొందండి; 70+ వృద్ధులు రేషన్ కార్డు లేకున్నా ఆయుష్మాన్ వయ వందనకు అర్హులు.", "hi": "BPL होने पर खाद्य सुरक्षा कार्ड बनवाएं; 70+ वरिष्ठ बिना राशन कार्ड के आयुष्मान वय वंदना ले सकते हैं।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "tg-epass-post-matric",
+      "name": {
+        "en": "Telangana ePASS Post-Matric Scholarship (RTF & MTF)",
+        "te": "తెలంగాణ ePASS పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్ (ఫీజు & వసతి సహాయం)",
+        "hi": "तेलंगाना ePASS पोस्ट-मैट्रिक छात्रवृत्ति (शुल्क एवं भत्ता सहायता)"
+      },
+      "shortDescription": {
+        "en": "Tuition Fee Reimbursement (RTF) and Maintenance Allowance (MTF) for Telangana SC, ST, BC, EBC, Minority, and PwD students studying Intermediate to PG.",
+        "te": "తెలంగాణలో ఇంటర్ నుండి PG వరకు చదువుతున్న SC, ST, BC, EBC, మైనారిటీ, దివ్యాంగ విద్యార్థులకు ఫీజు రీయింబర్స్‌మెంట్ (RTF) మరియు మెస్/నిర్వహణ భత్యం (MTF).",
+        "hi": "तेलंगाना के SC, ST, BC, EBC, अल्पसंख्यक व दिव्यांग छात्रों को इंटर से पीजी तक शुल्क प्रतिपूर्ति व भत्ता।"
+      },
+      "jurisdiction": "telangana",
+      "category": "education",
+      "benefitAmount": { "en": "Tuition Fee Reimbursement (RTF) + Maintenance Allowance (MTF)", "te": "పూర్తి ట్యూషన్ ఫీజు రీయింబర్స్‌మెంట్ + మెస్ భత్యం", "hi": "ट्यूशन शुल्क प्रतिपूर्ति (RTF) + मासिक भत्ता (MTF)" },
+      "benefitSummary": {
+        "en": "Applies to Convener-quota regular students (75%+ attendance). Income limit: SC/ST <= Rs 2L, BC/EBC/Minority <= Rs 1.5L (rural) or Rs 2L (urban).",
+        "te": "కన్వీనర్ కోటా రెగ్యులర్ విద్యార్థులకు (75%+ హాజరు). ఆదాయ పరిమితి: SC/ST రూ. 2 లక్షలు, BC/EBC/మైనారిటీ రూ. 1.5 లక్షలు (గ్రామీణ) / రూ. 2 లక్షలు (పట్టణ).",
+        "hi": "कन्वीनर कोटा नियमित छात्रों के लिए (75%+ उपस्थिति)। आय सीमा: SC/ST <= 2 लाख, BC/EBC/अल्पसंख्यक <= 1.5 लाख (ग्रामीण) या 2 लाख (शहरी)।"
+      },
+      "officialSourceUrl": "https://telanganaepass.cgg.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "Scheduled Castes, Tribal, BC & Minority Welfare Depts., Telangana", "te": "సంక్షేమ శాఖలు, తెలంగాణ ప్రభుత్వం", "hi": "कल्याण विभाग, तेलंगाना सरकार" },
+      "targetTags": ["student", "scholarship", "college", "btech", "telangana", "epass"],
+      "priorityQuestionOrder": ["state", "occupation", "studentCourseLevel", "isRegularCollegeMode", "socialCategory", "residenceArea", "annualHouseholdIncome"],
+      "requiredDocuments": [
+        { "name": { "en": "MeeSeva Caste & Income Certificate", "te": "మీసేవ కుల మరియు ఆదాయ ధృవీకరణ పత్రాలు", "hi": "मीसेवा जाति व आय प्रमाणपत्र" }, "mandatory": true },
+        { "name": { "en": "7-Year Study/Bonafide Certificates & CET Convener Allotment Order", "te": "7 ఏళ్ళ స్టడీ సర్టిఫికేట్లు & కన్వీనర్ అలాట్‌మెంట్ ఆర్డర్", "hi": "7 वर्ष का अध्ययन प्रमाणपत्र व कन्वीनर आवंटन आदेश" }, "mandatory": true },
+        { "name": { "en": "Aadhaar-seeded Bank Account & College Bonafide", "te": "ఆధార్ లింక్ అయిన బ్యాంకు ఖాతా & కాలేజీ బోనఫైడ్", "hi": "आधार-लिंक्ड बैंक खाता व कॉलेज बोनाफाइड" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Obtain MeeSeva Caste & Income Certificates and secure Convener Quota admission via DOST / EAPCET / ECET / ICET.",
+          "Register online at telanganaepass.cgg.gov.in under Post-Matric Scholarships and upload CET allotment & bonafide documents.",
+          "Submit printed application with biometric verification at your college for District Welfare verification."
+        ],
+        "te": [
+          "మీసేవ కుల, ఆదాయ పత్రాలు పొంది DOST / EAPCET / ICET కన్వీనర్ కోటాలో ప్రవేశం పొందండి.",
+          "telanganaepass.cgg.gov.in లో ఆన్‌లైన్‌లో నమోదు చేసుకుని పత్రాలు అప్‌లోడ్ చేయండి.",
+          "కళాశాల బయోమెట్రిక్ మరియు జిల్లా సంక్షేమ అధికారి ధృవీకరణ పూర్తి చేయండి."
+        ],
+        "hi": [
+          "मीसेवा जाति व आय प्रमाणपत्र लें और कन्वीनर कोटा काउंसलिंग से प्रवेश पाएं।",
+          "telanganaepass.cgg.gov.in पर ऑनलाइन आवेदन भरकर दस्तावेज अपलोड करें।",
+          "कॉलेज में बायोमेट्रिक व जिला कल्याण कार्यालय सत्यापन कराएं।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "College Scholarship Cell & District Welfare Office / telanganaepass.cgg.gov.in", "te": "కళాశాల స్కాలర్‌షిప్ విభాగం & జిల్లా సంక్షేమ కార్యాలయం, తెలంగాణ", "hi": "कॉलेज छात्रवृत्ति सेल व जिला कल्याण कार्यालय, तेलंगाना" },
+        "portalUrl": "https://telanganaepass.cgg.gov.in/",
+        "helpline": "040-23390228"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "tg_epass_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "tg_epass_state",
+            "field": "state",
+            "op": "eq",
+            "value": "telangana",
+            "label": { "en": "Domicile of Telangana", "te": "తెలంగాణ స్థానికత", "hi": "तेलंगाना का मूल निवासी" },
+            "failReason": { "en": "Telangana ePASS covers Telangana domicile students.", "te": "తెలంగాణ ePASS తెలంగాణ స్థానిక విద్యార్థులకు మాత్రమే.", "hi": "तेलंगाना ePASS केवल तेलंगाना के छात्रों के लिए है।" },
+            "remediation": { "en": "AP students check Jnanabhumi; others check Central NSP.", "te": "AP విద్యార్థులు జ్ఞానభూమి మరియు ఇతర రాష్ట్రాల వారు NSP చూడండి.", "hi": "AP छात्र ज्ञानभूमि और अन्य छात्र केंद्रीय NSP देखें।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_epass_student",
+            "field": "occupation",
+            "op": "eq",
+            "value": "student",
+            "label": { "en": "Applicant is a student", "te": "దరఖాస్తుదారు విద్యార్థి", "hi": "आवेदक छात्र हो" },
+            "failReason": { "en": "Only enrolled students qualify.", "te": "నమోదైన విద్యార్థులకు మాత్రమే.", "hi": "केवल नामांकित छात्र ही पात्र हैं।" },
+            "remediation": { "en": "Must be enrolled in a post-matriculation program.", "te": "పోస్ట్-మెట్రిక్ కోర్సులో ప్రవేశం ఉండాలి.", "hi": "पोस्ट-मैट्रिक कोर्स में नामांकन आवश्यक है।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_epass_level",
+            "field": "studentCourseLevel",
+            "op": "in",
+            "value": ["class_11_12_inter", "iti", "polytechnic", "ug_degree_prof", "pg_phd"],
+            "label": { "en": "Post-matric course (Inter, ITI, Polytechnic, UG, PG)", "te": "పోస్ట్-మెట్రిక్ కోర్సు (ఇంటర్ నుండి PG వరకు)", "hi": "पोस्ट-मैट्रिक पाठ्यक्रम (इंटर से पीजी)" },
+            "failReason": { "en": "Covers Class 11/Inter through PG/PhD (recorded: {actualValue}).", "te": "ఇంటర్ నుండి PG వరకు కోర్సులకు వర్తిస్తుంది.", "hi": "कक्षा 11/इंटर से पीजी तक लागू है।" },
+            "remediation": { "en": "Enroll in Intermediate, ITI, Polytechnic, Degree, or PG.", "te": "ఇంటర్, ITI, పాలిటెక్నిక్, డిగ్రీ లేదా PG లో చదువుతుండాలి.", "hi": "इंटर, ITI, पॉलिटेक्निक, डिग्री या पीजी में नामांकन आवश्यक है।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_epass_convener",
+            "field": "isRegularCollegeMode",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Convener quota regular mode", "te": "కన్వీనర్ కోటా రెగ్యులర్ విద్యార్థి", "hi": "कन्वीनर कोटा नियमित छात्र" },
+            "failReason": { "en": "Management quota and distance students are generally excluded.", "te": "మేనేజ్‌మెంట్ కోటా మరియు దూర విద్య విద్యార్థులు అనర్హులు.", "hi": "मैनेजमेंट कोटा व दूरस्थ छात्र अपात्र हैं।" },
+            "remediation": { "en": "Admission via centralized CET/DOST counseling is required.", "te": "సెంట్రలైజ్డ్ కన్వీనర్ కౌన్సెలింగ్ ద్వారా ప్రవేశం పొందాలి.", "hi": "केंद्रीकृत कन्वीनर काउंसलिंग द्वारा प्रवेश आवश्यक है।" }
+          },
+          {
+            "type": "condition",
+            "id": "tg_epass_cat",
+            "field": "socialCategory",
+            "op": "in",
+            "value": ["sc", "st", "obc", "ebc", "minority"],
+            "label": { "en": "SC, ST, BC/OBC, EBC, or Minority category", "te": "SC, ST, BC/OBC, EBC లేదా మైనారిటీ", "hi": "SC, ST, BC/OBC, EBC या अल्पसंख्यक" },
+            "failReason": { "en": "Social category ({actualValue}) is outside welfare scholarship groups.", "te": "సామాజిక వర్గం ({actualValue}) వెల్ఫేర్ స్కాలర్‌షిప్ పరిధిలో లేదు.", "hi": "सामाजिक वर्ग ({actualValue}) कल्याण छात्रवृत्ति श्रेणी में नहीं है।" },
+            "remediation": { "en": "General category merit students above 80th percentile in Class 12 can apply for Central PM-USP CSSS.", "te": "జనరల్ వర్గ విద్యార్థులు మెరిట్ ఆధారంగా కేంద్ర PM-USP CSSS చూడవచ్చు.", "hi": "सामान्य वर्ग के छात्र मेरिट के आधार पर केंद्रीय PM-USP CSSS देख सकते हैं।" }
+          },
+          {
+            "type": "when",
+            "id": "tg_epass_cat_income",
+            "condition": {
+              "type": "condition",
+              "id": "tg_epass_is_scst",
+              "field": "socialCategory",
+              "op": "in",
+              "value": ["sc", "st"],
+              "label": { "en": "SC/ST category check", "te": "SC/ST వర్గ తనిఖీ", "hi": "SC/ST वर्ग जांच" },
+              "failReason": { "en": "BC/EBC/Minority check.", "te": "BC/EBC/మైనారిటీ.", "hi": "BC/EBC/अल्पसंख्यक।" },
+              "remediation": { "en": "Area income limit applies.", "te": "ప్రాంత ఆదాయ పరిమితి వర్తిస్తుంది.", "hi": "क्षेत्रीय आय सीमा लागू।" }
+            },
+            "then": {
+              "type": "condition",
+              "id": "tg_epass_inc_scst",
+              "field": "annualHouseholdIncome",
+              "op": "lte",
+              "value": 200000,
+              "label": { "en": "SC/ST annual family income <= Rs 2,00,000", "te": "SC/ST వార్షిక కుటుంబ ఆదాయం <= రూ. 2,00,000", "hi": "SC/ST वार्षिक आय <= 2,00,000 रुपये" },
+              "failReason": { "en": "Annual income Rs {actualValue} exceeds the Rs 2,00,000 SC/ST ePASS limit.", "te": "వార్షిక ఆదాయం రూ. {actualValue} SC/ST పరిమితి రూ. 2,00,000 మించింది.", "hi": "वार्षिक आय {actualValue} रुपये SC/ST की 2,00,000 सीमा से अधिक है।" },
+              "remediation": { "en": "Up to Rs 2.5L SC students may qualify under Central Post-Matric guidelines or PM-USP CSSS (up to Rs 4.5L).", "te": "రూ. 2.5 లక్షల లోపు కేంద్ర NSP పోస్ట్-మెట్రిక్ లేదా రూ. 4.5 లక్షల లోపు CSSS చూడండి.", "hi": "2.5 लाख तक केंद्रीय पोस्ट-मैट्रिक या 4.5 लाख तक CSSS देखें।" }
+            },
+            "else": {
+              "type": "when",
+              "id": "tg_epass_bc_area",
+              "condition": {
+                "type": "condition",
+                "id": "tg_epass_urban",
+                "field": "residenceArea",
+                "op": "eq",
+                "value": "urban",
+                "label": { "en": "Urban area check", "te": "పట్టణ ప్రాంత తనిఖీ", "hi": "शहरी क्षेत्र जांच" },
+                "failReason": { "en": "Rural area.", "te": "గ్రామీణ ప్రాంతం.", "hi": "ग्रामीण क्षेत्र।" },
+                "remediation": { "en": "Rural limit.", "te": "గ్రామీణ పరిమితి.", "hi": "ग्रामीण सीमा।" }
+              },
+              "then": {
+                "type": "condition",
+                "id": "tg_epass_inc_bc_u",
+                "field": "annualHouseholdIncome",
+                "op": "lte",
+                "value": 200000,
+                "label": { "en": "Urban BC/EBC/Minority annual income <= Rs 2,00,000", "te": "పట్టణ BC/EBC/మైనారిటీ ఆదాయం <= రూ. 2,00,000", "hi": "शहरी BC/EBC/अल्पसंख्यक आय <= 2,00,000 रुपये" },
+                "failReason": { "en": "Urban income Rs {actualValue} exceeds Rs 2,00,000 cap.", "te": "పట్టణ ఆదాయం రూ. {actualValue} రూ. 2,00,000 మించింది.", "hi": "शहरी आय {actualValue} रुपये 2,00,000 सीमा से अधिक है।" },
+                "remediation": { "en": "Urban family income must be <= Rs 2,00,000/year; check Central OBC Post-Matric (<= Rs 2.5L) or CSSS (<= Rs 4.5L).", "te": "పట్టణ ఆదాయం రూ. 2 లక్షల లోపు ఉండాలి (లేదా కేంద్ర NSP/CSSS చూడండి).", "hi": "शहरी आय 2 लाख से कम होनी चाहिए (अन्यथा केंद्रीय NSP/CSSS देखें)।" }
+              },
+              "else": {
+                "type": "condition",
+                "id": "tg_epass_inc_bc_r",
+                "field": "annualHouseholdIncome",
+                "op": "lte",
+                "value": 150000,
+                "label": { "en": "Rural BC/EBC/Minority annual income <= Rs 1,50,000", "te": "గ్రామీణ BC/EBC/మైనారిటీ ఆదాయం <= రూ. 1,50,000", "hi": "ग्रामीण BC/EBC/अल्पसंख्यक आय <= 1,50,000 रुपये" },
+                "failReason": { "en": "Rural income Rs {actualValue} exceeds Rs 1,50,000 cap.", "te": "గ్రామీణ ఆదాయం రూ. {actualValue} రూ. 1,50,000 మించింది.", "hi": "ग्रामीण आय {actualValue} रुपये 1,50,000 सीमा से अधिक है।" },
+                "remediation": { "en": "Rural family income must be <= Rs 1,50,000/year for BC/EBC/Minority ePASS; check Central OBC Post-Matric (<= Rs 2.5L) or CSSS.", "te": "గ్రామీణ ఆదాయం రూ. 1.50 లక్షల లోపు ఉండాలి (లేదా కేంద్ర NSP/CSSS చూడండి).", "hi": "ग्रामीण आय 1.5 लाख से कम होनी चाहिए (अन्यथा केंद्रीय NSP/CSSS देखें)।" }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1292 @@
+{
+  "version": "2026.12",
+  "jurisdiction": "andhra_pradesh",
+  "schemes": [
+    {
+      "id": "ap-ntr-bharosa-oap",
+      "name": {
+        "en": "NTR Bharosa Old Age Pension (Andhra Pradesh)",
+        "te": "ఎన్టీఆర్ భరోసా వృద్ధాప్య పింఛన్ (ఆంధ్రప్రదేశ్)",
+        "hi": "एनटीआर भरोसा वृद्धावस्था पेंशन (आंध्र प्रदेश)"
+      },
+      "shortDescription": {
+        "en": "Flagship Andhra Pradesh social security pension of Rs 4,000 per month for eligible BPL senior citizens aged 60+ (50+ for agency STs).",
+        "te": "ఆంధ్రప్రదేశ్‌లో BPL కుటుంబాలకు చెందిన 60+ ఏళ్ళ వృద్ధులకు నెలకు రూ. 4,000 సామాజిక భద్రతా పింఛన్.",
+        "hi": "आंध्र प्रदेश में BPL परिवारों के 60+ वर्ष के वरिष्ठ नागरिकों को 4,000 रुपये प्रति माह सामाजिक सुरक्षा पेंशन।"
+      },
+      "jurisdiction": "andhra_pradesh",
+      "category": "pension",
+      "benefitAmount": {
+        "en": "Rs 4,000 / month",
+        "te": "నెలకు రూ. 4,000",
+        "hi": "4,000 रुपये / माह"
+      },
+      "benefitSummary": {
+        "en": "Monthly pension of Rs 4,000 delivered at the beneficiary's doorstep or bank account via Village/Ward Secretariats.",
+        "te": "గ్రామ/వార్డు సచివాలయాల ద్వారా ప్రతి నెలా రూ. 4,000 పింఛన్ పంపిణీ చేయబడుతుంది.",
+        "hi": "ग्राम/वार्ड सचिवालयों के माध्यम से प्रति माह 4,000 रुपये पेंशन वितरण।"
+      },
+      "officialSourceUrl": "https://sspensions.ap.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": {
+        "en": "Society for Elimination of Rural Poverty (SERP), Govt. of Andhra Pradesh",
+        "te": "సెర్ప్ (SERP), గ్రామీణ పేదరిక నిర్మూలన సంస్థ, ఆంధ్రప్రదేశ్ ప్రభుత్వం",
+        "hi": "SERP, ग्रामीण विकास विभाग, आंध्र प्रदेश सरकार"
+      },
+      "targetTags": ["senior", "pension", "andhra_pradesh", "old_age", "bpl"],
+      "priorityQuestionOrder": [
+        "state",
+        "age",
+        "isBplOrWhiteRationCard",
+        "receivesOtherGovtPension",
+        "residenceArea",
+        "monthlyHouseholdIncome",
+        "totalLandAcres",
+        "isGovtEmployeeOrPensionerInFamily",
+        "isIncomeTaxPayer",
+        "ownsFourWheelerPrivate",
+        "monthlyElectricityUnits"
+      ],
+      "requiredDocuments": [
+        { "name": { "en": "Aadhaar Card & Age Proof", "te": "ఆధార్ కార్డు & వయస్సు ధృవీకరణ", "hi": "आधार कार्ड और आयु प्रमाण" }, "mandatory": true },
+        { "name": { "en": "AP White Ration Card / Rice Card", "te": "AP తెల్ల రేషన్ కార్డు / రైస్ కార్డు", "hi": "AP सफेद राशन / चावल कार्ड" }, "mandatory": true },
+        { "name": { "en": "Income Certificate (issued by Tahsildar)", "te": "తహసీల్దార్ జారీ చేసిన ఆదాయ ధృవీకరణ పత్రం", "hi": "तहसीलदार द्वारा जारी आय प्रमाणपत्र" }, "mandatory": true },
+        { "name": { "en": "Aadhaar-linked Bank Passbook", "te": "ఆధార్ అనుసంధాన బ్యాంకు పాస్‌బుక్", "hi": "आधार-लिंक्ड बैंक पासबुक" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Visit your nearest Grama Sachivalayam (Village Secretariat) or Ward Sachivalayam.",
+          "Submit the NTR Bharosa Pension application with Aadhaar, Rice Card, age proof, and income details.",
+          "Secretariat and Mandal/Municipal officers conduct six-step validation (income, land, electricity, vehicle, tax, govt job).",
+          "Once approved on sspensions.ap.gov.in, pension begins from the 1st of the following month."
+        ],
+        "te": [
+          "మీ సమీపంలోని గ్రామ లేదా వార్డు సచివాలయాన్ని సందర్శించండి.",
+          "ఆధార్, రైస్ కార్డు, వయస్సు రుజువు మరియు ఆదాయ వివరాలతో NTR భరోసా పింఛన్ దరఖాస్తు ఇవ్వండి.",
+          "సచివాలయ మరియు మండల స్థాయిలో ఆరు దశల ధృవీకరణ (భూమి, ఆదాయం, కరెంట్ బిల్లు, వాహనం, పన్ను) జరుగుతుంది.",
+          "sspensions.ap.gov.in లో ఆమోదం పొందిన తర్వాత తదుపరి నెల 1వ తేదీ నుండి పింఛన్ అందుతుంది."
+        ],
+        "hi": [
+          "अपने नजदीकी ग्राम या वार्ड सचिवालय (GSWS) में जाएं।",
+          "आधार, चावल कार्ड, आयु प्रमाण और आय विवरण के साथ NTR भरोसा पेंशन आवेदन जमा करें।",
+          "सचिवालय और मंडल अधिकारी 6-चरणीय सत्यापन (आय, भूमि, बिजली, वाहन, कर) करेंगे।",
+          "sspensions.ap.gov.in पर स्वीकृति के बाद अगले माह की 1 तारीख से पेंशन शुरू हो जाएगी।"
+        ]
+      },
+      "officeToVisit": {
+        "name": {
+          "en": "Grama / Ward Sachivalayam (Village / Ward Secretariat), Andhra Pradesh",
+          "te": "గ్రామ / వార్డు సచివాలయం, ఆంధ్రప్రదేశ్",
+          "hi": "ग्राम / वार्ड सचिवालय, आंध्र प्रदेश"
+        },
+        "portalUrl": "https://sspensions.ap.gov.in/",
+        "helpline": "1902 (Spandana / AP Citizen Helpline)"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "ntr_oap_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "ntr_oap_state",
+            "field": "state",
+            "op": "eq",
+            "value": "andhra_pradesh",
+            "label": { "en": "Permanent resident of Andhra Pradesh", "te": "ఆంధ్రప్రదేశ్ శాశ్వత నివాసి", "hi": "आंध्र प्रदेश का स्थायी निवासी" },
+            "failReason": { "en": "NTR Bharosa Pension is an Andhra Pradesh state scheme (your state: {actualValue}).", "te": "ఎన్టీఆర్ భరోసా పింఛన్ ఆంధ్రప్రదేశ్ రాష్ట్ర నివాసులకు మాత్రమే వర్తిస్తుంది.", "hi": "एनटीआर भरोसा पेंशन केवल आंध्र प्रदेश राज्य के निवासियों के लिए है।" },
+            "remediation": { "en": "If you reside in another state, check the Central IGNOAPS scheme or your state's social security pension.", "te": "మీరు ఇతర రాష్ట్ర నివాసి అయితే కేంద్ర IGNOAPS లేదా మీ రాష్ట్ర పింఛన్ పథకాన్ని పరిశీలించండి.", "hi": "यदि आप अन्य राज्य से हैं, तो केंद्रीय IGNOAPS या अपने राज्य की पेंशन योजना देखें।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_oap_age",
+            "field": "age",
+            "op": "gte",
+            "value": 60,
+            "label": { "en": "Age 60 years or above", "te": "వయస్సు 60 సంవత్సరాలు లేదా అంతకంటే ఎక్కువ", "hi": "आयु 60 वर्ष या उससे अधिक" },
+            "failReason": { "en": "Old Age Pension requires age 60+ (50+ for STs in scheduled agency areas). Recorded age: {actualValue}.", "te": "వృద్ధాప్య పింఛన్‌కు కనీస వయస్సు 60 ఏళ్ళు (షెడ్యూల్డ్ ఏజెన్సీ STలకు 50 ఏళ్ళు). మీ వయస్సు: {actualValue}.", "hi": "वृद्धावस्था पेंशन के लिए आयु 60+ वर्ष (अनुसूचित क्षेत्र ST हेतु 50+) होनी चाहिए। दर्ज आयु: {actualValue}।" },
+            "remediation": { "en": "Apply once you reach 60 years (or check Artisan/Weaver/Widow/Disability categories if applicable).", "te": "60 ఏళ్ళు నిండిన తర్వాత దరఖాస్తు చేయండి (లేదా వితంతు/దివ్యాంగ/చేతివృత్తి విభాగాలను చూడండి).", "hi": "60 वर्ष पूर्ण होने पर आवेदन करें (या विधवा/दिव्यांग/कारीगर श्रेणी देखें)।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_oap_rice_card",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Holds AP White Ration / Rice Card (BPL)", "te": "AP తెల్ల రేషన్ / రైస్ కార్డు కలిగి ఉండాలి", "hi": "AP सफेद राशन / चावल कार्ड धारक" },
+            "failReason": { "en": "A valid AP Rice Card / White Ration Card is mandatory for NTR Bharosa.", "te": "NTR భరోసా పింఛన్ పొందడానికి చెల్లుబాటు అయ్యే రైస్ కార్డు / తెల్ల రేషన్ కార్డు తప్పనిసరి.", "hi": "NTR भरोसा के लिए वैध AP चावल/सफेद राशन कार्ड अनिवार्य है।" },
+            "remediation": { "en": "Apply for a new Rice Card / household split at your Grama/Ward Sachivalayam if your income qualifies.", "te": "ఆదాయ పరిమితిలో ఉంటే గ్రామ/వార్డు సచివాలయంలో కొత్త రైస్ కార్డు కోసం దరఖాస్తు చేయండి.", "hi": "आय मानदंड में होने पर ग्राम/वार्ड सचिवालय में नए चावल कार्ड के लिए आवेदन करें।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_oap_no_other_pension",
+            "field": "receivesOtherGovtPension",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "Not receiving any other government pension", "te": "మరే ఇతర ప్రభుత్వ పింఛన్ పొందడం లేదు", "hi": "कोई अन्य सरकारी पेंशन प्राप्त नहीं कर रहे" },
+            "failReason": { "en": "Only one government pension is permitted per person; you indicated you already receive a pension.", "te": "ఒక వ్యక్తికి ఒక ప్రభుత్వ పింఛన్ మాత్రమే అనుమతించబడుతుంది.", "hi": "प्रति व्यक्ति केवल एक सरकारी पेंशन ही अनुमन्य है।" },
+            "remediation": { "en": "Persons already drawing another government pension are ineligible for a duplicate NTR Bharosa pension.", "te": "ఇప్పటికే మరో ప్రభుత్వ పింఛన్ పొందుతున్నవారు ఈ పింఛన్‌కు అనర్హులు.", "hi": "यदि आप पहले से कोई अन्य सरकारी पेंशन ले रहे हैं तो दूसरी पेंशन नहीं मिल सकती।" }
+          },
+          {
+            "type": "when",
+            "id": "ntr_oap_income_area",
+            "condition": {
+              "type": "condition",
+              "id": "ntr_oap_is_urban",
+              "field": "residenceArea",
+              "op": "eq",
+              "value": "urban",
+              "label": { "en": "Urban area check", "te": "పట్టణ ప్రాంత తనిఖీ", "hi": "शहरी क्षेत्र जांच" },
+              "failReason": { "en": "Rural area.", "te": "గ్రామీణ ప్రాంతం.", "hi": "ग्रामीण क्षेत्र।" },
+              "remediation": { "en": "Rural limit applies.", "te": "గ్రామీణ పరిమితి వర్తిస్తుంది.", "hi": "ग्रामीण सीमा लागू है।" }
+            },
+            "then": {
+              "type": "condition",
+              "id": "ntr_oap_urban_inc",
+              "field": "monthlyHouseholdIncome",
+              "op": "lte",
+              "value": 12000,
+              "label": { "en": "Urban family income <= Rs 12,000 / month", "te": "పట్టణ కుటుంబ నెలవారీ ఆదాయం రూ. 12,000 లోపు", "hi": "शहरी पारिवारिक मासिक आय <= 12,000 रुपये" },
+              "failReason": { "en": "Urban monthly income Rs {actualValue} exceeds the Rs 12,000/month cap.", "te": "పట్టణ నెలవారీ ఆదాయం రూ. {actualValue} గరిష్ట పరిమితి రూ. 12,000 మించింది.", "hi": "शहरी मासिक आय {actualValue} रुपये 12,000 रुपये की सीमा से अधिक है।" },
+              "remediation": { "en": "Total urban household income must be Rs 12,000/month or less (Rs 1.44L/year).", "te": "పట్టణ ప్రాంతంలో కుటుంబ నెలవారీ ఆదాయం రూ. 12,000 లేదా అంతకంటే తక్కువ ఉండాలి.", "hi": "शहरी परिवार की कुल मासिक आय 12,000 रुपये या उससे कम होनी चाहिए।" }
+            },
+            "else": {
+              "type": "condition",
+              "id": "ntr_oap_rural_inc",
+              "field": "monthlyHouseholdIncome",
+              "op": "lte",
+              "value": 10000,
+              "label": { "en": "Rural family income <= Rs 10,000 / month", "te": "గ్రామీణ కుటుంబ నెలవారీ ఆదాయం రూ. 10,000 లోపు", "hi": "ग्रामीण पारिवारिक मासिक आय <= 10,000 रुपये" },
+              "failReason": { "en": "Rural monthly income Rs {actualValue} exceeds the Rs 10,000/month cap.", "te": "గ్రామీణ నెలవారీ ఆదాయం రూ. {actualValue} గరిష్ట పరిమితి రూ. 10,000 మించింది.", "hi": "ग्रामीण मासिक आय {actualValue} रुपये 10,000 रुपये की सीमा से अधिक है।" },
+              "remediation": { "en": "Total rural household income must be Rs 10,000/month or less (Rs 1.20L/year).", "te": "గ్రామీణ ప్రాంతంలో కుటుంబ నెలవారీ ఆదాయం రూ. 10,000 లేదా అంతకంటే తక్కువ ఉండాలి.", "hi": "ग्रामीण परिवार की कुल मासिक आय 10,000 रुपये या उससे कम होनी चाहिए।" }
+            }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_oap_land",
+            "field": "totalLandAcres",
+            "op": "lt",
+            "value": 10,
+            "label": { "en": "Family land below 10 acres (wet < 3 ac / dry < 10 ac)", "te": "కుటుంబ భూమి 10 ఎకరాల లోపు (మాగాణి < 3 / మెట్ట < 10)", "hi": "परिवार की भूमि 10 एकड़ से कम (सिंचित < 3 / असिंचित < 10)" },
+            "failReason": { "en": "Total family land ({actualValue} acres) reaches or exceeds the 10-acre threshold.", "te": "మీ కుటుంబ భూమి ({actualValue} ఎకరాలు) 10 ఎకరాల పరిమితిని మించింది.", "hi": "परिवार की कुल भूमि ({actualValue} एकड़) 10 एकड़ की सीमा से अधिक है।" },
+            "remediation": { "en": "Family landholding must remain under 3 acres wet or 10 acres dry/combined.", "te": "కుటుంబ భూమి 3 ఎకరాల మాగాణి లేదా 10 ఎకరాల మెట్ట/మొత్తం లోపు ఉండాలి.", "hi": "भूमि 3 एकड़ सिंचित या 10 एकड़ कुल से कम होनी चाहिए।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_oap_no_govt",
+            "field": "isGovtEmployeeOrPensionerInFamily",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "No Govt employee/pensioner in family", "te": "కుటుంబంలో ప్రభుత్వ ఉద్యోగి/పెన్షనర్ లేరు", "hi": "परिवार में कोई सरकारी कर्मचारी/पेंशनभोगी नहीं" },
+            "failReason": { "en": "Families with a regular government employee or pensioner are ineligible.", "te": "ప్రభుత్వ ఉద్యోగి లేదా పెన్షనర్ ఉన్న కుటుంబాలు అనర్హులు.", "hi": "सरकारी कर्मचारी या पेंशनभोगी वाले परिवार अपात्र हैं।" },
+            "remediation": { "en": "Only households without a regular government employee/pensioner qualify (sanitation workers are exempt).", "te": "పారిశుద్ధ్య కార్మికులు మినహా ప్రభుత్వ ఉద్యోగులు లేని కుటుంబాలు మాత్రమే అర్హులు.", "hi": "केवल सरकारी कर्मचारी रहित परिवार पात्र हैं (सफाई कर्मचारियों को छूट है)।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_oap_no_tax",
+            "field": "isIncomeTaxPayer",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "No Income Tax payer in family", "te": "కుటుంబంలో ఆదాయపు పన్ను చెల్లింపుదారు లేరు", "hi": "परिवार में कोई आयकर दाता नहीं" },
+            "failReason": { "en": "Income tax paying households are excluded.", "te": "ఆదాయపు పన్ను చెల్లించే కుటుంబాలు అనర్హులు.", "hi": "आयकर दाता परिवार अपात्र हैं।" },
+            "remediation": { "en": "Must not have any Income Tax payee in the household.", "te": "కుటుంబంలో ఎవరూ ఆదాయపు పన్ను చెల్లించని వారై ఉండాలి.", "hi": "परिवार में कोई आयकर दाता नहीं होना चाहिए।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_oap_no_car",
+            "field": "ownsFourWheelerPrivate",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "No private four-wheeler car owned by family", "te": "సొంత కారు/నాలుగు చక్రాల వాహనం లేదు", "hi": "परिवार के पास निजी कार नहीं" },
+            "failReason": { "en": "Households owning a private four-wheeler (excluding commercial autos/tractors/taxis) are ineligible.", "te": "సొంత కారు ఉన్న కుటుంబాలు అనర్హులు (ట్రాక్టర్లు/ఆటోలు/టాక్సీలకు మినహాయింపు).", "hi": "निजी कार रखने वाले परिवार अपात्र हैं (ट्रैक्टर/ऑटो/टैक्सी को छूट)।" },
+            "remediation": { "en": "Commercial transport vehicles used for livelihood are exempt from this exclusion.", "te": "జీవనోపాధి కోసం నడిపే ఆటో/ట్రాక్టర్/టాక్సీ వాహనాలు ఉంటే మినహాయింపు వర్తిస్తుంది.", "hi": "आजीविका के लिए ऑटो/ट्रैक्टर/टैक्सी होने पर इस नियम से छूट मिलती है।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_oap_electricity",
+            "field": "monthlyElectricityUnits",
+            "op": "lte",
+            "value": 300,
+            "label": { "en": "Monthly electricity consumption <= 300 units", "te": "నెలవారీ విద్యుత్ వినియోగం 300 యూనిట్ల లోపు", "hi": "मासिक बिजली खपत <= 300 यूनिट" },
+            "failReason": { "en": "Monthly electricity usage ({actualValue} units) exceeds the 300-unit ceiling.", "te": "నెలవారీ విద్యుత్ వినియోగం ({actualValue} యూనిట్లు) 300 యూనిట్ల పరిమితిని మించింది.", "hi": "मासिक बिजली खपत ({actualValue} यूनिट) 300 यूनिट की सीमा से अधिक है।" },
+            "remediation": { "en": "Average monthly electricity usage must stay at or below 300 units.", "te": "సగటు నెలవారీ కరెంట్ వినియోగం 300 యూనిట్లు లేదా అంతకంటే తక్కువ ఉండాలి.", "hi": "औसत मासिक बिजली खपत 300 यूनिट या उससे कम होनी चाहिए।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ap-ntr-bharosa-widow",
+      "name": {
+        "en": "NTR Bharosa Widow & Single Women Pension (Andhra Pradesh)",
+        "te": "ఎన్టీఆర్ భరోసా వితంతు & ఒంటరి మహిళా పింఛన్ (ఆంధ్రప్రదేశ్)",
+        "hi": "एनटीआर भरोसा विधवा एवं एकल महिला पेंशन (आंध्र प्रदेश)"
+      },
+      "shortDescription": {
+        "en": "Rs 4,000 per month financial support for eligible BPL widows (18+) and unmarried/separated single women (30+) in Andhra Pradesh.",
+        "te": "ఆంధ్రప్రదేశ్‌లో అర్హులైన BPL వితంతువులకు (18+) మరియు ఒంటరి మహిళలకు (30+) నెలకు రూ. 4,000 పింఛన్.",
+        "hi": "आंध्र प्रदेश में पात्र BPL विधवाओं (18+) और एकल महिलाओं (30+) को 4,000 रुपये प्रति माह पेंशन सहायता।"
+      },
+      "jurisdiction": "andhra_pradesh",
+      "category": "pension",
+      "benefitAmount": { "en": "Rs 4,000 / month", "te": "నెలకు రూ. 4,000", "hi": "4,000 रुपये / माह" },
+      "benefitSummary": {
+        "en": "Covers widows aged 18+ and eligible single/separated women aged 30+ (rural) or 35+ (urban) meeting Rice Card criteria.",
+        "te": "రైస్ కార్డు నిబంధనలకు లోబడి 18+ వితంతువులు మరియు 30+ (గ్రామీణ) / 35+ (పట్టణ) ఒంటరి మహిళలకు నెలకు రూ. 4,000.",
+        "hi": "चावल कार्ड मानदंड पूरे करने वाली 18+ विधवा महिलाओं और 30+ एकल महिलाओं को 4,000 रुपये मासिक।"
+      },
+      "officialSourceUrl": "https://sspensions.ap.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": {
+        "en": "SERP, Govt. of Andhra Pradesh",
+        "te": "సెర్ప్ (SERP), ఆంధ్రప్రదేశ్ ప్రభుత్వం",
+        "hi": "SERP, आंध्र प्रदेश सरकार"
+      },
+      "targetTags": ["widow", "single_woman", "women", "pension", "andhra_pradesh"],
+      "priorityQuestionOrder": [
+        "state",
+        "gender",
+        "maritalStatus",
+        "age",
+        "isBplOrWhiteRationCard",
+        "receivesOtherGovtPension",
+        "residenceArea",
+        "monthlyHouseholdIncome"
+      ],
+      "requiredDocuments": [
+        { "name": { "en": "Aadhaar Card & AP Rice Card", "te": "ఆధార్ కార్డు & AP రైస్ కార్డు", "hi": "आधार कार्ड और AP चावल कार्ड" }, "mandatory": true },
+        { "name": { "en": "Husband's Death Certificate (for Widow) OR Tahsildar Desertion / Divorce Decree (for Single Women)", "te": "భర్త మరణ ధృవీకరణ పత్రం లేదా తహసీల్దార్ ఒంటరి మహిళా ధృవీకరణ", "hi": "पति का मृत्यु प्रमाणपत्र (विधवा) या तहसीलदार/तलाक प्रमाणपत्र (एकल महिला)" }, "mandatory": true },
+        { "name": { "en": "Bank Passbook & Income Certificate", "te": "బ్యాంకు పాస్‌బుక్ & ఆదాయ ధృవీకరణ", "hi": "बैंक पासबुक और आय प्रमाणपत्र" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Collect the widow/single-woman pension form at your Grama/Ward Sachivalayam.",
+          "Attach death certificate (or separation/unmarried certificate), Aadhaar, and Rice Card.",
+          "Complete biometric e-KYC and six-step eligibility verification."
+        ],
+        "te": [
+          "మీ గ్రామ/వార్డు సచివాలయంలో వితంతు/ఒంటరి మహిళా పింఛన్ దరఖాస్తును తీసుకోండి.",
+          "మరణ ధృవీకరణ లేదా విడిపోయిన ధృవీకరణ పత్రం, ఆధార్, రైస్ కార్డు జత చేయండి.",
+          "బయోమెట్రిక్ మరియు ఆరు దశల ధృవీకరణ పూర్తి చేయండి."
+        ],
+        "hi": [
+          "अपने ग्राम/वार्ड सचिवालय से विधवा/एकल महिला पेंशन फॉर्म प्राप्त करें।",
+          "मृत्यु प्रमाणपत्र (या एकल/परित्यक्ता प्रमाणपत्र), आधार और चावल कार्ड संलग्न करें।",
+          "बायोमेट्रिक ई-केवाईसी व सत्यापन पूरा कराएं।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Grama / Ward Sachivalayam, Andhra Pradesh", "te": "గ్రామ / వార్డు సచివాలయం, ఆంధ్రప్రదేశ్", "hi": "ग्राम / वार्ड सचिवालय, आंध्र प्रदेश" },
+        "portalUrl": "https://sspensions.ap.gov.in/",
+        "helpline": "1902"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "ntr_widow_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "ntr_widow_state",
+            "field": "state",
+            "op": "eq",
+            "value": "andhra_pradesh",
+            "label": { "en": "Permanent resident of Andhra Pradesh", "te": "ఆంధ్రప్రదేశ్ నివాసి", "hi": "आंध्र प्रदेश का निवासी" },
+            "failReason": { "en": "Applicable only to permanent residents of Andhra Pradesh.", "te": "ఆంధ్రప్రదేశ్ నివాసులకు మాత్రమే వర్తిస్తుంది.", "hi": "केवल आंध्र प्रदेश निवासियों के लिए लागू।" },
+            "remediation": { "en": "Residents outside AP should check Central IGNWPS.", "te": "ఇతర రాష్ట్రాల వారు కేంద్ర IGNWPS ను చూడవచ్చు.", "hi": "अन्य राज्यों के निवासी केंद्रीय IGNWPS देखें।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_widow_female",
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "label": { "en": "Female applicant", "te": "మహిళా దరఖాస్తుదారు", "hi": "महिला आवेदक" },
+            "failReason": { "en": "Widow/Single Women Pension applies exclusively to women.", "te": "ఈ పథకం మహిళలకు మాత్రమే వర్తిస్తుంది.", "hi": "यह पेंशन केवल महिलाओं के लिए है।" },
+            "remediation": { "en": "Male applicants aged 60+ can check NTR Bharosa Old Age Pension.", "te": "60+ పురుషులు ఎన్టీఆర్ భరోసా వృద్ధాప్య పింఛన్‌కు దరఖాస్తు చేయవచ్చు.", "hi": "60+ पुरुष एनटीआर भरोसा वृद्धावस्था पेंशन देखें।" }
+          },
+          {
+            "type": "any",
+            "id": "ntr_widow_status_age",
+            "label": { "en": "Widow (18+) OR Unmarried/Separated Single Woman (30+)", "te": "వితంతువు (18+) లేదా ఒంటరి మహిళ (30+)", "hi": "विधवा (18+) या एकल/अलग महिला (30+)" },
+            "failReason": { "en": "Requires widow status aged 18+ or unmarried/separated single-woman status aged 30+.", "te": "18+ వితంతువు లేదా 30+ ఒంటరి/విడిపోయిన మహిళ అయి ఉండాలి.", "hi": "18+ विधवा या 30+ अविवाहित/परित्यक्ता महिला होना आवश्यक है।" },
+            "remediation": { "en": "Married women aged 60+ qualify under NTR Bharosa Old Age Pension.", "te": "వివాహిత మహిళలు 60+ ఏళ్ళ తర్వాత వృద్ధాప్య పింఛన్‌కు అర్హులవుతారు.", "hi": "विवाहित महिलाएं 60 वर्ष के बाद वृद्धावस्था पेंशन की पात्र होती हैं।" },
+            "children": [
+              {
+                "type": "all",
+                "id": "ntr_widow_branch",
+                "children": [
+                  {
+                    "type": "condition",
+                    "id": "ntr_w_marital",
+                    "field": "maritalStatus",
+                    "op": "eq",
+                    "value": "widow",
+                    "label": { "en": "Widow status", "te": "వితంతువు", "hi": "विधवा" },
+                    "failReason": { "en": "Not widow.", "te": "వితంతువు కాదు.", "hi": "विधवा नहीं।" },
+                    "remediation": { "en": "Must be widowed.", "te": "వితంతువు అయి ఉండాలి.", "hi": "विधवा होना चाहिए।" }
+                  },
+                  {
+                    "type": "condition",
+                    "id": "ntr_w_age",
+                    "field": "age",
+                    "op": "gte",
+                    "value": 18,
+                    "label": { "en": "Age 18+", "te": "వయస్సు 18+", "hi": "आयु 18+" },
+                    "failReason": { "en": "Below 18.", "te": "18 ఏళ్ళ లోపు.", "hi": "18 से कम।" },
+                    "remediation": { "en": "Must be 18 or older.", "te": "18 ఏళ్ళు నిండి ఉండాలి.", "hi": "18+ होना आवश्यक है।" }
+                  }
+                ]
+              },
+              {
+                "type": "all",
+                "id": "ntr_single_branch",
+                "children": [
+                  {
+                    "type": "condition",
+                    "id": "ntr_sw_marital",
+                    "field": "maritalStatus",
+                    "op": "in",
+                    "value": ["single", "divorced_separated"],
+                    "label": { "en": "Unmarried / Separated woman", "te": "అవివాహిత / విడిపోయిన మహిళ", "hi": "अविवाहित / अलग महिला" },
+                    "failReason": { "en": "Not single/separated.", "te": "ఒంటరి/విడిపోయినవారు కాదు.", "hi": "अविवाहित/अलग नहीं।" },
+                    "remediation": { "en": "Applies to unmarried or separated (>1 year) women.", "te": "ఒంటరి లేదా విడిపోయిన మహిళలకు వర్తిస్తుంది.", "hi": "अविवाहित या अलग हुई महिलाओं के लिए।" }
+                  },
+                  {
+                    "type": "condition",
+                    "id": "ntr_sw_age",
+                    "field": "age",
+                    "op": "gte",
+                    "value": 30,
+                    "label": { "en": "Age 30+ (rural) / 35+ (urban)", "te": "వయస్సు 30+ (గ్రామీణ) / 35+ (పట్టణ)", "hi": "आयु 30+ (ग्रामीण) / 35+ (शहरी)" },
+                    "failReason": { "en": "Single women must be at least 30 years old.", "te": "ఒంటరి మహిళలకు కనీస వయస్సు 30 ఏళ్ళు.", "hi": "एकल महिलाओं के लिए न्यूनतम आयु 30 वर्ष है।" },
+                    "remediation": { "en": "Eligible once reaching age 30 (rural) or 35 (urban).", "te": "30 ఏళ్ళు (గ్రామీణ) లేదా 35 ఏళ్ళు (పట్టణ) నిండిన తర్వాత అర్హత.", "hi": "30 वर्ष (ग्रामीण) या 35 वर्ष (शहरी) होने पर पात्र।" }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "condition",
+            "id": "ntr_widow_rice",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "AP White Ration / Rice Card", "te": "AP రైస్ కార్డు / తెల్ల రేషన్ కార్డు", "hi": "AP चावल / सफेद राशन कार्ड" },
+            "failReason": { "en": "Requires an AP Rice Card / White Ration Card.", "te": "AP రైస్ కార్డు తప్పనిసరి.", "hi": "AP चावल कार्ड अनिवार्य है।" },
+            "remediation": { "en": "Obtain an AP Rice Card at your Grama/Ward Sachivalayam.", "te": "గ్రామ/వార్డు సచివాలయంలో రైస్ కార్డు పొందండి.", "hi": "ग्राम/वार्ड सचिवालय में चावल कार्ड बनवाएं।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_widow_no_other",
+            "field": "receivesOtherGovtPension",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "Not receiving another government pension", "te": "ఇతర ప్రభుత్వ పింఛన్ లేదు", "hi": "अन्य सरकारी पेंशन नहीं" },
+            "failReason": { "en": "Cannot combine two government pensions.", "te": "మరో ప్రభుత్వ పింఛన్ ఉంటే అనర్హులు.", "hi": "दो सरकारी पेंशन एक साथ नहीं मिल सकतीं।" },
+            "remediation": { "en": "Eligible only if not receiving another government pension.", "te": "ఇతర పింఛన్ పొందని వారికి మాత్రమే వర్తిస్తుంది.", "hi": "केवल अन्य पेंशन न पाने पर ही पात्र।" }
+          },
+          {
+            "type": "when",
+            "id": "ntr_widow_inc",
+            "condition": {
+              "type": "condition",
+              "id": "ntr_widow_urban_chk",
+              "field": "residenceArea",
+              "op": "eq",
+              "value": "urban",
+              "label": { "en": "Urban area", "te": "పట్టణ ప్రాంతం", "hi": "शहरी क्षेत्र" },
+              "failReason": { "en": "Rural area.", "te": "గ్రామీణ ప్రాంతం.", "hi": "ग्रामीण क्षेत्र।" },
+              "remediation": { "en": "Rural limit.", "te": "గ్రామీణ పరిమితి.", "hi": "ग्रामीण सीमा।" }
+            },
+            "then": {
+              "type": "condition",
+              "id": "ntr_widow_inc_u",
+              "field": "monthlyHouseholdIncome",
+              "op": "lte",
+              "value": 12000,
+              "label": { "en": "Urban monthly income <= Rs 12,000", "te": "పట్టణ నెలవారీ ఆదాయం <= రూ. 12,000", "hi": "शहरी मासिक आय <= 12,000 रुपये" },
+              "failReason": { "en": "Monthly income Rs {actualValue} exceeds Rs 12,000 urban limit.", "te": "నెలవారీ ఆదాయం రూ. {actualValue} రూ. 12,000 పట్టణ పరిమితిని మించింది.", "hi": "मासिक आय {actualValue} रुपये 12,000 की शहरी सीमा से अधिक है।" },
+              "remediation": { "en": "Household income must be <= Rs 12,000/month in urban areas.", "te": "పట్టణ ఆదాయం నెలకు రూ. 12,000 లోపు ఉండాలి.", "hi": "शहरी आय 12,000 रुपये/माह या उससे कम होनी चाहिए।" }
+            },
+            "else": {
+              "type": "condition",
+              "id": "ntr_widow_inc_r",
+              "field": "monthlyHouseholdIncome",
+              "op": "lte",
+              "value": 10000,
+              "label": { "en": "Rural monthly income <= Rs 10,000", "te": "గ్రామీణ నెలవారీ ఆదాయం <= రూ. 10,000", "hi": "ग्रामीण मासिक आय <= 10,000 रुपये" },
+              "failReason": { "en": "Monthly income Rs {actualValue} exceeds Rs 10,000 rural limit.", "te": "నెలవారీ ఆదాయం రూ. {actualValue} రూ. 10,000 గ్రామీణ పరిమితిని మించింది.", "hi": "मासिक आय {actualValue} रुपये 10,000 की ग्रामीण सीमा से अधिक है।" },
+              "remediation": { "en": "Household income must be <= Rs 10,000/month in rural areas.", "te": "గ్రామీణ ఆదాయం నెలకు రూ. 10,000 లోపు ఉండాలి.", "hi": "ग्रामीण आय 10,000 रुपये/माह या उससे कम होनी चाहिए।" }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ap-ntr-bharosa-disability",
+      "name": {
+        "en": "NTR Bharosa Divyangula (Disability) Pension (Andhra Pradesh)",
+        "te": "ఎన్టీఆర్ భరోసా దివ్యాంగుల (వికలాంగుల) పింఛన్ (ఆంధ్రప్రదేశ్)",
+        "hi": "एनटीआर भरोसा दिव्यांग पेंशन (आंध्र प्रदेश)"
+      },
+      "shortDescription": {
+        "en": "Rs 6,000 per month pension (up to Rs 15,000 for 100%/bedridden cases) for AP citizens with 40%+ SADAREM-certified disability.",
+        "te": "AP లో 40% పైన SADAREM వైకల్యం ఉన్నవారికి నెలకు రూ. 6,000 (పూర్తి వైకల్యం/మంచాన పడినవారికి రూ. 15,000) పింఛన్.",
+        "hi": "आंध्र प्रदेश में 40%+ SADAREM प्रमाणित दिव्यांगजनों को 6,000 रुपये/माह (पूर्ण अक्षमता पर 15,000 रुपये) पेंशन।"
+      },
+      "jurisdiction": "andhra_pradesh",
+      "category": "pension",
+      "benefitAmount": { "en": "Rs 6,000 - Rs 15,000 / month", "te": "నెలకు రూ. 6,000 - రూ. 15,000", "hi": "6,000 - 15,000 रुपये / माह" },
+      "benefitSummary": {
+        "en": "No age restriction; starts from 40% disability with valid SADAREM certificate in BPL Rice Card families.",
+        "te": "వయోపరిమితి లేకుండా 40% వైకల్యం నుండి నెలకు రూ. 6,000; తీవ్రమైన మల్టీ-డిసేబిలిటీ/మంచాన పడినవారికి రూ. 15,000.",
+        "hi": "बिना किसी आयु सीमा के 40% दिव्यांगता पर 6,000 रुपये/माह और गंभीर मामलों में 15,000 रुपये/माह।"
+      },
+      "officialSourceUrl": "https://sspensions.ap.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "SERP, Govt. of Andhra Pradesh", "te": "సెర్ప్ (SERP), ఆంధ్రప్రదేశ్ ప్రభుత్వం", "hi": "SERP, आंध्र प्रदेश सरकार" },
+      "targetTags": ["disability", "divyang", "pension", "andhra_pradesh", "sadarem"],
+      "priorityQuestionOrder": ["state", "disabilityPercentage", "isBplOrWhiteRationCard", "receivesOtherGovtPension", "residenceArea", "monthlyHouseholdIncome"],
+      "requiredDocuments": [
+        { "name": { "en": "Valid SADAREM Certificate (>= 40% disability)", "te": "చెల్లుబాటు అయ్యే SADAREM సర్టిఫికేట్ (40%+ వైకల్యం)", "hi": "वैध SADAREM प्रमाणपत्र (40%+ दिव्यांगता)" }, "mandatory": true },
+        { "name": { "en": "Aadhaar Card & AP Rice Card", "te": "ఆధార్ కార్డు & AP రైస్ కార్డు", "hi": "आधार कार्ड और AP चावल कार्ड" }, "mandatory": true },
+        { "name": { "en": "Bank Passbook", "te": "బ్యాంకు పాస్‌బుక్", "hi": "बैंक पासबुक" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Book a SADAREM medical assessment slot at your Grama/Ward Sachivalayam or MeeSeva.",
+          "Once the SADAREM certificate shows >= 40% disability, apply for NTR Bharosa Divyangula Pension at the Sachivalayam.",
+          "Track approval on sspensions.ap.gov.in."
+        ],
+        "te": [
+          "మీ సచివాలయం లేదా మీసేవ ద్వారా SADAREM మెడికల్ అసెస్‌మెంట్ స్లాట్ బుక్ చేసుకోండి.",
+          "40% లేదా అంతకంటే ఎక్కువ వైకల్య SADAREM సర్టిఫికేట్ వచ్చాక సచివాలయంలో పింఛన్‌కు దరఖాస్తు చేయండి.",
+          "sspensions.ap.gov.in లో స్థితిని తనిఖీ చేయండి."
+        ],
+        "hi": [
+          "ग्राम/वार्ड सचिवालय या मीसेवा से SADAREM मेडिकल जांच के लिए स्लॉट बुक करें।",
+          "40%+ दिव्यांगता का SADAREM प्रमाणपत्र मिलने पर सचिवालय में पेंशन आवेदन जमा करें।",
+          "sspensions.ap.gov.in पर आवेदन स्थिति देखें।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Grama / Ward Sachivalayam & District SADAREM Hospital", "te": "గ్రామ / వార్డు సచివాలయం & జిల్లా SADAREM ఆసుపత్రి", "hi": "ग्राम / वार्ड सचिवालय एवं जिला SADAREM अस्पताल" },
+        "portalUrl": "https://sspensions.ap.gov.in/",
+        "helpline": "1902"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "ntr_dis_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "ntr_dis_state",
+            "field": "state",
+            "op": "eq",
+            "value": "andhra_pradesh",
+            "label": { "en": "Resident of Andhra Pradesh", "te": "ఆంధ్రప్రదేశ్ నివాసి", "hi": "आंध्र प्रदेश का निवासी" },
+            "failReason": { "en": "Applicable only in Andhra Pradesh.", "te": "ఆంధ్రప్రదేశ్ రాష్ట్ర నివాసులకు మాత్రమే.", "hi": "केवल आंध्र प्रदेश निवासियों के लिए।" },
+            "remediation": { "en": "Residents outside AP with >= 80% disability can check Central IGNDPS.", "te": "ఇతర రాష్ట్రాలలోని 80%+ వైకల్య బాధితులు కేంద్ర IGNDPS చూడవచ్చు.", "hi": "अन्य राज्यों में 80%+ दिव्यांग व्यक्ति केंद्रीय IGNDPS देखें।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_dis_pct",
+            "field": "disabilityPercentage",
+            "op": "gte",
+            "value": 40,
+            "label": { "en": "Disability percentage >= 40% (SADAREM)", "te": "వైకల్య శాతం 40% లేదా అంతకంటే ఎక్కువ", "hi": "दिव्यांगता प्रतिशत >= 40%" },
+            "failReason": { "en": "Minimum 40% certified disability is required (recorded: {actualValue}%).", "te": "కనీసం 40% వైకల్యం ఉండాలి (మీరు తెలిపినది: {actualValue}%).", "hi": "कम से कम 40% प्रमाणित दिव्यांगता आवश्यक है (दर्ज: {actualValue}%)।" },
+            "remediation": { "en": "Obtain an updated SADAREM medical board assessment confirming >= 40% disability.", "te": "40%+ వైకల్యాన్ని నిర్ధారించే SADAREM ధృవీకరణ పత్రం పొందండి.", "hi": "40%+ दिव्यांगता दर्शाने वाला SADAREM प्रमाणपत्र प्राप्त करें।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_dis_rice",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Holds AP Rice / White Ration Card", "te": "AP రైస్ కార్డు / తెల్ల రేషన్ కార్డు", "hi": "AP चावल / सफेद राशन कार्ड" },
+            "failReason": { "en": "Requires an AP Rice Card / BPL status.", "te": "AP రైస్ కార్డు తప్పనిసరి.", "hi": "AP चावल कार्ड आवश्यक है।" },
+            "remediation": { "en": "Apply for a Rice Card via your Sachivalayam.", "te": "సచివాలయంలో రైస్ కార్డు కోసం దరఖాస్తు చేయండి.", "hi": "सचिवालय में चावल कार्ड के लिए आवेदन करें।" }
+          },
+          {
+            "type": "condition",
+            "id": "ntr_dis_no_other",
+            "field": "receivesOtherGovtPension",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "Not receiving another government pension", "te": "మరో ప్రభుత్వ పింఛన్ పొందడం లేదు", "hi": "कोई अन्य सरकारी पेंशन नहीं" },
+            "failReason": { "en": "Cannot hold multiple government pensions simultaneously.", "te": "ఒకేసారి రెండు ప్రభుత్వ పింఛన్లు పొందలేరు.", "hi": "एक साथ दो सरकारी पेंशन नहीं मिल सकतीं।" },
+            "remediation": { "en": "Only one pension per person is allowed.", "te": "ఒక వ్యక్తికి ఒకే పింఛన్ అనుమతించబడుతుంది.", "hi": "प्रति व्यक्ति केवल एक पेंशन अनुमन्य है।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ap-annadata-sukhibhava",
+      "name": {
+        "en": "Annadata Sukhibhava (Andhra Pradesh Farmer Support)",
+        "te": "అన్నదాత సుఖీభవ (ఆంధ్రప్రదేశ్ రైతు సహాయం)",
+        "hi": "अन्नदाता सुखीभव (आंध्र प्रदेश किसान सहायता)"
+      },
+      "shortDescription": {
+        "en": "Rs 20,000 per year combined agricultural investment assistance (Rs 14,000 AP state share + Rs 6,000 PM-KISAN) for AP farmers including eligible tenant/RoFR cultivators.",
+        "te": "ఆంధ్రప్రదేశ్ రైతులకు మరియు అర్హులైన కౌలు/RoFR రైతులకు ఏడాదికి రూ. 20,000 పెట్టుబడి సహాయం (రాష్ట్ర వాటా రూ. 14,000 + పీఎం-కిసాన్ రూ. 6,000).",
+        "hi": "आंध्र प्रदेश के किसानों व पात्र बटाईदार किसानों को प्रति वर्ष 20,000 रुपये (14,000 रुपये राज्य + 6,000 रुपये पीएम-किसान) निवेश सहायता।"
+      },
+      "jurisdiction": "andhra_pradesh",
+      "category": "farmer",
+      "benefitAmount": { "en": "Rs 20,000 / year (State + PM-KISAN)", "te": "సంవత్సరానికి రూ. 20,000", "hi": "20,000 रुपये / वर्ष" },
+      "benefitSummary": {
+        "en": "Direct investment assistance transferred to farmer families in Andhra Pradesh (1 beneficiary per family; covers landholding and CCRC tenant farmers).",
+        "te": "కుటుంబానికి ఒకరికి ఏడాదికి రూ. 20,000 నేరుగా బ్యాంకు ఖాతాలో జమ (సొంత భూమి మరియు CCRC కౌలు రైతులకు వర్తిస్తుంది).",
+        "hi": "प्रति किसान परिवार एक लाभार्थी को 20,000 रुपये सालाना सीधे बैंक खाते में (भूमिधारक एवं CCRC बटाईदार किसानों सहित)।"
+      },
+      "officialSourceUrl": "https://annadathasukhibhava.ap.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "Department of Agriculture, Govt. of Andhra Pradesh", "te": "వ్యవసాయ శాఖ, ఆంధ్రప్రదేశ్ ప్రభుత్వం", "hi": "कृषि विभाग, आंध्र प्रदेश सरकार" },
+      "targetTags": ["farmer", "tenant_farmer", "agriculture", "andhra_pradesh", "land"],
+      "priorityQuestionOrder": ["state", "occupation", "ownsAgriculturalLand", "totalLandAcres", "isIncomeTaxPayer", "isGovtEmployeeOrPensionerInFamily"],
+      "requiredDocuments": [
+        { "name": { "en": "Aadhaar Card & AP Rice Card / Family Mapping", "te": "ఆధార్ కార్డు & రైస్ కార్డు", "hi": "आधार कार्ड और AP चावल कार्ड" }, "mandatory": true },
+        { "name": { "en": "Pattadar Passbook / Webland Record OR CCRC Tenant Farmer Card / RoFR Patta", "te": "పట్టాదార్ పాస్‌బుక్ లేదా కౌలు రైతు CCRC కార్డు / RoFR పట్టా", "hi": "पट्टादार पासबुक / वेब्लैंड रिकॉर्ड या CCRC बटाईदार कार्ड / RoFR पट्टा" }, "mandatory": true },
+        { "name": { "en": "NPCI-mapped Bank Passbook & PM-KISAN e-KYC", "te": "NPCI లింక్ అయిన బ్యాంకు ఖాతా & PM-KISAN e-KYC", "hi": "NPCI-लिंक्ड बैंक पासबुक व ई-केवाईसी" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Verify your land record in Webland / e-Crop or obtain a Crop Cultivator Rights Card (CCRC) if you are a tenant farmer.",
+          "Visit your Rythu Seva Kendra (RSK) / Grama Sachivalayam for Aadhaar e-KYC and eligibility check on annadathasukhibhava.ap.gov.in.",
+          "Receive installments directly into your NPCI-mapped bank account."
+        ],
+        "te": [
+          "మీ భూమి వివరాలను వెబ్‌ల్యాండ్ / e-Crop లో లేదా కౌలు రైతులైతే CCRC కార్డు ద్వారా నమోదు చేయించుకోండి.",
+          "రైతు సేవా కేంద్రం (RSK) లేదా గ్రామ సచివాలయంలో e-KYC పూర్తి చేసి annadathasukhibhava.ap.gov.in లో స్థితిని తనిఖీ చేయండి.",
+          "విడతల వారీగా సహాయం నేరుగా మీ NPCI బ్యాంకు ఖాతాలో జమ అవుతుంది."
+        ],
+        "hi": [
+          "वेबलैंड/ई-क्रॉप में भूमि विवरण सत्यापित कराएं या बटाईदार किसान होने पर CCRC कार्ड बनवाएं।",
+          "रैतु सेवा केंद्र (RSK) या ग्राम सचिवालय में ई-केवाईसी कराएं और annadathasukhibhava.ap.gov.in पर स्थिति जांचें।",
+          "सहायता राशि सीधे आपके एनपीसीआई बैंक खाते में आएगी।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Rythu Seva Kendra (RSK) / Grama Sachivalayam, Andhra Pradesh", "te": "రైతు సేవా కేంద్రం (RSK) / గ్రామ సచివాలయం, ఆంధ్రప్రదేశ్", "hi": "रैतु सेवा केंद्र (RSK) / ग्राम सचिवालय, आंध्र प्रदेश" },
+        "portalUrl": "https://annadathasukhibhava.ap.gov.in/",
+        "helpline": "155251 / 1902"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "annadata_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "annadata_state",
+            "field": "state",
+            "op": "eq",
+            "value": "andhra_pradesh",
+            "label": { "en": "Resident/cultivator in Andhra Pradesh", "te": "ఆంధ్రప్రదేశ్ నివాసి / రైతు", "hi": "आंध्र प्रदेश के किसान/निवासी" },
+            "failReason": { "en": "Annadata Sukhibhava applies only to Andhra Pradesh farmer families.", "te": "అన్నదాత సుఖీభవ ఆంధ్రప్రదేశ్ రైతు కుటుంబాలకు మాత్రమే వర్తిస్తుంది.", "hi": "अन्नदाता सुखीभव केवल आंध्र प्रदेश के किसान परिवारों के लिए है।" },
+            "remediation": { "en": "Landholding farmers in other states can apply for Central PM-KISAN (Rs 6,000/yr).", "te": "ఇతర రాష్ట్రాల రైతులు కేంద్ర PM-KISAN కు దరఖాస్తు చేయవచ్చు.", "hi": "अन्य राज्यों के किसान केंद्रीय पीएम-किसान का लाभ ले सकते हैं।" }
+          },
+          {
+            "type": "any",
+            "id": "annadata_farmer",
+            "label": { "en": "Landholding farmer, tenant (CCRC), or RoFR cultivator", "te": "భూమి ఉన్న రైతు లేదా కౌలు / RoFR రైతు", "hi": "भूमिधारक किसान, बटाईदार (CCRC) या RoFR किसान" },
+            "failReason": { "en": "Requires cultivation of agricultural land (owned, CCRC tenant, or RoFR patta).", "te": "సొంత లేదా కౌలు/RoFR వ్యవసాయ భూమి సాగు చేస్తూ ఉండాలి.", "hi": "स्वयं की या बटाई/RoFR कृषि भूमि पर खेती करना आवश्यक है।" },
+            "remediation": { "en": "Landless tenant farmers should obtain a Crop Cultivator Rights Card (CCRC) at the local Rythu Seva Kendra.", "te": "కౌలు రైతులు సమీప రైతు సేవా కేంద్రంలో CCRC కార్డు తీసుకోవచ్చు.", "hi": "बटाईदार किसान रैतु सेवा केंद्र से CCRC कार्ड बनवा सकते हैं।" },
+            "children": [
+              {
+                "type": "condition",
+                "id": "annadata_occ",
+                "field": "occupation",
+                "op": "in",
+                "value": ["farmer", "tenant_farmer"],
+                "label": { "en": "Occupation is Farmer or Tenant Farmer", "te": "రైతు లేదా కౌలు రైతు", "hi": "किसान या बटाईदार किसान" },
+                "failReason": { "en": "Not engaged in farming.", "te": "వ్యవసాయ వృత్తి కాదు.", "hi": "कृषि व्यवसाय नहीं।" },
+                "remediation": { "en": "Must be an active farmer or CCRC tenant cultivator.", "te": "సక్రియ రైతు లేదా కౌలు రైతు అయి ఉండాలి.", "hi": "सक्रिय किसान या बटाईदार होना आवश्यक है।" }
+              },
+              {
+                "type": "condition",
+                "id": "annadata_land_b",
+                "field": "ownsAgriculturalLand",
+                "op": "eq",
+                "value": true,
+                "label": { "en": "Owns cultivable land", "te": "సాగు భూమి ఉంది", "hi": "कृषि भूमि है" },
+                "failReason": { "en": "Does not own land.", "te": "భూమి లేదు.", "hi": "भूमि नहीं है।" },
+                "remediation": { "en": "Hold patta or CCRC.", "te": "పట్టా లేదా CCRC కలిగి ఉండండి.", "hi": "पट्टा या CCRC प्राप्त करें।" }
+              },
+              {
+                "type": "condition",
+                "id": "annadata_acres",
+                "field": "totalLandAcres",
+                "op": "gt",
+                "value": 0,
+                "label": { "en": "Land > 0 acres", "te": "0 ఎకరాలకు మించి భూమి", "hi": "0 एकड़ से अधिक भूमि" },
+                "failReason": { "en": "0 acres recorded.", "te": "0 ఎకరాలు నమోదైంది.", "hi": "0 एकड़ दर्ज।" },
+                "remediation": { "en": "Provide cultivated land area or CCRC.", "te": "సాగు భూమి వివరాలు ఇవ్వండి.", "hi": "कृषि भूमि का विवरण दर्ज करें।" }
+              }
+            ]
+          },
+          {
+            "type": "condition",
+            "id": "annadata_notax",
+            "field": "isIncomeTaxPayer",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "No Income Tax payer in family", "te": "కుటుంబంలో ఆదాయపు పన్ను చెల్లింపుదారు లేరు", "hi": "परिवार में कोई आयकर दाता नहीं" },
+            "failReason": { "en": "Income tax payers are excluded.", "te": "ఆదాయపు పన్ను చెల్లించేవారు అనర్హులు.", "hi": "आयकर दाता अपात्र हैं।" },
+            "remediation": { "en": "Family must not be an Income Tax assessee.", "te": "కుటుంబంలో ఎవరూ ఆదాయపు పన్ను చెల్లించని వారై ఉండాలి.", "hi": "परिवार में कोई आयकर दाता न हो।" }
+          },
+          {
+            "type": "condition",
+            "id": "annadata_nogovt",
+            "field": "isGovtEmployeeOrPensionerInFamily",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "No regular Govt employee/pensioner in family", "te": "ప్రభుత్వ ఉద్యోగి లేదా పెన్షనర్ లేరు", "hi": "परिवार में सरकारी कर्मचारी या पेंशनभोगी नहीं" },
+            "failReason": { "en": "Government employees and high pensioners are excluded.", "te": "ప్రభుత్వ ఉద్యోగులు మరియు పెన్షనర్లు అనర్హులు.", "hi": "सरकारी कर्मचारी और पेंशनभोगी अपात्र हैं।" },
+            "remediation": { "en": "Excludes regular Govt/PSU employees (except MTS/Class IV).", "te": "ప్రభుత్వ ఉద్యోగులు లేని రైతు కుటుంబాలకు మాత్రమే వర్తిస్తుంది.", "hi": "केवल बिना सरकारी कर्मचारी वाले किसान परिवार पात्र हैं।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ap-ntr-vaidya-seva",
+      "name": {
+        "en": "Dr. NTR Vaidya Seva (AP Universal Health Scheme)",
+        "te": "డా. ఎన్టీఆర్ వైద్య సేవ (ఆంధ్రప్రదేశ్ ఆరోగ్య పథకం)",
+        "hi": "डॉ. एनटीआर वैद्य सेवा (आंध्र प्रदेश स्वास्थ्य योजना)"
+      },
+      "shortDescription": {
+        "en": "Cashless medical and surgical coverage up to Rs 25 Lakh per family per year across network hospitals for Andhra Pradesh families earning under Rs 5 Lakh.",
+        "te": "ఏడాదికి రూ. 5 లక్షల లోపు ఆదాయం ఉన్న ఆంధ్రప్రదేశ్ కుటుంబాలకు నెట్‌వర్క్ ఆసుపత్రులలో సంవత్సరానికి రూ. 25 లక్షల వరకు ఉచిత నగదు రహిత చికిత్స.",
+        "hi": "5 लाख रुपये से कम आय वाले आंध्र प्रदेश के परिवारों को नेटवर्क अस्पतालों में प्रति वर्ष 25 लाख रुपये तक का कैशलेस इलाज।"
+      },
+      "jurisdiction": "andhra_pradesh",
+      "category": "health",
+      "benefitAmount": { "en": "Up to Rs 25,00,000 / year Cashless Treatment", "te": "సంవత్సరానికి రూ. 25,00,000 వరకు ఉచిత వైద్యం", "hi": "25,00,000 रुपये / वर्ष तक कैशलेस उपचार" },
+      "benefitSummary": {
+        "en": "Covers 3,200+ specialty surgical and medical procedures across government and empanelled private hospitals in AP.",
+        "te": "AP లోని ప్రభుత్వ మరియు నెట్‌వర్క్ ప్రైవేట్ ఆసుపత్రులలో 3,200+ శస్త్రచికిత్సలు మరియు వైద్య చికిత్సలు ఉచితంగా అందుతాయి.",
+        "hi": "आंध्र प्रदेश के सरकारी व सूचीबद्ध निजी अस्पतालों में 3,200+ विशेष चिकित्सा प्रक्रियाओं का मुफ्त कवरेज।"
+      },
+      "officialSourceUrl": "https://drntrvaidyaseva.ap.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "Dr. NTR Vaidya Seva Trust, Govt. of Andhra Pradesh", "te": "డా. ఎన్టీఆర్ వైద్య సేవా ట్రస్ట్, ఆంధ్రప్రదేశ్ ప్రభుత్వం", "hi": "डॉ. एनटीआर वैद्य सेवा ट्रस्ट, आंध्र प्रदेश सरकार" },
+      "targetTags": ["health", "hospital", "medical", "andhra_pradesh", "insurance"],
+      "priorityQuestionOrder": ["state", "annualHouseholdIncome", "isBplOrWhiteRationCard", "totalLandAcres", "isGovtEmployeeOrPensionerInFamily"],
+      "requiredDocuments": [
+        { "name": { "en": "AP Rice Card / White Ration Card OR Dr. NTR Vaidya Seva Health Card", "te": "AP రైస్ కార్డు / తెల్ల రేషన్ కార్డు లేదా వైద్య సేవ హెల్త్ కార్డు", "hi": "AP चावल कार्ड या एनटीआर वैद्य सेवा कार्ड" }, "mandatory": true },
+        { "name": { "en": "Aadhaar Card of Patient & Family", "te": "రోగి మరియు కుటుంబ ఆధార్ కార్డు", "hi": "रोगी और परिवार का आधार कार्ड" }, "mandatory": true },
+        { "name": { "en": "Income Certificate (< Rs 5 Lakh, if not holding Rice Card)", "te": "ఆదాయ ధృవీకరణ పత్రం (రైస్ కార్డు లేని పక్షంలో)", "hi": "आय प्रमाणपत्र (यदि चावल कार्ड न हो)" }, "mandatory": false }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Verify your Rice Card / Health Card mapping at your Grama/Ward Sachivalayam or drntrvaidyaseva.ap.gov.in.",
+          "At any empanelled network hospital, visit the Vaidya Mithra helpdesk with your Aadhaar and Rice/Health Card.",
+          "The Vaidya Mithra processes cashless pre-authorization directly with the Trust."
+        ],
+        "te": [
+          "మీ గ్రామ/వార్డు సచివాలయంలో లేదా drntrvaidyaseva.ap.gov.in లో మీ కార్డు స్థితిని తనిఖీ చేసుకోండి.",
+          "చికిత్స కోసం నెట్‌వర్క్ ఆసుపత్రిలోని వైద్య మిత్ర హెల్ప్‌డెస్క్ వద్ద ఆధార్ మరియు రైస్/హెల్త్ కార్డు చూపించండి.",
+          "వైద్య మిత్ర ద్వారా నగదు రహిత ప్రీ-ఆథరైజేషన్ పొంది ఉచిత వైద్యం పొందండి."
+        ],
+        "hi": [
+          "ग्राम/वार्ड सचिवालय या drntrvaidyaseva.ap.gov.in पर अपना कार्ड सत्यापित करें।",
+          "किसी भी सूचीबद्ध अस्पताल में आधार व चावल/हेल्थ कार्ड लेकर वैद्य मित्र हेल्पडेस्क पर जाएं।",
+          "वैद्य मित्र द्वारा कैशलेस पूर्व-अनुमोदन के बाद मुफ्त उपचार प्राप्त करें।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Network Hospital Vaidya Mithra Helpdesk / Grama-Ward Sachivalayam", "te": "నెట్‌వర్క్ ఆసుపత్రి వైద్య మిత్ర హెల్ప్‌డెస్క్ / గ్రామ-వార్డు సచివాలయం", "hi": "नेटवर्क अस्पताल वैद्य मित्र डेस्क / ग्राम-वार्ड सचिवालय" },
+        "portalUrl": "https://drntrvaidyaseva.ap.gov.in/",
+        "helpline": "104"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "vaidya_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "vaidya_state",
+            "field": "state",
+            "op": "eq",
+            "value": "andhra_pradesh",
+            "label": { "en": "Resident of Andhra Pradesh", "te": "ఆంధ్రప్రదేశ్ నివాసి", "hi": "आंध्र प्रदेश का निवासी" },
+            "failReason": { "en": "Dr. NTR Vaidya Seva is exclusively for Andhra Pradesh residents.", "te": "డా. ఎన్టీఆర్ వైద్య సేవ ఆంధ్రప్రదేశ్ నివాసులకు మాత్రమే వర్తిస్తుంది.", "hi": "डॉ. एनटीआर वैद्य सेवा केवल आंध्र प्रदेश निवासियों के लिए है।" },
+            "remediation": { "en": "Citizens aged 70+ anywhere in India qualify for AB PM-JAY Vay Vandana.", "te": "70 ఏళ్ళు పైబడిన వారు ఎక్కడైనా ఆయుష్మాన్ వయ వందనకు అర్హులు.", "hi": "70+ आयु के नागरिक देश भर में आयुष्मान वय वंदना के पात्र हैं।" }
+          },
+          {
+            "type": "any",
+            "id": "vaidya_inc_or_rice",
+            "label": { "en": "Annual income under Rs 5,00,000 OR holds Rice Card", "te": "వార్షిక ఆదాయం రూ. 5 లక్షల లోపు లేదా రైస్ కార్డు", "hi": "वार्षिक आय 5 लाख रुपये से कम या चावल कार्ड" },
+            "failReason": { "en": "Requires annual family income below Rs 5,00,000 or an active AP Rice Card.", "te": "వార్షిక కుటుంబ ఆదాయం రూ. 5 లక్షల లోపు లేదా AP రైస్ కార్డు ఉండాలి.", "hi": "वार्षिक आय 5 लाख रुपये से कम या वैध AP चावल कार्ड आवश्यक है।" },
+            "remediation": { "en": "Families earning under Rs 5 Lakh can obtain an income certificate via MeeSeva/Sachivalayam to enroll for a Vaidya Seva Health Card.", "te": "రూ. 5 లక్షల లోపు ఆదాయం ఉన్నవారు ఆదాయ ధృవీకరణ పత్రంతో సచివాలయంలో హెల్త్ కార్డు పొందవచ్చు.", "hi": "5 लाख से कम आय वाले परिवार आय प्रमाणपत्र के साथ सचिवालय से हेल्थ कार्ड बनवा सकते हैं।" },
+            "children": [
+              {
+                "type": "condition",
+                "id": "vaidya_inc",
+                "field": "annualHouseholdIncome",
+                "op": "lt",
+                "value": 500000,
+                "label": { "en": "Annual family income < Rs 5,00,000", "te": "వార్షిక ఆదాయం రూ. 5,00,000 లోపు", "hi": "वार्षिक आय < 5,00,000 रुपये" },
+                "failReason": { "en": "Income >= Rs 5 Lakh.", "te": "ఆదాయం రూ. 5 లక్షలు లేదా ఎక్కువ.", "hi": "आय 5 लाख रुपये या अधिक।" },
+                "remediation": { "en": "Must be under Rs 5 Lakh/year.", "te": "రూ. 5 లక్షల లోపు ఉండాలి.", "hi": "5 लाख से कम होनी चाहिए।" }
+              },
+              {
+                "type": "condition",
+                "id": "vaidya_rice",
+                "field": "isBplOrWhiteRationCard",
+                "op": "eq",
+                "value": true,
+                "label": { "en": "Holds AP Rice Card", "te": "AP రైస్ కార్డు ఉంది", "hi": "AP चावल कार्ड धारक" },
+                "failReason": { "en": "No Rice Card.", "te": "రైస్ కార్డు లేదు.", "hi": "चावल कार्ड नहीं।" },
+                "remediation": { "en": "Apply via Rice Card or Income Certificate < Rs 5 Lakh.", "te": "రైస్ కార్డు లేదా ఆదాయ ధృవీకరణ ద్వారా దరఖాస్తు చేయండి.", "hi": "चावल कार्ड या आय प्रमाण से आवेदन करें।" }
+              }
+            ]
+          },
+          {
+            "type": "condition",
+            "id": "vaidya_land",
+            "field": "totalLandAcres",
+            "op": "lt",
+            "value": 35,
+            "label": { "en": "Family land < 35 acres (wet < 12 ac)", "te": "కుటుంబ భూమి 35 ఎకరాల లోపు (మాగాణి < 12)", "hi": "कुल भूमि 35 एकड़ से कम (सिंचित < 12)" },
+            "failReason": { "en": "Family landholding ({actualValue} acres) exceeds the 35-acre cap.", "te": "కుటుంబ భూమి ({actualValue} ఎకరాలు) 35 ఎకరాల పరిమితిని మించింది.", "hi": "परिवार की भूमि ({actualValue} एकड़) 35 एकड़ से अधिक है।" },
+            "remediation": { "en": "Landholding must be below 12 acres wet or 35 acres dry/combined.", "te": "భూమి 12 ఎకరాల మాగాణి లేదా 35 ఎకరాల మెట్ట/మొత్తం లోపు ఉండాలి.", "hi": "भूमि 12 एकड़ सिंचित या 35 एकड़ कुल से कम होनी चाहिए।" }
+          },
+          {
+            "type": "condition",
+            "id": "vaidya_no_govt_ehs",
+            "field": "isGovtEmployeeOrPensionerInFamily",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "Not covered under regular Govt Employees Health Scheme (EHS)", "te": "శాశ్వత ప్రభుత్వ ఉద్యోగుల ఆరోగ్య పథకం (EHS) లో లేరు", "hi": "नियमित सरकारी कर्मचारी स्वास्थ्य योजना (EHS) में नहीं" },
+            "failReason": { "en": "Regular AP Govt employees/pensioners are covered separately under State EHS.", "te": "శాశ్వత ప్రభుత్వ ఉద్యోగులు ప్రత్యేక EHS పథకం కిందకు వస్తారు.", "hi": "नियमित सरकारी कर्मचारी अलग से EHS योजना के अंतर्गत आते हैं।" },
+            "remediation": { "en": "Contract/outsourcing and private employees under Rs 5L income remain eligible.", "te": "కాంట్రాక్ట్, ఔట్‌సోర్సింగ్ మరియు ప్రైవేట్ ఉద్యోగులు రూ. 5 లక్షల లోపు ఆదాయంతో అర్హులు.", "hi": "संविदा/आउटसोर्सिंग और निजी कर्मचारी 5 लाख से कम आय होने पर पात्र हैं।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ap-deepam-2",
+      "name": {
+        "en": "Deepam 2.0 Scheme (3 Free LPG Cylinders / Year)",
+        "te": "దీపం 2.0 పథకం (ఏడాదికి 3 ఉచిత గ్యాస్ సిలిండర్లు)",
+        "hi": "दीपम 2.0 योजना (प्रति वर्ष 3 मुफ्त गैस सिलेंडर)"
+      },
+      "shortDescription": {
+        "en": "Provides 3 free 14.2 kg domestic LPG cylinder refills every year (100% cost refunded via DBT within 48 hours) to eligible AP women.",
+        "te": "ఆంధ్రప్రదేశ్‌లోని అర్హులైన రైస్ కార్డు మహిళలకు ఏడాదికి 3 ఉచిత గ్యాస్ సిలిండర్లు (48 గంటల్లో పూర్తి డబ్బు ఖాతాలో జమ).",
+        "hi": "आंध्र प्रदेश की पात्र चावल कार्ड धारक महिलाओं को प्रति वर्ष 3 मुफ्त रसोई गैस सिलेंडर (48 घंटे में 100% राशि खाते में वापस)।"
+      },
+      "jurisdiction": "andhra_pradesh",
+      "category": "clean_energy",
+      "benefitAmount": { "en": "3 Free LPG Cylinders / year (100% DBT Refund)", "te": "సంవత్సరానికి 3 ఉచిత LPG సిలిండర్లు", "hi": "3 मुफ्त LPG सिलेंडर / वर्ष" },
+      "benefitSummary": {
+        "en": "One free LPG cylinder refill per four-month block refunded 100% directly to the woman's Aadhaar-linked bank account.",
+        "te": "ప్రతి నాలుగు నెలలకు ఒక ఉచిత సిలిండర్ చొప్పున ఏడాదికి 3 సిలిండర్ల పూర్తి ధర బ్యాంకు ఖాతాలోకి తిరిగి జమ చేయబడుతుంది.",
+        "hi": "हर चार महीने में एक मुफ्त सिलेंडर रिफिल के अनुसार सालाना 3 सिलेंडर की पूरी कीमत बैंक खाते में वापस मिलती है।"
+      },
+      "officialSourceUrl": "https://bm-sgsw.ap.gov.in/BM/DeepamStatus",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "Civil Supplies Department, Govt. of Andhra Pradesh", "te": "పౌర సరఫరాల శాఖ, ఆంధ్రప్రదేశ్ ప్రభుత్వం", "hi": "नागरिक आपूर्ति विभाग, आंध्र प्रदेश सरकार" },
+      "targetTags": ["women", "lpg", "gas", "cylinder", "andhra_pradesh", "cooking"],
+      "priorityQuestionOrder": ["state", "gender", "age", "isBplOrWhiteRationCard", "hasExistingLpgConnection"],
+      "requiredDocuments": [
+        { "name": { "en": "AP White Ration Card / Rice Card", "te": "AP తెల్ల రేషన్ కార్డు / రైస్ కార్డు", "hi": "AP सफेद राशन / चावल कार्ड" }, "mandatory": true },
+        { "name": { "en": "Active Domestic LPG Connection in Woman's Name", "te": "మహిళ పేరుతో ఉన్న క్రియాశీల LPG గ్యాస్ కనెక్షన్", "hi": "महिला के नाम पर सक्रिय घरेलू एलपीजी कनेक्शन" }, "mandatory": true },
+        { "name": { "en": "Aadhaar Card & NPCI-seeded Bank Account", "te": "ఆధార్ కార్డు & NPCI బ్యాంకు ఖాతా", "hi": "आधार कार्ड व NPCI बैंक खाता" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Ensure e-KYC is completed for your active LPG connection and Rice Card at your gas agency or Sachivalayam.",
+          "Book your 14.2 kg refill through your gas distributor as usual and pay on delivery.",
+          "Receive 100% DBT subsidy refund into your Aadhaar-seeded bank account within 48 hours; track status on bm-sgsw.ap.gov.in/BM/DeepamStatus."
+        ],
+        "te": [
+          "మీ గ్యాస్ ఏజెన్సీ లేదా సచివాలయంలో మీ గ్యాస్ కనెక్షన్ మరియు రైస్ కార్డు e-KYC పూర్తి చేయండి.",
+          "సాధారణంగా గ్యాస్ సిలిండర్ బుక్ చేసి డెలివరీ సమయానికి చెల్లించండి.",
+          "48 గంటల్లో పూర్తి సిలిండర్ ధర మీ ఖాతాలో జమ అవుతుంది; bm-sgsw.ap.gov.in లో స్థితి చూడండి."
+        ],
+        "hi": [
+          "अपनी गैस एजेंसी या सचिवालय में अपने एलपीजी कनेक्शन व चावल कार्ड की ई-केवाईसी सुनिश्चित करें।",
+          "सामान्य तरीके से सिलेंडर बुक करें और डिलीवरी के समय भुगतान करें।",
+          "48 घंटे के भीतर पूरी राशि सीधे आपके बैंक खाते में वापस आ जाएगी।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Grama / Ward Sachivalayam & Local LPG Gas Agency, AP", "te": "గ్రామ / వార్డు సచివాలయం & స్థానిక గ్యాస్ ఏజెన్సీ", "hi": "ग्राम / वार्ड सचिवालय और स्थानीय गैस एजेंसी, AP" },
+        "portalUrl": "https://bm-sgsw.ap.gov.in/BM/DeepamStatus",
+        "helpline": "1967 / 1902"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "deepam_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "deepam_state",
+            "field": "state",
+            "op": "eq",
+            "value": "andhra_pradesh",
+            "label": { "en": "Resident of Andhra Pradesh", "te": "ఆంధ్రప్రదేశ్ నివాసి", "hi": "आंध्र प्रदेश का निवासी" },
+            "failReason": { "en": "Deepam 2.0 is an Andhra Pradesh state scheme.", "te": "దీపం 2.0 ఆంధ్రప్రదేశ్ రాష్ట్ర పథకం.", "hi": "दीपम 2.0 आंध्र प्रदेश राज्य की योजना है।" },
+            "remediation": { "en": "Outside AP, check Central PM Ujjwala Yojana 2.0 if you need a new connection.", "te": "ఇతర రాష్ట్రాల వారు కొత్త కనెక్షన్ కోసం కేంద్ర ఉజ్వల 2.0 చూడండి.", "hi": "अन्य राज्यों में नए कनेक्शन के लिए केंद्रीय उज्ज्वला 2.0 देखें।" }
+          },
+          {
+            "type": "condition",
+            "id": "deepam_female",
+            "field": "gender",
+            "op": "eq",
+            "value": "female",
+            "label": { "en": "Adult woman LPG holder", "te": "వయోజన మహిళా LPG కనెక్షన్ హోల్డర్", "hi": "वयस्क महिला एलपीजी कनेक्शन धारक" },
+            "failReason": { "en": "Deepam 2.0 connection must be in an adult woman's name.", "te": "దీపం 2.0 గ్యాస్ కనెక్షన్ మహిళ పేరుతో ఉండాలి.", "hi": "दीपम 2.0 कनेक्शन महिला के नाम पर होना चाहिए।" },
+            "remediation": { "en": "Transfer or register the household LPG connection in an adult woman's name.", "te": "ఇంటి గ్యాస్ కనెక్షన్‌ను మహిళ పేరుపైకి మార్చుకోండి.", "hi": "घरेलू एलपीजी कनेक्शन परिवार की वयस्क महिला के नाम कराएं।" }
+          },
+          {
+            "type": "condition",
+            "id": "deepam_age",
+            "field": "age",
+            "op": "gte",
+            "value": 18,
+            "label": { "en": "Age 18+", "te": "వయస్సు 18+", "hi": "आयु 18+" },
+            "failReason": { "en": "Applicant woman must be 18 or older.", "te": "దరఖాస్తుదారు వయస్సు 18+ ఉండాలి.", "hi": "आवेदक महिला की आयु 18+ होनी चाहिए।" },
+            "remediation": { "en": "An adult woman (18+) on the Rice Card should be the LPG connection holder.", "te": "రైస్ కార్డులో ఉన్న 18+ మహిళ పేరుతో గ్యాస్ కనెక్షన్ ఉండాలి.", "hi": "चावल कार्ड की 18+ महिला सदस्य के नाम कनेक्शन होना चाहिए।" }
+          },
+          {
+            "type": "condition",
+            "id": "deepam_rice",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Active AP Rice Card / White Ration Card", "te": "చెల్లుబాటు అయ్యే AP రైస్ కార్డు", "hi": "वैध AP चावल / सफेद राशन कार्ड" },
+            "failReason": { "en": "Active AP Rice Card is mandatory for Deepam 2.0.", "te": "దీపం 2.0 కోసం AP రైస్ కార్డు తప్పనిసరి.", "hi": "दीपम 2.0 के लिए वैध AP चावल कार्ड अनिवार्य है।" },
+            "remediation": { "en": "Apply for a White Ration/Rice Card at your Sachivalayam if eligible.", "te": "అర్హత ఉంటే సచివాలయంలో రైస్ కార్డు పొందండి.", "hi": "पात्र होने पर सचिवालय में चावल कार्ड के लिए आवेदन करें।" }
+          },
+          {
+            "type": "condition",
+            "id": "deepam_has_lpg",
+            "field": "hasExistingLpgConnection",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Active domestic LPG connection linked to Aadhaar", "te": "ఆధార్ లింక్ అయిన గృహ LPG కనెక్షన్ కలిగి ఉన్నారు", "hi": "आधार से जुड़ा सक्रिय घरेलू एलपीजी कनेक्शन है" },
+            "failReason": { "en": "Deepam 2.0 refunds refills on an active LPG connection; you indicated you do not have one yet.", "te": "దీపం 2.0 ఇప్పటికే ఉన్న గ్యాస్ కనెక్షన్‌పై ఉచిత రీఫిల్స్ ఇస్తుంది; మీకు కనెక్షన్ లేదు.", "hi": "दीपम 2.0 सक्रिय एलपीजी कनेक्शन पर रिफिल सब्सिडी देता है; आपके पास अभी कनेक्शन नहीं है।" },
+            "remediation": { "en": "First obtain a deposit-free new LPG connection under Central PMUY 2.0, then automatically avail Deepam 2.0 free refills.", "te": "ముందుగా కేంద్ర PM Ujjwala 2.0 ద్వారా ఉచిత కొత్త కనెక్షన్ తీసుకుని, ఆ తర్వాత దీపం 2.0 ద్వారా 3 ఉచిత సిలిండర్లు పొందండి.", "hi": "पहले केंद्रीय पीएम उज्ज्वला 2.0 से नया कनेक्शन लें, फिर दीपम 2.0 के 3 मुफ्त सिलेंडर का लाभ लें।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ap-talliki-vandanam",
+      "name": {
+        "en": "Talliki Vandanam (AP School Education Support)",
+        "te": "తల్లికి వందనం (ఆంధ్రప్రదేశ్ పాఠశాల విద్యా సహాయం)",
+        "hi": "तल्लिकि वंदनम (आंध्र प्रदेश स्कूली शिक्षा सहायता)"
+      },
+      "shortDescription": {
+        "en": "Rs 15,000 per year per child studying from Class 1 to Class 12 (Intermediate) in Andhra Pradesh (Rs 13,000 credited to mother + Rs 2,000 school upkeep).",
+        "te": "ఆంధ్రప్రదేశ్‌లో 1 నుండి 12వ తరగతి (ఇంటర్) వరకు చదివే ప్రతి విద్యార్థికి ఏడాదికి రూ. 15,000 (తల్లి ఖాతాలో రూ. 13,000 + పాఠశాల అభివృద్ధికి రూ. 2,000).",
+        "hi": "आंध्र प्रदेश में कक्षा 1 से 12 तक पढ़ने वाले प्रत्येक बच्चे पर 15,000 रुपये/वर्ष (मां के खाते में 13,000 रुपये + स्कूल रखरखाव 2,000 रुपये)।"
+      },
+      "jurisdiction": "andhra_pradesh",
+      "category": "education",
+      "benefitAmount": { "en": "Rs 15,000 / year per eligible student (Class 1–12)", "te": "ప్రతి విద్యార్థికి ఏడాదికి రూ. 15,000 (1–12 తరగతి)", "hi": "15,000 रुपये / वर्ष प्रति छात्र (कक्षा 1–12)" },
+      "benefitSummary": {
+        "en": "Supports mothers/guardians of school and intermediate students in Govt, Aided, Private, and Residential institutions.",
+        "te": "ప్రభుత్వ, ఎయిడెడ్ లేదా ప్రైవేట్ పాఠశాలలు/జూనియర్ కాలేజీలలో చదువుతున్న పిల్లల తల్లులకు ఆర్థిక సహాయం.",
+        "hi": "सरकारी, सहायता प्राप्त व निजी स्कूलों/जूनियर कॉलेजों में पढ़ने वाले बच्चों की माताओं को आर्थिक सहायता।"
+      },
+      "officialSourceUrl": "https://gsws-nbm.ap.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "Department of School Education, Govt. of Andhra Pradesh", "te": "పాఠశాల విద్యా శాఖ, ఆంధ్రప్రదేశ్ ప్రభుత్వం", "hi": "स्कूल शिक्षा विभाग, आंध्र प्रदेश सरकार" },
+      "targetTags": ["school", "education", "mother", "children", "andhra_pradesh"],
+      "priorityQuestionOrder": ["state", "hasSchoolGoingChildClass1To12", "isBplOrWhiteRationCard", "residenceArea", "monthlyHouseholdIncome", "totalLandAcres", "monthlyElectricityUnits", "ownsFourWheelerPrivate"],
+      "requiredDocuments": [
+        { "name": { "en": "Mother's & Student's Aadhaar Cards", "te": "తల్లి మరియు విద్యార్థి ఆధార్ కార్డులు", "hi": "माता और छात्र के आधार कार्ड" }, "mandatory": true },
+        { "name": { "en": "AP White Ration / Rice Card", "te": "AP తెల్ల రేషన్ / రైస్ కార్డు", "hi": "AP सफेद राशन / चावल कार्ड" }, "mandatory": true },
+        { "name": { "en": "School / Junior College Enrollment & 75% Attendance Record", "te": "పాఠశాల / జూనియర్ కాలేజీ ప్రవేశం మరియు 75% హాజరు", "hi": "स्कूल/कॉलेज नामांकन एवं 75% उपस्थिति रिकॉर्ड" }, "mandatory": true },
+        { "name": { "en": "Mother's Aadhaar-linked Bank Account", "te": "తల్లి ఆధార్ లింక్ అయిన బ్యాంకు ఖాతా", "hi": "माता का आधार-लिंक्ड बैंक खाता" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Ensure the student is mapped in the AP School Education Child Info / UDISE database with >= 75% attendance.",
+          "Complete household e-KYC and mother-bank mapping at your Grama/Ward Sachivalayam.",
+          "Verify eligibility lists displayed at Sachivalayams and on gsws-nbm.ap.gov.in."
+        ],
+        "te": [
+          "విద్యార్థి పేరు పాఠశాల Child Info / UDISE లో 75% హాజరుతో నమోదై ఉండేలా చూసుకోండి.",
+          "గ్రామ/వార్డు సచివాలయంలో తల్లి బ్యాంకు ఖాతా e-KYC పూర్తి చేయండి.",
+          "సచివాలయం మరియు gsws-nbm.ap.gov.in పోర్టల్‌లో అర్హుల జాబితాను తనిఖీ చేయండి."
+        ],
+        "hi": [
+          "सुनिश्चित करें कि बच्चा स्कूल के चाइल्ड इन्फो/UDISE डेटाबेस में 75% उपस्थिति के साथ दर्ज हो।",
+          "ग्राम/वार्ड सचिवालय में माता के बैंक खाते का ई-केवाईसी पूरा करें।",
+          "सचिवालय और gsws-nbm.ap.gov.in पोर्टल पर पात्रता सूची की जांच करें।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Grama / Ward Sachivalayam & School Headmaster Office, AP", "te": "గ్రామ / వార్డు సచివాలయం & పాఠశాల ప్రధానోపాధ్యాయుల కార్యాలయం", "hi": "ग्राम / वार्ड सचिवालय एवं विद्यालय प्रधानाचार्य कार्यालय, AP" },
+        "portalUrl": "https://gsws-nbm.ap.gov.in/",
+        "helpline": "1902"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "talliki_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "talliki_state",
+            "field": "state",
+            "op": "eq",
+            "value": "andhra_pradesh",
+            "label": { "en": "Resident of Andhra Pradesh", "te": "ఆంధ్రప్రదేశ్ నివాసి", "hi": "आंध्र प्रदेश का निवासी" },
+            "failReason": { "en": "Talliki Vandanam applies only in Andhra Pradesh.", "te": "తల్లికి వందనం ఆంధ్రప్రదేశ్ రాష్ట్ర నివాసులకు మాత్రమే.", "hi": "तल्लिकि वंदनम केवल आंध्र प्रदेश में लागू है।" },
+            "remediation": { "en": "Applies to families residing and studying in Andhra Pradesh.", "te": "ఆంధ్రప్రదేశ్‌లో చదువుతున్న విద్యార్థుల కుటుంబాలకు మాత్రమే వర్తిస్తుంది.", "hi": "केवल आंध्र प्रदेश के निवासी परिवारों के लिए लागू है।" }
+          },
+          {
+            "type": "condition",
+            "id": "talliki_child",
+            "field": "hasSchoolGoingChildClass1To12",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Has child enrolled in Class 1 to 12 (Intermediate)", "te": "1 నుండి 12వ తరగతి చదువుతున్న పిల్లలు ఉన్నారు", "hi": "कक्षा 1 से 12 में पढ़ने वाला बच्चा है" },
+            "failReason": { "en": "Requires a child enrolled in Classes 1–12 in a recognized school/junior college.", "te": "1 నుండి 12వ తరగతి చదువుతున్న పిల్లలు లేనందున ఈ పథకం వర్తించదు.", "hi": "कक्षा 1 से 12 में पढ़ने वाला बच्चा न होने से यह योजना लागू नहीं होती।" },
+            "remediation": { "en": "College/ITI/Polytechnic students should check AP Jnanabhumi Post-Matric Scholarships instead.", "te": "డిగ్రీ/ITI/పాలిటెక్నిక్ విద్యార్థులు AP జ్ఞానభూమి స్కాలర్‌షిప్‌ను చూడవచ్చు.", "hi": "कॉलेज/ITI/पॉलिटेक्निक छात्र AP ज्ञानभूमि छात्रवृत्ति देखें।" }
+          },
+          {
+            "type": "condition",
+            "id": "talliki_rice",
+            "field": "isBplOrWhiteRationCard",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Holds AP Rice Card", "te": "AP రైస్ కార్డు కలిగి ఉండాలి", "hi": "AP चावल कार्ड धारक" },
+            "failReason": { "en": "Valid White Ration / Rice Card is required.", "te": "తెల్ల రేషన్ / రైస్ కార్డు తప్పనిసరి.", "hi": "वैध सफेद राशन / चावल कार्ड आवश्यक है।" },
+            "remediation": { "en": "Apply for a Rice Card via Grama/Ward Sachivalayam.", "te": "సచివాలయంలో రైస్ కార్డు కోసం దరఖాస్తు చేయండి.", "hi": "सचिवालय में चावल कार्ड के लिए आवेदन करें।" }
+          },
+          {
+            "type": "when",
+            "id": "talliki_inc_area",
+            "condition": {
+              "type": "condition",
+              "id": "talliki_urban_flag",
+              "field": "residenceArea",
+              "op": "eq",
+              "value": "urban",
+              "label": { "en": "Urban area check", "te": "పట్టణ ప్రాంత తనిఖీ", "hi": "शहरी क्षेत्र जांच" },
+              "failReason": { "en": "Rural area.", "te": "గ్రామీణ ప్రాంతం.", "hi": "ग्रामीण क्षेत्र।" },
+              "remediation": { "en": "Rural cap applies.", "te": "గ్రామీణ పరిమితి.", "hi": "ग्रामीण सीमा।" }
+            },
+            "then": {
+              "type": "condition",
+              "id": "talliki_inc_u",
+              "field": "monthlyHouseholdIncome",
+              "op": "lte",
+              "value": 12000,
+              "label": { "en": "Urban monthly income <= Rs 12,000", "te": "పట్టణ నెలవారీ ఆదాయం <= రూ. 12,000", "hi": "शहरी मासिक आय <= 12,000 रुपये" },
+              "failReason": { "en": "Urban income Rs {actualValue} exceeds Rs 12,000/month.", "te": "పట్టణ ఆదాయం రూ. {actualValue} రూ. 12,000 మించింది.", "hi": "शहरी आय {actualValue} रुपये 12,000 से अधिक है।" },
+              "remediation": { "en": "Household monthly income must not exceed Rs 12,000 in urban areas.", "te": "పట్టణ ఆదాయం నెలకు రూ. 12,000 లోపు ఉండాలి.", "hi": "शहरी आय 12,000 रुपये/माह से कम होनी चाहिए।" }
+            },
+            "else": {
+              "type": "condition",
+              "id": "talliki_inc_r",
+              "field": "monthlyHouseholdIncome",
+              "op": "lte",
+              "value": 10000,
+              "label": { "en": "Rural monthly income <= Rs 10,000", "te": "గ్రామీణ నెలవారీ ఆదాయం <= రూ. 10,000", "hi": "ग्रामीण मासिक आय <= 10,000 रुपये" },
+              "failReason": { "en": "Rural income Rs {actualValue} exceeds Rs 10,000/month.", "te": "గ్రామీణ ఆదాయం రూ. {actualValue} రూ. 10,000 మించింది.", "hi": "ग्रामीण आय {actualValue} रुपये 10,000 से अधिक है।" },
+              "remediation": { "en": "Household monthly income must not exceed Rs 10,000 in rural areas.", "te": "గ్రామీణ ఆదాయం నెలకు రూ. 10,000 లోపు ఉండాలి.", "hi": "ग्रामीण आय 10,000 रुपये/माह से कम होनी चाहिए।" }
+            }
+          },
+          {
+            "type": "condition",
+            "id": "talliki_land",
+            "field": "totalLandAcres",
+            "op": "lt",
+            "value": 10,
+            "label": { "en": "Land < 10 acres (wet < 3 ac / dry < 10 ac)", "te": "భూమి 10 ఎకరాల లోపు", "hi": "भूमि 10 एकड़ से कम" },
+            "failReason": { "en": "Landholding ({actualValue} acres) exceeds AP welfare cap.", "te": "భూమి ({actualValue} ఎకరాలు) పరిమితిని మించింది.", "hi": "भूमि ({actualValue} एकड़) सीमा से अधिक है।" },
+            "remediation": { "en": "Total land must be under 3 acres wet or 10 acres dry/combined.", "te": "భూమి 3 ఎకరాల మాగాణి లేదా 10 ఎకరాల మెట్ట లోపు ఉండాలి.", "hi": "भूमि 3 एकड़ सिंचित या 10 एकड़ कुल से कम होनी चाहिए।" }
+          },
+          {
+            "type": "condition",
+            "id": "talliki_elec",
+            "field": "monthlyElectricityUnits",
+            "op": "lt",
+            "value": 300,
+            "label": { "en": "Monthly electricity < 300 units", "te": "నెలవారీ కరెంట్ < 300 యూనిట్లు", "hi": "मासिक बिजली < 300 यूनिट" },
+            "failReason": { "en": "Electricity consumption ({actualValue} units) must be under 300 units.", "te": "విద్యుత్ వినియోగం ({actualValue} యూనిట్లు) 300 కంటే తక్కువ ఉండాలి.", "hi": "बिजली खपत ({actualValue} यूनिट) 300 से कम होनी चाहिए।" },
+            "remediation": { "en": "Average monthly electricity usage should remain below 300 units.", "te": "సగటు నెలవారీ కరెంట్ వినియోగం 300 యూనిట్ల లోపు ఉండాలి.", "hi": "औसत मासिक खपत 300 यूनिट से कम होनी चाहिए।" }
+          },
+          {
+            "type": "condition",
+            "id": "talliki_car",
+            "field": "ownsFourWheelerPrivate",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "No private four-wheeler car", "te": "సొంత కారు లేదు", "hi": "निजी कार नहीं" },
+            "failReason": { "en": "Private four-wheeler owners are excluded.", "te": "సొంత కారు ఉన్నవారు అనర్హులు.", "hi": "निजी कार वाले परिवार अपात्र हैं।" },
+            "remediation": { "en": "Commercial autos/tractors/taxis are exempt.", "te": "ఆటో, ట్రాక్టర్, టాక్సీలకు మినహాయింపు ఉంది.", "hi": "ऑटो, ट्रैक्टर, टैक्सी को छूट प्राप्त है।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ap-jnanabhumi-post-matric",
+      "name": {
+        "en": "AP Post-Matric Scholarship (Jnanabhumi Vidya & Vasathi Deevena)",
+        "te": "ఆంధ్రప్రదేశ్ పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్ (జ్ఞానభూమి విద్యా & వసతి దీవెన)",
+        "hi": "आंध्र प्रदेश पोस्ट-मैट्रिक छात्रवृत्ति (ज्ञानभूमि विद्या व वसति दीवेना)"
+      },
+      "shortDescription": {
+        "en": "Full tuition fee reimbursement plus Rs 10,000–20,000 annual hostel/mess allowance for AP SC, ST, BC, EBC, Kapu, and Minority students.",
+        "te": "AP లోని SC, ST, BC, EBC, కాపు, మైనారిటీ విద్యార్థులకు పూర్తి ట్యూషన్ ఫీజు మరియు ఏడాదికి రూ. 10,000–20,000 వసతి భోజన సహాయం.",
+        "hi": "आंध्र प्रदेश के SC, ST, BC, EBC, कापू और अल्पसंख्यक छात्रों को पूर्ण शुल्क प्रतिपूर्ति व 10,000–20,000 रुपये/वर्ष आवास भत्ता।"
+      },
+      "jurisdiction": "andhra_pradesh",
+      "category": "education",
+      "benefitAmount": { "en": "Full Fee Reimbursement + Rs 10,000–20,000 / year", "te": "పూర్తి ఫీజు + ఏడాదికి రూ. 10,000–20,000", "hi": "पूर्ण शुल्क प्रतिपूर्ति + 10,000–20,000 रुपये/वर्ष" },
+      "benefitSummary": {
+        "en": "Covers ITI (Rs 10k), Polytechnic (Rs 15k), and Degree/Engineering/PG (Rs 20k) plus convener tuition fees for families with income <= Rs 2.50 Lakh.",
+        "te": "రూ. 2.50 లక్షల లోపు ఆదాయం ఉన్న విద్యార్థులకు ITI (రూ. 10వేలు), పాలిటెక్నిక్ (రూ. 15వేలు), డిగ్రీ/B.Tech/PG (రూ. 20వేలు) మరియు పూర్తి ట్యూషన్ ఫీజు.",
+        "hi": "2.50 लाख से कम आय वाले छात्रों को ITI (10k), पॉलिटेक्निक (15k) व डिग्री/इंजीनियरिंग (20k) और पूर्ण ट्यूशन शुल्क।"
+      },
+      "officialSourceUrl": "https://jnanabhumi.ap.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "Social Welfare & Higher Education Dept., Govt. of Andhra Pradesh", "te": "సామాజిక సంక్షేమ & ఉన్నత విద్యా శాఖ, ఆంధ్రప్రదేశ్ ప్రభుత్వం", "hi": "समाज कल्याण व उच्च शिक्षा विभाग, आंध्र प्रदेश सरकार" },
+      "targetTags": ["student", "scholarship", "college", "btech", "degree", "andhra_pradesh"],
+      "priorityQuestionOrder": [
+        "state",
+        "occupation",
+        "studentCourseLevel",
+        "isRegularCollegeMode",
+        "socialCategory",
+        "annualHouseholdIncome",
+        "totalLandAcres",
+        "ownsFourWheelerPrivate",
+        "isGovtEmployeeOrPensionerInFamily",
+        "isIncomeTaxPayer"
+      ],
+      "requiredDocuments": [
+        { "name": { "en": "Student & Mother Aadhaar Cards + AP Rice Card", "te": "విద్యార్థి & తల్లి ఆధార్ కార్డులు + AP రైస్ కార్డు", "hi": "छात्र व माता का आधार कार्ड + AP चावल कार्ड" }, "mandatory": true },
+        { "name": { "en": "Convener Allotment Order / CET Rank Card & Bonafide", "te": "కన్వీనర్ సీట్ అలాట్‌మెంట్ ఆర్డర్ & బోనఫైడ్", "hi": "कन्वीनर सीट आवंटन पत्र व बोनाफाइड" }, "mandatory": true },
+        { "name": { "en": "Caste & Income Certificate (<= Rs 2.50 Lakh)", "te": "కుల మరియు ఆదాయ ధృవీకరణ పత్రం (రూ. 2.50 లక్షల లోపు)", "hi": "जाति व आय प्रमाणपत्र (<= 2.50 लाख रुपये)" }, "mandatory": true },
+        { "name": { "en": "Mother's Bank Passbook (for DBT)", "te": "తల్లి బ్యాంకు ఖాతా పాస్‌బుక్", "hi": "माता का बैंक पासबुक" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Secure regular admission under Convener Quota (Category-A) and submit JSAF through your college on jnanabhumi.ap.gov.in.",
+          "Complete biometric authentication at your college/Grama-Ward Sachivalayam.",
+          "Maintain at least 75% attendance across semesters for continued fee & hostel disbursal."
+        ],
+        "te": [
+          "కన్వీనర్ కోటాలో ప్రవేశం పొంది, మీ కళాశాల ద్వారా jnanabhumi.ap.gov.in లో JSAF దరఖాస్తు సమర్పించండి.",
+          "కళాశాల మరియు గ్రామ/వార్డు సచివాలయంలో బయోమెట్రిక్ ధృవీకరణ పూర్తి చేయండి.",
+          "విడతల నిధుల విడుదలకు కనీసం 75% హాజరును కొనసాగించండి."
+        ],
+        "hi": [
+          "कन्वीनर कोटा में प्रवेश लेकर कॉलेज के माध्यम से jnanabhumi.ap.gov.in पर आवेदन जमा करें।",
+          "कॉलेज और ग्राम/वार्ड सचिवालय में बायोमेट्रिक सत्यापन पूरा करें।",
+          "निरंतर लाभ के लिए न्यूनतम 75% उपस्थिति बनाए रखें।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "College Scholarship Cell & Grama / Ward Sachivalayam, AP", "te": "కళాశాల స్కాలర్‌షిప్ విభాగం & గ్రామ/వార్డు సచివాలయం", "hi": "कॉलेज छात्रवृत्ति प्रकोष्ठ व ग्राम/वार्ड सचिवालय, AP" },
+        "portalUrl": "https://jnanabhumi.ap.gov.in/",
+        "helpline": "08645-247444 / 1902"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "jnb_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "jnb_state",
+            "field": "state",
+            "op": "eq",
+            "value": "andhra_pradesh",
+            "label": { "en": "Domicile of Andhra Pradesh", "te": "ఆంధ్రప్రదేశ్ స్థానికత", "hi": "आंध्र प्रदेश का मूल निवासी" },
+            "failReason": { "en": "Jnanabhumi scholarships are exclusively for AP domicile students.", "te": "జ్ఞానభూమి స్కాలర్‌షిప్‌లు ఆంధ్రప్రదేశ్ స్థానిక విద్యార్థులకు మాత్రమే.", "hi": "ज्ञानभूमि छात्रवृत्ति केवल आंध्र प्रदेश के मूल छात्रों के लिए है।" },
+            "remediation": { "en": "Students from other states can check Central NSP Post-Matric or CSSS scholarships.", "te": "ఇతర రాష్ట్రాల విద్యార్థులు కేంద్ర NSP స్కాలర్‌షిప్‌లను చూడవచ్చు.", "hi": "अन्य राज्यों के छात्र केंद्रीय NSP छात्रवृत्ति देख सकते हैं।" }
+          },
+          {
+            "type": "condition",
+            "id": "jnb_student",
+            "field": "occupation",
+            "op": "eq",
+            "value": "student",
+            "label": { "en": "Applicant is a student", "te": "విద్యార్థి", "hi": "छात्र" },
+            "failReason": { "en": "Only enrolled students qualify.", "te": "నమోదైన విద్యార్థులకు మాత్రమే వర్తిస్తుంది.", "hi": "केवल नामांकित छात्र ही पात्र हैं।" },
+            "remediation": { "en": "Must be actively studying an eligible post-matric program.", "te": "పోస్ట్-మెట్రిక్ కోర్సులో ప్రవేశం ఉండాలి.", "hi": "पात्र पोस्ट-मैट्रिक कोर्स में नामांकन आवश्यक है।" }
+          },
+          {
+            "type": "condition",
+            "id": "jnb_level",
+            "field": "studentCourseLevel",
+            "op": "in",
+            "value": ["iti", "polytechnic", "ug_degree_prof", "pg_phd"],
+            "label": { "en": "Enrolled in ITI, Polytechnic, Degree, B.Tech, or PG", "te": "ITI, పాలిటెక్నిక్, డిగ్రీ, B.Tech లేదా PG కోర్సు", "hi": "ITI, पॉलिटेक्निक, डिग्री, बीटेक या पीजी पाठ्यक्रम" },
+            "failReason": { "en": "Jnanabhumi Vidya/Vasathi Deevena covers post-10th technical/higher education (ITI, Polytechnic, UG, PG); your level: {actualValue}.", "te": "జ్ఞానభూమి విద్యా/వసతి దీవెన ITI, పాలిటెక్నిక్, డిగ్రీ, PG కోర్సులకు వర్తిస్తుంది.", "hi": "ज्ञानभूमि केवल ITI, पॉलिटेक्निक, स्नातक व पीजी के लिए है।" },
+            "remediation": { "en": "Class 1–12 (including Intermediate) students in AP are covered under Talliki Vandanam instead.", "te": "APలో 1–12 (ఇంటర్) విద్యార్థులకు తల్లికి వందనం పథకం వర్తిస్తుంది.", "hi": "आंध्र प्रदेश में कक्षा 1-12 के छात्र तल्लिकि वंदनम योजना के पात्र हैं।" }
+          },
+          {
+            "type": "condition",
+            "id": "jnb_convener",
+            "field": "isRegularCollegeMode",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Convener Quota regular student (not distance/management)", "te": "కన్వీనర్ కోటా రెగ్యులర్ విద్యార్థి", "hi": "कन्वीनर कोटा नियमित छात्र" },
+            "failReason": { "en": "Management quota, spot admission, and distance courses are excluded.", "te": "మేనేజ్‌మెంట్ కోటా మరియు దూర విద్య విద్యార్థులు అనర్హులు.", "hi": "मैनेजमेंट कोटा और दूरस्थ शिक्षा के छात्र अपात्र हैं।" },
+            "remediation": { "en": "Must be admitted through centralized Convener Quota counseling.", "te": "సెంట్రలైజ్డ్ కన్వీనర్ కోటా కౌన్సెలింగ్ ద్వారా ప్రవేశం పొంది ఉండాలి.", "hi": "केंद्रीकृत कन्वीनर कोटा काउंसलिंग से प्रवेश होना आवश्यक है।" }
+          },
+          {
+            "type": "condition",
+            "id": "jnb_cat",
+            "field": "socialCategory",
+            "op": "in",
+            "value": ["sc", "st", "obc", "ebc", "minority"],
+            "label": { "en": "SC, ST, BC/OBC, EBC, Kapu, or Minority category", "te": "SC, ST, BC/OBC, EBC, కాపు లేదా మైనారిటీ", "hi": "SC, ST, BC/OBC, EBC, कापू या अल्पसंख्यक वर्ग" },
+            "failReason": { "en": "Eligible categories are SC, ST, BC, EBC, Kapu, and Minority (recorded: {actualValue}).", "te": "SC, ST, BC, EBC, కాపు, మైనారిటీ విద్యార్థులు అర్హులు.", "hi": "SC, ST, BC, EBC, कापू और अल्पसंख्यक वर्ग पात्र हैं।" },
+            "remediation": { "en": "Open category merit students above 80th percentile in Class 12 can apply for Central PM-USP CSSS.", "te": "ఇతర విద్యార్థులు 12వ తరగతి మెరిట్ ఆధారంగా కేంద్ర PM-USP CSSS చూడవచ్చు.", "hi": "अन्य छात्र कक्षा 12 मेरिट के आधार पर केंद्रीय PM-USP CSSS देख सकते हैं।" }
+          },
+          {
+            "type": "condition",
+            "id": "jnb_income",
+            "field": "annualHouseholdIncome",
+            "op": "lte",
+            "value": 250000,
+            "label": { "en": "Annual family income <= Rs 2,50,000", "te": "వార్షిక కుటుంబ ఆదాయం రూ. 2,50,000 లోపు", "hi": "वार्षिक पारिवारिक आय <= 2,50,000 रुपये" },
+            "failReason": { "en": "Family income Rs {actualValue} exceeds the Rs 2,50,000 cap.", "te": "కుటుంబ ఆదాయం రూ. {actualValue} గరిష్ట పరిమితి రూ. 2,50,000 మించింది.", "hi": "पारिवारिक आय {actualValue} रुपये 2,50,000 सीमा से अधिक है।" },
+            "remediation": { "en": "Must be <= Rs 2.50 Lakh/year; up to Rs 4.50 Lakh can check Central CSSS if merit qualifies.", "te": "వార్షిక ఆదాయం రూ. 2.50 లక్షల లోపు ఉండాలి (రూ. 4.50 లక్షల లోపు మెరిట్ విద్యార్థులు CSSS చూడవచ్చు).", "hi": "वार्षिक आय 2.50 लाख से कम होनी चाहिए (4.5 लाख तक वाले मेरिट छात्र CSSS देखें)।" }
+          },
+          {
+            "type": "condition",
+            "id": "jnb_land",
+            "field": "totalLandAcres",
+            "op": "lte",
+            "value": 25,
+            "label": { "en": "Land <= 25 acres (wet <= 10 ac / dry <= 25 ac)", "te": "భూమి 25 ఎకరాల లోపు (మాగాణి <= 10 / మెట్ట <= 25)", "hi": "भूमि <= 25 एकड़ (सिंचित <= 10 / असिंचित <= 25)" },
+            "failReason": { "en": "Family land ({actualValue} acres) exceeds 25 acres.", "te": "కుటుంబ భూమి ({actualValue} ఎకరాలు) 25 ఎకరాల పరిమితిని మించింది.", "hi": "परिवार की भूमि ({actualValue} एकड़) 25 एकड़ से अधिक है।" },
+            "remediation": { "en": "Wet land <= 10 acres and total/dry land <= 25 acres.", "te": "మాగాణి 10 ఎకరాలు, మొత్తం భూమి 25 ఎకరాల లోపు ఉండాలి.", "hi": "सिंचित भूमि 10 एकड़ और कुल भूमि 25 एकड़ तक होनी चाहिए।" }
+          },
+          {
+            "type": "condition",
+            "id": "jnb_car",
+            "field": "ownsFourWheelerPrivate",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "No private four-wheeler car", "te": "సొంత కారు లేదు", "hi": "निजी चार पहिया वाहन नहीं" },
+            "failReason": { "en": "Private car ownership disqualifies except commercial transport vehicles.", "te": "సొంత కారు ఉన్న కుటుంబాలు అనర్హులు (టాక్సీ/ఆటో/ట్రాక్టర్ మినహా).", "hi": "निजी कार होने पर अपात्र (टैक्सी/ऑटो/ट्रैक्टर को छूट)।" },
+            "remediation": { "en": "Commercial livelihood vehicles are exempt.", "te": "జీవనోపాధి వాహనాలకు మినహాయింపు ఉంది.", "hi": "आजीविका के वाहनों को छूट प्राप्त है।" }
+          },
+          {
+            "type": "condition",
+            "id": "jnb_nogovt",
+            "field": "isGovtEmployeeOrPensionerInFamily",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "No Govt employee/pensioner in family", "te": "కుటుంబంలో ప్రభుత్వ ఉద్యోగి లేరు", "hi": "परिवार में सरकारी कर्मचारी नहीं" },
+            "failReason": { "en": "Regular government employees' families are excluded (sanitary workers exempt).", "te": "ప్రభుత్వ ఉద్యోగుల కుటుంబాలు అనర్హులు.", "hi": "सरकारी कर्मचारियों के परिवार अपात्र हैं।" },
+            "remediation": { "en": "Sanitary worker households are exempt from this restriction.", "te": "పారిశుద్ధ్య కార్మికుల పిల్లలకు మినహాయింపు ఉంటుంది.", "hi": "सफाई कर्मचारियों के बच्चों को छूट है।" }
+          },
+          {
+            "type": "condition",
+            "id": "jnb_notax",
+            "field": "isIncomeTaxPayer",
+            "op": "eq",
+            "value": false,
+            "label": { "en": "No Income Tax payer in family", "te": "ఆదాయపు పన్ను చెల్లించని కుటుంబం", "hi": "परिवार में कोई आयकर दाता नहीं" },
+            "failReason": { "en": "Income tax payers are ineligible.", "te": "ఆదాయపు పన్ను చెల్లించే కుటుంబాలు అనర్హులు.", "hi": "आयकर दाता परिवार अपात्र हैं।" },
+            "remediation": { "en": "No family member should be an IT assessee.", "te": "కుటుంబంలో ఆదాయపు పన్ను చెల్లింపుదారు ఉండకూడదు.", "hi": "परिवार में कोई आयकर दाता नहीं होना चाहिए।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ap-matsyakara-bharosa",
+      "name": {
+        "en": "AP Matsyakara Bharosa (Fisherfolk Livelihood Support)",
+        "te": "ఏపీ మత్స్యకార భరోసా (మత్స్యకారుల జీవనోపాధి సహాయం)",
+        "hi": "आंध्र प्रदेश मत्स्यकारा भरोसा (मछुआरा आजीविका सहायता)"
+      },
+      "shortDescription": {
+        "en": "Annual fishing-ban relief assistance of Rs 20,000 for registered marine and inland fisherfolk families in Andhra Pradesh.",
+        "te": "ఆంధ్రప్రదేశ్‌లోని నమోదిత మత్స్యకార కుటుంబాలకు వేట నిషేధ కాలంలో ఏడాదికి రూ. 20,000 జీవనోపాధి భరోసా సహాయం.",
+        "hi": "आंध्र प्रदेश के पंजीकृत मछुआरा परिवारों को मछली पकड़ने के प्रतिबंध काल में 20,000 रुपये प्रति वर्ष आजीविका सहायता।"
+      },
+      "jurisdiction": "andhra_pradesh",
+      "category": "livelihood",
+      "benefitAmount": { "en": "Rs 20,000 / year", "te": "సంవత్సరానికి రూ. 20,000", "hi": "20,000 रुपये / वर्ष" },
+      "benefitSummary": {
+        "en": "Financial relief paid during the annual marine/inland fishing ban period directly via DBT.",
+        "te": "వార్షిక వేట నిషేధ కాలంలో మత్స్యకార కుటుంబాలకు నేరుగా DBT ద్వారా ఆర్థిక సహాయం.",
+        "hi": "वार्षिक प्रतिबंध अवधि के दौरान पंजीकृत मछुआरों के बैंक खाते में सीधी वित्तीय सहायता।"
+      },
+      "officialSourceUrl": "https://ap.gov.in/",
+      "lastChecked": "2026-12-27",
+      "department": { "en": "Department of Fisheries, Govt. of Andhra Pradesh", "te": "మత్స్య శాఖ, ఆంధ్రప్రదేశ్ ప్రభుత్వం", "hi": "मत्स्य पालन विभाग, आंध्र प्रदेश सरकार" },
+      "targetTags": ["fisherman", "fisherfolk", "livelihood", "andhra_pradesh", "marine"],
+      "priorityQuestionOrder": ["state", "occupation", "hasRegisteredFishermanId"],
+      "requiredDocuments": [
+        { "name": { "en": "AP Fisheries Dept Fisherman ID / Vessel Registration", "te": "మత్స్య శాఖ గుర్తింపు కార్డు / పడవ నమోదు పత్రం", "hi": "मत्स्य विभाग पहचान पत्र / नाव पंजीकरण" }, "mandatory": true },
+        { "name": { "en": "Aadhaar Card & AP Rice Card", "te": "ఆధార్ కార్డు & AP రైస్ కార్డు", "hi": "आधार कार्ड व AP चावल कार्ड" }, "mandatory": true },
+        { "name": { "en": "Aadhaar-linked Bank Passbook", "te": "ఆధార్ అనుసంధాన బ్యాంకు పాస్‌బుక్", "hi": "आधार-लिंक्ड बैंक पासबुक" }, "mandatory": true }
+      ],
+      "applicationSteps": {
+        "en": [
+          "Ensure biometric e-KYC and fishing vessel/ID verification with your Village Fisheries Assistant at the Grama Sachivalayam.",
+          "Submit Aadhaar and bank passbook before the annual ban period cutoff.",
+          "Assistance is credited directly via DBT during the ban window."
+        ],
+        "te": [
+          "గ్రామ సచివాలయంలోని ఫిషరీస్ అసిస్టెంట్ వద్ద మీ మత్స్యకార ID మరియు పడవ వివరాలను ధృవీకరించుకోండి.",
+          "వేట నిషేధ కాలానికి ముందు ఆధార్ మరియు బ్యాంకు వివరాలు అప్‌డేట్ చేయండి.",
+          "వేట నిషేధ సమయంలో సహాయం నేరుగా ఖాతాలో జమ అవుతుంది."
+        ],
+        "hi": [
+          "ग्राम सचिवालय में मत्स्य सहायक के पास अपनी मछुआरा आईडी और ई-केवाईसी सत्यापित कराएं।",
+          "वार्षिक प्रतिबंध अवधि से पहले आधार व बैंक विवरण अपडेट कराएं।",
+          "प्रतिबंध अवधि के दौरान सहायता राशि सीधे खाते में भेजी जाती है।"
+        ]
+      },
+      "officeToVisit": {
+        "name": { "en": "Grama Sachivalayam (Fisheries Assistant) / Asst. Director of Fisheries, AP", "te": "గ్రామ సచివాలయం (ఫిషరీస్ అసిస్టెంట్) / మత్స్య శాఖ కార్యాలయం", "hi": "ग्राम सचिवालय (मत्स्य सहायक) / मत्स्य कार्यालय, AP" },
+        "portalUrl": "https://ap.gov.in/",
+        "helpline": "1902"
+      },
+      "eligibilityRule": {
+        "type": "all",
+        "id": "matsya_root",
+        "children": [
+          {
+            "type": "condition",
+            "id": "matsya_state",
+            "field": "state",
+            "op": "eq",
+            "value": "andhra_pradesh",
+            "label": { "en": "Resident of Andhra Pradesh", "te": "ఆంధ్రప్రదేశ్ నివాసి", "hi": "आंध्र प्रदेश का निवासी" },
+            "failReason": { "en": "Matsyakara Bharosa is an Andhra Pradesh state scheme.", "te": "మత్స్యకార భరోసా ఆంధ్రప్రదేశ్ రాష్ట్ర పథకం.", "hi": "मत्स्यकारा भरोसा आंध्र प्रदेश की योजना है।" },
+            "remediation": { "en": "Applies to registered fisherfolk in Andhra Pradesh.", "te": "ఆంధ్రప్రదేశ్‌లోని మత్స్యకారులకు మాత్రమే వర్తిస్తుంది.", "hi": "केवल आंध्र प्रदेश के मछुआरों के लिए लागू है।" }
+          },
+          {
+            "type": "condition",
+            "id": "matsya_occ",
+            "field": "occupation",
+            "op": "eq",
+            "value": "fisherman",
+            "label": { "en": "Occupation is traditional fisherman/fisherfolk", "te": "వృత్తి మత్స్యకారుడు", "hi": "व्यवसाय मछुआरा" },
+            "failReason": { "en": "Targeted exclusively at active fishing livelihoods.", "te": "కేవలం మత్స్యకారులకు మాత్రమే వర్తిస్తుంది.", "hi": "यह योजना केवल मछुआरों के लिए है।" },
+            "remediation": { "en": "Handloom weavers, artisans, or farmers can explore respective schemes.", "te": "రైతులు, చేతివృత్తిదారులు లేదా వ్యాపారులు సంబంధిత పథకాలను చూడవచ్చు.", "hi": "किसान या कारीगर अपनी संबंधित योजनाओं की जांच करें।" }
+          },
+          {
+            "type": "condition",
+            "id": "matsya_id",
+            "field": "hasRegisteredFishermanId",
+            "op": "eq",
+            "value": true,
+            "label": { "en": "Registered with AP Fisheries Dept (Fisherman ID)", "te": "AP మత్స్య శాఖ గుర్తింపు కార్డు ఉంది", "hi": "AP मत्स्य विभाग में पंजीकृत (मछुआरा आईडी)" },
+            "failReason": { "en": "Fisherman registration ID with AP Fisheries Dept is required.", "te": "మత్స్య శాఖలో నమోదైన ID కార్డు తప్పనిసరి.", "hi": "AP मत्स्य विभाग में पंजीकृत पहचान पत्र आवश्यक है।" },
+            "remediation": { "en": "Register with your local Village Fisheries Assistant at the Grama Sachivalayam to receive your Fisherman ID.", "te": "గ్రామ సచివాలయంలోని ఫిషరీస్ అసిస్టెంట్ వద్ద మత్స్యకార ID కోసం నమోదు చేసుకోండి.", "hi": "ग्राम सचिवालय में मत्स्य सहायक से पंजीकरण कराकर मछुआरा आईडी प्राप्त करें।" }
+          }
+        ]
+      }
+    }
+  ]
+}

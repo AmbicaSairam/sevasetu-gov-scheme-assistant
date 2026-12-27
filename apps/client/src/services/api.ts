@@ -1,0 +1,130 @@
+import type {
+  AdminAnalyticsSummary,
+  ChatTurnRequest,
+  ChatTurnResponse,
+  FieldDefinition,
+  PrimitiveFieldValue,
+  SchemeDefinition,
+  SupportedLanguage,
+} from '@gsa/shared';
+
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
+async function handleJson<T>(res: Response): Promise<T> {
+  if (!res.ok) {
+    const errBody = await res.json().catch(() => ({}));
+    throw new Error(errBody.error ?? `Request failed (${res.status})`);
+  }
+  return (await res.json()) as T;
+}
+
+export async function fetchHealth() {
+  const res = await fetch(`${API_BASE}/api/health`);
+  return handleJson<{
+    status: string;
+    awsMode: 'local' | 'aws';
+    region: string;
+    catalog: { schemesCount: number; fieldsCount: number };
+    services: Record<string, unknown>;
+  }>(res);
+}
+
+export async function fetchFieldSchema(): Promise<FieldDefinition[]> {
+  const res = await fetch(`${API_BASE}/api/schema/fields`);
+  const data = await handleJson<{ fields: FieldDefinition[] }>(res);
+  return data.fields;
+}
+
+export async function fetchSchemes(params?: {
+  jurisdiction?: string;
+  category?: string;
+  search?: string;
+}): Promise<SchemeDefinition[]> {
+  const qs = new URLSearchParams();
+  if (params?.jurisdiction) qs.set('jurisdiction', params.jurisdiction);
+  if (params?.category) qs.set('category', params.category);
+  if (params?.search) qs.set('search', params.search);
+  const query = qs.toString();
+  const res = await fetch(`${API_BASE}/api/schemes${query ? `?${query}` : ''}`);
+  const data = await handleJson<{ schemes: SchemeDefinition[] }>(res);
+  return data.schemes;
+}
+
+export async function sendChatTurn(
+  payload: ChatTurnRequest,
+  options?: { synthesizeAudio?: boolean }
+): Promise<ChatTurnResponse> {
+  const qs = options?.synthesizeAudio ? '?audio=true' : '';
+  const res = await fetch(`${API_BASE}/api/chat${qs}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  return handleJson<ChatTurnResponse>(res);
+}
+
+export async function sendVoiceTurn(params: {
+  audioBlob: Blob;
+  language: SupportedLanguage;
+  sessionId?: string;
+}): Promise<
+  ChatTurnResponse & {
+    transcription: { transcript: string; detectedLanguage: SupportedLanguage; provider: string };
+  }
+> {
+  const form = new FormData();
+  form.append('language', params.language);
+  if (params.sessionId) form.append('sessionId', params.sessionId);
+  form.append('audio', params.audioBlob, 'citizen-query.wav');
+
+  const res = await fetch(`${API_BASE}/api/voice/turn`, {
+    method: 'POST',
+    body: form,
+  });
+  return handleJson(res);
+}
+
+export async function updateProfilePatch(params: {
+  sessionId: string;
+  profile: Record<string, PrimitiveFieldValue | null>;
+  language?: SupportedLanguage;
+}): Promise<ChatTurnResponse> {
+  const res = await fetch(`${API_BASE}/api/sessions/${params.sessionId}/profile`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ profile: params.profile, language: params.language }),
+  });
+  return handleJson<ChatTurnResponse>(res);
+}
+
+export async function synthesizeVoice(text: string, language: SupportedLanguage) {
+  const res = await fetch(`${API_BASE}/api/voice/synthesize`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, language }),
+  });
+  return handleJson<{
+    audioBase64?: string;
+    audioUrl?: string;
+    mimeType: string;
+    provider: string;
+    fallbackToBrowserSpeech: boolean;
+  }>(res);
+}
+
+export async function fetchAdminAnalytics(): Promise<AdminAnalyticsSummary> {
+  const res = await fetch(`${API_BASE}/api/admin/analytics`);
+  return handleJson<AdminAnalyticsSummary>(res);
+}
+
+export async function createOrUpdateScheme(scheme: SchemeDefinition, passcode: string) {
+  const res = await fetch(`${API_BASE}/api/schemes`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-admin-passcode': passcode,
+    },
+    body: JSON.stringify(scheme),
+  });
+  return handleJson<{ saved: boolean; scheme: SchemeDefinition }>(res);
+}

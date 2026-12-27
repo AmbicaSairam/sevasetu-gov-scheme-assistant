@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.local
+.local-tools/
+.local-data/
+.aws-sam/
+cdk.out/
+playwright-report/
+test-results/
+*.log
+*.tsbuildinfo
+Batch16.pdf
+Schedule.jpeg
