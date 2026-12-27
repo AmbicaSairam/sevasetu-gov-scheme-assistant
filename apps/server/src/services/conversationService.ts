@@ -113,7 +113,7 @@ export class ConversationService {
       lastFollowUpField: existingSession?.followUpQuestion?.field ?? null,
     });
 
-    const language: SupportedLanguage = req.language ?? nluResult.detectedLanguage;
+    const language: SupportedLanguage = nluResult.detectedLanguage ?? req.language ?? 'en';
 
     // Resolve conversational confirmation reply ("yes, correct" / "no, 3 acres")
     if (nluResult.confirmationResponse) {
@@ -195,13 +195,13 @@ export class ConversationService {
       hadCorrection,
     });
 
-    // Optional speech synthesis (Amazon Polly / Neural Edge TTS)
+    // Optional speech synthesis ONLY once all verification/confirmations are complete
     let audioBase64: string | undefined;
     let audioUrl: string | undefined;
     let audioMimeType: string | undefined;
     let ttsProvider: string | undefined;
 
-    if (options.synthesizeAudio || req.inputModality === 'voice') {
+    if (pendingConfirmations.length === 0 && (options.synthesizeAudio || req.inputModality === 'voice')) {
       const ttsRes = await this.tts.synthesize(replyText, language);
       audioBase64 = ttsRes.audioBase64;
       audioUrl = ttsRes.audioUrl;

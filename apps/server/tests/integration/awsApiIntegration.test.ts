@@ -145,10 +145,10 @@ describe('End-to-End API + DynamoDB Local + S3 Local Integration', () => {
     expect(body1.profile.receivesOtherGovtPension).toBe(false);
     expect(body1.followUpQuestion).toBeTruthy();
 
-    // Turn 2: supply BPL + income + 2 acres -> triggers confirmation prompt
+    // Turn 2: supply BPL + income + 2 acres -> triggers confirmation prompt (no premature result dump or voice)
     const t2 = await container.app.inject({
       method: 'POST',
-      url: '/api/chat',
+      url: '/api/chat?audio=true',
       payload: {
         sessionId: body1.sessionId,
         message: 'I have a White Ration Card, rural monthly income Rs 7000, and 2 acres of land',
@@ -160,6 +160,8 @@ describe('End-to-End API + DynamoDB Local + S3 Local Integration', () => {
     expect(body2.pendingConfirmations.length).toBeGreaterThan(0);
     expect(body2.pendingConfirmations[0].field).toBe('totalLandAcres');
     expect(body2.pendingConfirmations[0].prompt.en).toContain('2');
+    expect(body2.replyText).toBe(body2.pendingConfirmations[0].prompt.en);
+    expect(body2.audioBase64).toBeUndefined();
 
     // Turn 3: user corrects 2 acres to 3 acres
     const t3 = await container.app.inject({

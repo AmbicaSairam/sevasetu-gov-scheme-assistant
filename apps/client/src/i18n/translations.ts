@@ -3,6 +3,7 @@ import type { SupportedLanguage } from '@gsa/shared';
 export interface UiStrings {
   brandTitle: string;
   brandSubtitle: string;
+  eyebrowJurisdictions: string;
   navAssistant: string;
   navExplorer: string;
   navAdmin: string;
@@ -13,14 +14,22 @@ export interface UiStrings {
   speakPrompt: string;
   recordingHint: string;
   processingSpeech: string;
+  checkingRules: string;
   autoSpeakLabel: string;
   playAudio: string;
   stopAudio: string;
+  stopVoiceGlobal: string;
+  speakingNow: string;
   resetSession: string;
   confirmHeading: string;
   confirmYes: string;
   confirmEdit: string;
   saveCorrection: string;
+  enterExactValue: string;
+  waitingVerificationTitle: string;
+  waitingVerificationDesc: string;
+  verifiedEngine: string;
+  bedrockEngine: string;
   profileTitle: string;
   profileEmpty: string;
   tabEligible: string;
@@ -32,6 +41,7 @@ export interface UiStrings {
   docsTitle: string;
   stepsTitle: string;
   officeTitle: string;
+  helplineLabel: string;
   rulesPassedTitle: string;
   rulesFailedTitle: string;
   howToQualify: string;
@@ -41,6 +51,7 @@ export interface UiStrings {
   jurisdictionCentral: string;
   jurisdictionAp: string;
   jurisdictionTelangana: string;
+  categories: Record<string, string>;
   starterTitle: string;
   starters: Array<{ label: string; prompt: string }>;
   explorerTitle: string;
@@ -66,6 +77,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
   en: {
     brandTitle: 'SevaSetu',
     brandSubtitle: 'Central, Andhra Pradesh & Telangana Scheme Assistant',
+    eyebrowJurisdictions: 'Central Government · Andhra Pradesh · Telangana',
     navAssistant: 'Eligibility Assistant',
     navExplorer: 'Scheme Directory',
     navAdmin: 'Analytics & Rules',
@@ -75,16 +87,25 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     placeholder: 'Describe your situation (e.g., age, state, land, income, occupation)...',
     send: 'Check Eligibility',
     speakPrompt: 'Speak Now',
-    recordingHint: 'Listening... Tap to finish',
-    processingSpeech: 'Transcribing voice...',
+    recordingHint: 'Listening... Tap microphone to finish',
+    processingSpeech: 'Transcribing your voice...',
+    checkingRules: 'Checking verified official rules...',
     autoSpeakLabel: 'Voice Replies',
     playAudio: 'Listen',
     stopAudio: 'Stop',
+    stopVoiceGlobal: 'Stop Voice',
+    speakingNow: 'Speaking result aloud',
     resetSession: 'New Check',
-    confirmHeading: 'Please confirm this detail',
+    confirmHeading: 'Verification required',
     confirmYes: 'Yes, correct',
     confirmEdit: 'Correct value',
     saveCorrection: 'Update',
+    enterExactValue: 'Enter exact value...',
+    waitingVerificationTitle: 'Waiting for your confirmation',
+    waitingVerificationDesc:
+      'Please verify the highlighted detail on the left. Your complete eligibility results and spoken summary will appear as soon as verification finishes.',
+    verifiedEngine: 'Verified Official Rules',
+    bedrockEngine: 'Amazon Bedrock + Official Rules',
     profileTitle: 'Your Verified Details',
     profileEmpty: 'Details you mention in voice or chat will appear here for live inspection and editing.',
     tabEligible: 'Eligible',
@@ -96,6 +117,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     docsTitle: 'Documents to Carry',
     stepsTitle: 'Steps to Apply',
     officeTitle: 'Office & Portal to Visit',
+    helplineLabel: 'Helpline',
     rulesPassedTitle: 'Verified Rules Met',
     rulesFailedTitle: 'Rule Not Met',
     howToQualify: 'What would make you eligible',
@@ -105,6 +127,16 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     jurisdictionCentral: 'Central Govt',
     jurisdictionAp: 'Andhra Pradesh',
     jurisdictionTelangana: 'Telangana',
+    categories: {
+      pension: 'Pension',
+      farmer: 'Farmer Support',
+      health: 'Health',
+      education: 'Education',
+      women_welfare: 'Women Welfare',
+      housing: 'Housing',
+      livelihood: 'Livelihood',
+      clean_energy: 'Clean Energy',
+    },
     starterTitle: 'Try a real citizen scenario',
     starters: [
       {
@@ -116,7 +148,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
         prompt: 'I am a farmer in Telangana with 3 acres of land, White Ration Card, active LPG connection, and 150 units monthly electricity.',
       },
       {
-        label: 'AP / TG Engineering Student',
+        label: 'Engineering Student (Telangana)',
         prompt: 'I am an engineering student in Telangana from BC category admitted via convener quota in urban Hyderabad with annual family income Rs 1.8 lakh.',
       },
       {
@@ -145,6 +177,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
   te: {
     brandTitle: 'సేవాసేతు',
     brandSubtitle: 'కేంద్ర, ఆంధ్రప్రదేశ్ & తెలంగాణ ప్రభుత్వ పథకాల సహాయకుడు',
+    eyebrowJurisdictions: 'కేంద్ర ప్రభుత్వం · ఆంధ్రప్రదేశ్ · తెలంగాణ',
     navAssistant: 'అర్హత తనిఖీ',
     navExplorer: 'పథకాల జాబితా',
     navAdmin: 'విశ్లేషణ & నియమాలు',
@@ -154,16 +187,25 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     placeholder: 'మీ వయస్సు, రాష్ట్రం, భూమి, ఆదాయం లేదా వృత్తిని ఇక్కడ తెలపండి...',
     send: 'అర్హత తనిఖీ చేయండి',
     speakPrompt: 'మాట్లాడండి',
-    recordingHint: 'వింటున్నాను... ఆపడానికి నొక్కండి',
+    recordingHint: 'వింటున్నాను... ఆపడానికి మైక్ నొక్కండి',
     processingSpeech: 'మీ మాటలను మారుస్తున్నాము...',
+    checkingRules: 'అధికారిక నియమాలను తనిఖీ చేస్తున్నాము...',
     autoSpeakLabel: 'వాయిస్ సమాధానం',
     playAudio: 'వినండి',
     stopAudio: 'ఆపండి',
+    stopVoiceGlobal: 'వాయిస్ ఆపండి',
+    speakingNow: 'ఫలితాన్ని వినిపిస్తున్నాము',
     resetSession: 'కొత్త తనిఖీ',
-    confirmHeading: 'దయచేసి ఈ వివరాలను నిర్ధారించండి',
+    confirmHeading: 'దయచేసి నిర్ధారించండి',
     confirmYes: 'అవును, సరైనదే',
     confirmEdit: 'సవరించండి',
     saveCorrection: 'నవీకరించు',
+    enterExactValue: 'సరైన విలువను నమోదు చేయండి...',
+    waitingVerificationTitle: 'మీ నిర్ధారణ కోసం వేచి ఉన్నాము',
+    waitingVerificationDesc:
+      'దయచేసి ఎడమవైపు ఉన్న వివరాలను నిర్ధారించండి. నిర్ధారణ పూర్తయిన వెంటనే మీ పూర్తి అర్హత ఫలితాలు మరియు వాయిస్ సమాధానం వస్తాయి.',
+    verifiedEngine: 'అధికారిక నియమాల ఇంజిన్',
+    bedrockEngine: 'అమెజాన్ బెడ్‌రాక్ + అధికారిక నియమాలు',
     profileTitle: 'మీ నమోదిత వివరాలు',
     profileEmpty: 'మీరు వాయిస్ లేదా చాట్ ద్వారా చెప్పే వివరాలు ఇక్కడ కనిపిస్తాయి.',
     tabEligible: 'అర్హులైనవి',
@@ -175,6 +217,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     docsTitle: 'తీసుకెళ్ళవలసిన పత్రాలు',
     stepsTitle: 'దరఖాస్తు విధానం',
     officeTitle: 'సంప్రదించాల్సిన కార్యాలయం & పోర్టల్',
+    helplineLabel: 'సహాయవాణి',
     rulesPassedTitle: 'సరిపోయిన నియమాలు',
     rulesFailedTitle: 'సరిపోని నియమం',
     howToQualify: 'అర్హత పొందడానికి ఏమి అవసరం',
@@ -184,6 +227,16 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     jurisdictionCentral: 'కేంద్ర ప్రభుత్వం',
     jurisdictionAp: 'ఆంధ్రప్రదేశ్',
     jurisdictionTelangana: 'తెలంగాణ',
+    categories: {
+      pension: 'పింఛన్',
+      farmer: 'రైతు సహాయం',
+      health: 'ఆరోగ్యం',
+      education: 'విద్య',
+      women_welfare: 'మహిళా సంక్షేమం',
+      housing: 'గృహ నిర్మాణం',
+      livelihood: 'జీవనోపాధి',
+      clean_energy: 'గ్యాస్ & విద్యుత్',
+    },
     starterTitle: 'ఒక ఉదాహరణను ప్రయత్నించండి',
     starters: [
       {
@@ -224,6 +277,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
   hi: {
     brandTitle: 'सेवासेतु',
     brandSubtitle: 'केंद्रीय, आंध्र प्रदेश एवं तेलंगाना सरकारी योजना सहायक',
+    eyebrowJurisdictions: 'केंद्र सरकार · आंध्र प्रदेश · तेलंगाना',
     navAssistant: 'पात्रता जांच',
     navExplorer: 'योजना निर्देशिका',
     navAdmin: 'विश्लेषण एवं नियम',
@@ -233,16 +287,25 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     placeholder: 'अपनी आयु, राज्य, भूमि, आय या व्यवसाय के बारे में लिखें...',
     send: 'पात्रता जांचें',
     speakPrompt: 'बोलें',
-    recordingHint: 'सुन रहा हूँ... समाप्त करने के लिए दबाएं',
+    recordingHint: 'सुन रहा हूँ... समाप्त करने के लिए माइक दबाएं',
     processingSpeech: 'आवाज को पाठ में बदला जा रहा है...',
+    checkingRules: 'आधिकारिक नियमों की जांच हो रही है...',
     autoSpeakLabel: 'आवाज में उत्तर',
     playAudio: 'सुनें',
     stopAudio: 'रोकें',
+    stopVoiceGlobal: 'आवाज़ रोकें',
+    speakingNow: 'उत्तर सुनाया जा रहा है',
     resetSession: 'नई जांच',
-    confirmHeading: 'कृपया इस विवरण की पुष्टि करें',
+    confirmHeading: 'सत्यापन आवश्यक है',
     confirmYes: 'हाँ, सही है',
     confirmEdit: 'सुधार करें',
     saveCorrection: 'अपडेट करें',
+    enterExactValue: 'सही मान दर्ज करें...',
+    waitingVerificationTitle: 'आपकी पुष्टि की प्रतीक्षा है',
+    waitingVerificationDesc:
+      'कृपया बाईं ओर दिए गए विवरण की पुष्टि करें। सत्यापन पूरा होते ही आपके अंतिम परिणाम और आवाज में उत्तर प्रदर्शित होंगे।',
+    verifiedEngine: 'सत्यापित आधिकारिक नियम',
+    bedrockEngine: 'अमेज़न बेडरॉक + आधिकारिक नियम',
     profileTitle: 'आपका सत्यापित विवरण',
     profileEmpty: 'बातचीत या आवाज के माध्यम से दी गई जानकारी यहाँ दिखाई देगी।',
     tabEligible: 'पात्र योजनाएं',
@@ -254,6 +317,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     docsTitle: 'आवश्यक दस्तावेज',
     stepsTitle: 'आवेदन करने के चरण',
     officeTitle: 'संपर्क कार्यालय एवं पोर्टल',
+    helplineLabel: 'हेल्पलाइन',
     rulesPassedTitle: 'पूर्ण हुए नियम',
     rulesFailedTitle: 'असफल नियम',
     howToQualify: 'पात्र बनने के लिए क्या आवश्यक है',
@@ -263,6 +327,16 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     jurisdictionCentral: 'केंद्र सरकार',
     jurisdictionAp: 'आंध्र प्रदेश',
     jurisdictionTelangana: 'तेलंगाना',
+    categories: {
+      pension: 'पेंशन',
+      farmer: 'किसान सहायता',
+      health: 'स्वास्थ्य',
+      education: 'शिक्षा',
+      women_welfare: 'महिला कल्याण',
+      housing: 'आवास',
+      livelihood: 'आजीविका',
+      clean_energy: 'गैस एवं बिजली',
+    },
     starterTitle: 'एक उदाहरण आजमाएं',
     starters: [
       {

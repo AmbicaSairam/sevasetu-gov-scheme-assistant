@@ -130,7 +130,7 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
                       : t.jurisdictionCentral}
                 </span>
                 <span className="text-xs font-medium uppercase tracking-wider text-civic-slate">
-                  {scheme.category.replace('_', ' ')}
+                  {t.categories[scheme.category] ?? scheme.category.replace('_', ' ')}
                 </span>
               </div>
 
@@ -251,7 +251,7 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
                       <p className="text-civic-slate">{selectedScheme.officeToVisit.name[language]}</p>
                       {selectedScheme.officeToVisit.helpline && (
                         <p className="mt-0.5 text-xs font-semibold text-civic-saffron">
-                          Helpline: {selectedScheme.officeToVisit.helpline}
+                          {t.helplineLabel}: {selectedScheme.officeToVisit.helpline}
                         </p>
                       )}
                     </div>

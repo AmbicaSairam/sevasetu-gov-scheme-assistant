@@ -59,8 +59,8 @@ export function detectLanguageFromText(
   const teluguCount = (text.match(/[\u0C00-\u0C7F]/g) ?? []).length;
   const hindiCount = (text.match(/[\u0900-\u097F]/g) ?? []).length;
 
-  if (teluguCount >= 2 && teluguCount >= hindiCount) return 'te';
-  if (hindiCount >= 2 && hindiCount > teluguCount) return 'hi';
+  if (teluguCount >= 1 && teluguCount >= hindiCount) return 'te';
+  if (hindiCount >= 1 && hindiCount > teluguCount) return 'hi';
 
   const lower = text.toLowerCase();
   const romanTeluguCues = ['nenu', 'naaku', 'ekaraalu', 'ekaram', 'samvatsaralu', 'avunu', 'kaadu', 'pention', 'aadayam', 'bhoomi', 'raythu'];
@@ -71,6 +71,10 @@ export function detectLanguageFromText(
 
   if (teHits >= 2 && teHits > hiHits) return 'te';
   if (hiHits >= 2 && hiHits > teHits) return 'hi';
+
+  // If user explicitly typed a substantive English sentence (3+ ASCII words, no Indic chars), return 'en'
+  const latinWords = (text.match(/\b[a-zA-Z]{2,}\b/g) ?? []).length;
+  if (latinWords >= 3) return 'en';
 
   return fallback;
 }
@@ -114,7 +118,7 @@ export function parseUtteranceLocally(params: {
 }): ParsedUtteranceResult {
   const normalized = normalizeIndicDigits(params.text);
   const lower = normalized.toLowerCase();
-  const detectedLanguage = params.preferredLanguage ?? detectLanguageFromText(normalized, 'en');
+  const detectedLanguage = detectLanguageFromText(normalized, params.preferredLanguage ?? 'en');
   const updates: ExtractedFieldDelta[] = [];
   const fieldDefMap = new Map(params.fieldDefinitions.map((f) => [f.key, f]));
 

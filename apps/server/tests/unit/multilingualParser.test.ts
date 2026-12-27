@@ -50,9 +50,10 @@ describe('Multilingual Schema-Driven NLU & Human Response Composer', async () =>
     expect(byField.receivesOtherGovtPension).toBe(false);
   });
 
-  it('extracts Telangana Telugu utterances accurately', () => {
+  it('extracts Telangana Telugu utterances accurately even when UI preference was English', () => {
     const parsed = parseUtteranceLocally({
       text: 'నేను తెలంగాణ రైతును, నాకు 3 ఎకరాల భూమి ఉంది, తెల్ల రేషన్ కార్డు మరియు 150 యూనిట్ల కరెంట్ బిల్లు',
+      preferredLanguage: 'en',
       fieldDefinitions: fields,
       schemes,
     });

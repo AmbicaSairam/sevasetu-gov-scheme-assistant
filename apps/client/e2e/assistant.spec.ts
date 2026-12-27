@@ -28,7 +28,13 @@ test.describe('SevaSetu End-to-End Browser Verification', () => {
     await page.getByTestId('chat-submit').click();
 
     await expect(page.getByText('Your Verified Details')).toBeVisible();
+    await expect(page.getByText('Waiting for your confirmation')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Yes, correct' })).toBeVisible();
+
+    // Results must NOT appear until verification completes
+    await expect(
+      page.getByRole('heading', { name: 'PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)' })
+    ).toBeHidden();
 
     // Confirm the extracted 2 acres detail
     await page.getByRole('button', { name: 'Yes, correct' }).click();
@@ -52,15 +58,16 @@ test.describe('SevaSetu End-to-End Browser Verification', () => {
     await page.getByRole('heading', { level: 3 }).first().click();
     await expect(page.getByText('What would make you eligible').first()).toBeVisible();
 
-    // 2. Switch language to Telugu and test Telangana farmer + Gruha Jyothi in Telugu
+    // 2. Start fresh in English, type Telugu directly -> auto-detects Telugu and renders 100% Telugu
     await page.getByRole('button', { name: 'New Check' }).click();
-    await page.getByTestId('lang-te').click();
-    await expect(page.getByText('సేవాసేతు', { exact: true })).toBeVisible();
+    await expect(page.getByTestId('lang-en')).toBeVisible();
 
     await page
       .getByTestId('chat-input')
       .fill('నేను తెలంగాణ రైతును, నాకు 3 ఎకరాల భూమి, తెల్ల రేషన్ కార్డు, 150 యూనిట్ల కరెంట్ ఉంది.');
     await page.getByTestId('chat-submit').click();
+    await expect(page.getByText('సేవాసేతు', { exact: true })).toBeVisible();
+    await expect(page.getByText('మీ నిర్ధారణ కోసం వేచి ఉన్నాము')).toBeVisible();
     await expect(page.getByRole('button', { name: 'అవును, సరైనదే' })).toBeVisible();
     await page.getByRole('button', { name: 'అవును, సరైనదే' }).click();
 

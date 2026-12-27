@@ -34,13 +34,12 @@ export function composeHumanAssistantReply(params: {
     );
   }
 
-  // If there is a critical speech/number confirmation pending, ask it warmly first
+  // While any verification confirmation is pending, return ONLY the confirmation question
+  // so final results and voice are presented only after verification is complete.
   if (params.pendingConfirmations.length > 0) {
     const firstConf = params.pendingConfirmations[0];
-    if (eligible.length === 0) {
-      lines.push(firstConf.prompt[lang]);
-      return lines.join('\n\n');
-    }
+    lines.push(firstConf.prompt[lang]);
+    return lines.join('\n\n');
   }
 
   // Summarize eligible schemes clearly
@@ -114,10 +113,7 @@ export function composeHumanAssistantReply(params: {
     }
   }
 
-  // Prompt speech confirmation if eligible schemes were also shown alongside an unconfirmed value
-  if (params.pendingConfirmations.length > 0) {
-    lines.push(params.pendingConfirmations[0].prompt[lang]);
-  } else if (params.followUp) {
+  if (params.followUp) {
     if (eligible.length === 0 && lines.length === 0) {
       const intro =
         lang === 'te'

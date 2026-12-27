@@ -101,7 +101,7 @@ export function SchemeResultCard({
                   : t.jurisdictionCentral}
             </span>
             <span className="text-xs font-medium uppercase tracking-wide text-civic-slate">
-              {evaluation.category.replace('_', ' ')}
+              {t.categories[evaluation.category] ?? evaluation.category.replace('_', ' ')}
             </span>
           </div>
 
@@ -239,7 +239,7 @@ export function SchemeResultCard({
                     <p className="text-civic-slate">{evaluation.officeToVisit.name[language]}</p>
                     {evaluation.officeToVisit.helpline && (
                       <p className="mt-0.5 text-xs font-semibold text-civic-saffron">
-                        Helpline: {evaluation.officeToVisit.helpline}
+                        {t.helplineLabel}: {evaluation.officeToVisit.helpline}
                       </p>
                     )}
                   </div>

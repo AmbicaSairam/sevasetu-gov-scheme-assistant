@@ -79,7 +79,11 @@ export function AssistantWorkspace({
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [turnState?.messages.length, loading]);
 
-  const applyTurnResponse = (res: ChatTurnResponse, shouldSpeak = autoSpeak) => {
+  const applyTurnResponse = (
+    res: ChatTurnResponse,
+    modality: 'text' | 'voice' = 'text',
+    allowVoicePlayback = true
+  ) => {
     setSessionId(res.sessionId);
     setTurnState(res);
     setEditingConfirmationField(null);
@@ -97,6 +101,14 @@ export function AssistantWorkspace({
       setActiveResultTab('not_eligible');
     }
 
+    const verificationPending = res.pendingConfirmations.length > 0;
+    if (verificationPending) {
+      // Never speak aloud while asking for verification
+      player.stop();
+      return;
+    }
+
+    const shouldSpeak = allowVoicePlayback && (modality === 'voice' || autoSpeak);
     if (shouldSpeak) {
       const lastMsgId = res.messages[res.messages.length - 1]?.id;
       if (res.audioBase64 || res.audioUrl) {
@@ -149,17 +161,18 @@ export function AssistantWorkspace({
     setErrorMsg(null);
     if (!textToSend) setInputText('');
     setLoading(true);
+    const modality = extraOptions?.modality ?? 'text';
 
     try {
       const res = await sendChatTurn({
         sessionId,
         message: clean,
         language,
-        inputModality: extraOptions?.modality ?? 'text',
+        inputModality: modality,
         profilePatch: extraOptions?.profilePatch,
         confirmations: extraOptions?.confirmations,
       });
-      applyTurnResponse(res, autoSpeak);
+      applyTurnResponse(res, modality, true);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Unable to process request');
     } finally {
@@ -188,7 +201,7 @@ export function AssistantWorkspace({
           language,
           sessionId,
         });
-        applyTurnResponse(res, true);
+        applyTurnResponse(res, 'voice', true);
       }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Voice transcription failed.');
@@ -230,7 +243,7 @@ export function AssistantWorkspace({
         profile: { [fieldKey]: null },
         language,
       });
-      applyTurnResponse(res, false);
+      applyTurnResponse(res, 'text', false);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Update failed');
     } finally {
@@ -398,7 +411,7 @@ export function AssistantWorkspace({
         >
           <div className="space-y-4">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-civic-saffron">
-              Central Government · Andhra Pradesh · Telangana
+              {t.eyebrowJurisdictions}
             </p>
             <h1 className="font-display text-3xl font-bold leading-[1.15] tracking-tight text-civic-ink sm:text-5xl">
               {t.heroTitle}
@@ -471,6 +484,21 @@ export function AssistantWorkspace({
             </div>
 
             <div className="flex items-center gap-2">
+              {player.isPlaying && (
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  whileTap={{ scale: 0.94 }}
+                  data-testid="stop-voice-btn"
+                  onClick={() => player.stop()}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-civic-ruby px-2.5 py-1 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-red-800"
+                >
+                  <VolumeX className="h-3.5 w-3.5" />
+                  <span>{t.stopVoiceGlobal}</span>
+                </motion.button>
+              )}
+
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.94 }}
@@ -568,8 +596,8 @@ export function AssistantWorkspace({
                         <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-civic-border/60 pt-2">
                           <span className="text-[11px] font-medium text-civic-slate">
                             {turnState.nluProvider?.includes('bedrock')
-                              ? 'Amazon Bedrock + Rule Engine'
-                              : 'Verified Rule Engine'}
+                              ? t.bedrockEngine
+                              : t.verifiedEngine}
                           </span>
                           <motion.button
                             type="button"
@@ -579,8 +607,8 @@ export function AssistantWorkspace({
                           >
                             {isMsgPlaying ? (
                               <>
-                                <VolumeX className="h-3 w-3" />
-                                <span>{t.stopAudio}</span>
+                                <VolumeX className="h-3 w-3 text-civic-ruby" />
+                                <span className="text-civic-ruby">{t.stopAudio}</span>
                               </>
                             ) : (
                               <>
@@ -604,7 +632,7 @@ export function AssistantWorkspace({
                 className="flex items-center gap-2 text-xs font-medium text-civic-slate"
               >
                 <Loader2 className="h-4 w-4 animate-spin text-civic-saffron" />
-                <span>{voiceProcessing ? t.processingSpeech : 'Checking verified official rules...'}</span>
+                <span>{voiceProcessing ? t.processingSpeech : t.checkingRules}</span>
               </motion.div>
             )}
             <div ref={chatEndRef} />
@@ -632,7 +660,7 @@ export function AssistantWorkspace({
                       type="text"
                       value={correctionInput}
                       onChange={(e) => setCorrectionInput(e.target.value)}
-                      placeholder="Enter exact value..."
+                      placeholder={t.enterExactValue}
                       className="flex-1 rounded-lg border border-civic-border bg-white px-3 py-1.5 text-sm outline-none focus:border-civic-saffron"
                     />
                     <button
@@ -642,7 +670,7 @@ export function AssistantWorkspace({
                         if (!raw) return;
                         const def = fieldMap.get(pendingConfirm.field);
                         const parsedVal = def?.type === 'number' && !Number.isNaN(Number(raw)) ? Number(raw) : raw;
-                        handleSendText(`Corrected ${pendingConfirm.field} to ${raw}`, {
+                        handleSendText(raw, {
                           confirmations: [
                             {
                               field: pendingConfirm.field,
@@ -663,7 +691,7 @@ export function AssistantWorkspace({
                       type="button"
                       whileTap={{ scale: 0.96 }}
                       onClick={() =>
-                        handleSendText('Yes, that is correct', {
+                        handleSendText(t.confirmYes, {
                           confirmations: [{ field: pendingConfirm.field, accepted: true }],
                         })
                       }
@@ -717,90 +745,139 @@ export function AssistantWorkspace({
             </div>
           )}
 
+          {/* Active Voice Playback Control Bar */}
+          <AnimatePresence>
+            {player.isPlaying && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                className="flex items-center justify-between border-t border-red-200 bg-red-50/80 px-4 py-2"
+              >
+                <div className="flex items-center gap-2 text-xs font-semibold text-civic-ruby">
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-civic-ruby" />
+                  <span>{t.speakingNow}</span>
+                </div>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.94 }}
+                  onClick={() => player.stop()}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-civic-ruby px-3 py-1 text-xs font-semibold text-white shadow-sm hover:bg-red-800"
+                >
+                  <VolumeX className="h-3.5 w-3.5" />
+                  <span>{t.stopVoiceGlobal}</span>
+                </motion.button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Docked Composer */}
           <div className="border-t border-civic-border/80 p-3">{renderComposer(false)}</div>
         </section>
 
-        {/* Right Column: Spacious Eligibility Findings with Underline Tabs */}
+        {/* Right Column: Spacious Eligibility Findings with Underline Tabs (held until verification completes) */}
         <section className="space-y-5 lg:col-span-7">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-civic-border">
-            <div className="flex items-center gap-6">
-              {(
-                [
-                  {
-                    status: 'eligible' as const,
-                    label: t.tabEligible,
-                    count: turnState.summary.eligibleCount,
-                    dotColor: 'bg-civic-emerald',
-                  },
-                  {
-                    status: 'needs_more_info' as const,
-                    label: t.tabNeedsInfo,
-                    count: turnState.summary.needsInfoCount,
-                    dotColor: 'bg-amber-500',
-                  },
-                  {
-                    status: 'not_eligible' as const,
-                    label: t.tabNotEligible,
-                    count: turnState.summary.notEligibleCount,
-                    dotColor: 'bg-civic-ruby',
-                  },
-                ] as const
-              ).map((tab) => {
-                const isActive = activeResultTab === tab.status;
-                return (
-                  <button
-                    key={tab.status}
-                    type="button"
-                    data-testid={`result-tab-${tab.status}`}
-                    onClick={() => setActiveResultTab(tab.status)}
-                    className={`relative flex items-center gap-2 pb-3.5 text-sm font-semibold transition-colors ${
-                      isActive ? 'text-civic-ink' : 'text-civic-slate hover:text-civic-ink'
-                    }`}
-                  >
-                    <span className={`h-2 w-2 rounded-full ${tab.dotColor}`} />
-                    <span>{tab.label}</span>
-                    <span
-                      className={`rounded-md px-2 py-0.5 text-xs font-bold ${
-                        isActive ? 'bg-civic-ink text-white' : 'bg-civic-sand text-civic-slate'
-                      }`}
-                    >
-                      {tab.count}
-                    </span>
-                    {isActive && (
-                      <motion.span
-                        layoutId="resultTabUnderline"
-                        transition={{ type: 'spring', stiffness: 440, damping: 32 }}
-                        className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-civic-ink"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            {filteredEvaluations.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-civic-border bg-white/70 p-10 text-center text-sm text-civic-slate">
-                {activeResultTab === 'eligible'
-                  ? t.emptyEligible
-                  : activeResultTab === 'needs_more_info'
-                    ? t.emptyNeedsInfo
-                    : t.emptyNotEligible}
+          {pendingConfirm ? (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="rounded-2xl border border-orange-200 bg-white p-8 shadow-card"
+            >
+              <p className="text-xs font-bold uppercase tracking-wider text-civic-saffron">
+                {t.confirmHeading}
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-bold text-civic-ink">
+                {t.waitingVerificationTitle}
+              </h2>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-civic-slate">
+                {t.waitingVerificationDesc}
+              </p>
+              <div className="mt-5 rounded-xl border border-civic-border bg-civic-cream/70 p-4 text-sm font-semibold text-civic-ink">
+                {pendingConfirm.prompt[language]}
               </div>
-            ) : (
-              filteredEvaluations.map((ev, idx) => (
-                <SchemeResultCard
-                  key={ev.schemeId}
-                  evaluation={ev}
-                  language={language}
-                  fieldMap={fieldMap}
-                  index={idx}
-                />
-              ))
-            )}
-          </div>
+            </motion.div>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-civic-border">
+                <div className="flex items-center gap-6">
+                  {(
+                    [
+                      {
+                        status: 'eligible' as const,
+                        label: t.tabEligible,
+                        count: turnState.summary.eligibleCount,
+                        dotColor: 'bg-civic-emerald',
+                      },
+                      {
+                        status: 'needs_more_info' as const,
+                        label: t.tabNeedsInfo,
+                        count: turnState.summary.needsInfoCount,
+                        dotColor: 'bg-amber-500',
+                      },
+                      {
+                        status: 'not_eligible' as const,
+                        label: t.tabNotEligible,
+                        count: turnState.summary.notEligibleCount,
+                        dotColor: 'bg-civic-ruby',
+                      },
+                    ] as const
+                  ).map((tab) => {
+                    const isActive = activeResultTab === tab.status;
+                    return (
+                      <button
+                        key={tab.status}
+                        type="button"
+                        data-testid={`result-tab-${tab.status}`}
+                        onClick={() => setActiveResultTab(tab.status)}
+                        className={`relative flex items-center gap-2 pb-3.5 text-sm font-semibold transition-colors ${
+                          isActive ? 'text-civic-ink' : 'text-civic-slate hover:text-civic-ink'
+                        }`}
+                      >
+                        <span className={`h-2 w-2 rounded-full ${tab.dotColor}`} />
+                        <span>{tab.label}</span>
+                        <span
+                          className={`rounded-md px-2 py-0.5 text-xs font-bold ${
+                            isActive ? 'bg-civic-ink text-white' : 'bg-civic-sand text-civic-slate'
+                          }`}
+                        >
+                          {tab.count}
+                        </span>
+                        {isActive && (
+                          <motion.span
+                            layoutId="resultTabUnderline"
+                            transition={{ type: 'spring', stiffness: 440, damping: 32 }}
+                            className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-civic-ink"
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {filteredEvaluations.length === 0 ? (
+                  <div className="rounded-2xl border border-dashed border-civic-border bg-white/70 p-10 text-center text-sm text-civic-slate">
+                    {activeResultTab === 'eligible'
+                      ? t.emptyEligible
+                      : activeResultTab === 'needs_more_info'
+                        ? t.emptyNeedsInfo
+                        : t.emptyNotEligible}
+                  </div>
+                ) : (
+                  filteredEvaluations.map((ev, idx) => (
+                    <SchemeResultCard
+                      key={ev.schemeId}
+                      evaluation={ev}
+                      language={language}
+                      fieldMap={fieldMap}
+                      index={idx}
+                    />
+                  ))
+                )}
+              </div>
+            </>
+          )}
         </section>
       </div>
     </div>
