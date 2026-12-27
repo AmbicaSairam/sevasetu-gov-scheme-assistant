@@ -3,7 +3,7 @@ services:
     name: sevasetu-gov-scheme-assistant
     runtime: node
     plan: free
-    buildCommand: npm install --include=dev && npm run build && node infra/scripts/warmup-asr.mjs
+    buildCommand: npm install --include=dev && npm run build
     startCommand: node apps/server/dist/index.js
     healthCheckPath: /api/health
     envVars:

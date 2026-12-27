@@ -175,6 +175,20 @@ describe('AWS SDK Service Adapters (Bedrock, Polly, Translate, Transcribe PCM)',
     const down = resampleFloat32(hiRate, 48000, 16000);
     expect(down.length).toBe(1600);
     expect(computeAudioEnergy(down).rms).toBeCloseTo(0.25, 2);
+
+    const prevRender = process.env.RENDER;
+    process.env.RENDER = 'true';
+    expect(asr.isServerAsrSafe()).toBe(false);
+    const awsAsr = new AsrService(
+      loadConfig({ awsMode: 'aws', useTranscribe: true }),
+      clients,
+      repo
+    );
+    expect(awsAsr.isServerAsrSafe()).toBe(true);
+    if (prevRender === undefined) delete process.env.RENDER;
+    else process.env.RENDER = prevRender;
+
     await asr.dispose();
+    await awsAsr.dispose();
   });
 });

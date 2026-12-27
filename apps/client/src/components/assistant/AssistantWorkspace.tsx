@@ -32,6 +32,7 @@ import {
   synthesizeVoice,
   updateProfilePatch,
 } from '../../services/api.ts';
+import { transcribeInBrowserWorker } from '../../services/browserAsr.ts';
 import { SchemeResultCard } from './SchemeResultCard.tsx';
 import { VoiceWaveform } from './VoiceWaveform.tsx';
 
@@ -39,6 +40,7 @@ interface AssistantWorkspaceProps {
   language: SupportedLanguage;
   onLanguageDetected: (lang: SupportedLanguage) => void;
   fieldDefinitions: FieldDefinition[];
+  serverAsrAvailable?: boolean;
 }
 
 function handleSurfaceMouseMove(e: MouseEvent<HTMLElement>) {
@@ -51,6 +53,7 @@ export function AssistantWorkspace({
   language,
   onLanguageDetected,
   fieldDefinitions,
+  serverAsrAvailable = true,
 }: AssistantWorkspaceProps) {
   const t = UI_STRINGS[language];
   const fieldMap = useMemo(
@@ -62,6 +65,7 @@ export function AssistantWorkspace({
   const [inputText, setInputText] = useState('');
   const [loading, setLoading] = useState(false);
   const [voiceProcessing, setVoiceProcessing] = useState(false);
+  const [voiceStageText, setVoiceStageText] = useState<string | null>(null);
   const [autoSpeak, setAutoSpeak] = useState(true);
   const [micTapKey, setMicTapKey] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -190,29 +194,55 @@ export function AssistantWorkspace({
       return;
     }
 
-    const { wavBlob, browserTranscript, hasSpeechEnergy } = await recorder.stopRecording();
+    const { wavBlob, pcm16k, browserTranscript, hasSpeechEnergy } = await recorder.stopRecording();
     if (!browserTranscript.trim() && !hasSpeechEnergy) {
       setErrorMsg(t.voiceEmptyError);
       return;
     }
 
     setVoiceProcessing(true);
+    setVoiceStageText(t.processingSpeech);
+
+    const runBrowserWhisper = async () => {
+      const spoken = await transcribeInBrowserWorker(pcm16k, language, (status) => {
+        setVoiceStageText(
+          status === 'loading_model' ? t.preparingVoiceEngine : t.processingSpeech
+        );
+      });
+      if (!spoken.trim()) {
+        setErrorMsg(t.voiceEmptyError);
+        return;
+      }
+      await handleSendText(spoken.trim(), { modality: 'voice' });
+    };
 
     try {
       if (browserTranscript.trim()) {
         await handleSendText(browserTranscript.trim(), { modality: 'voice' });
+      } else if (serverAsrAvailable) {
+        try {
+          const res = await sendVoiceTurn({
+            audioBlob: wavBlob,
+            language,
+            sessionId,
+          });
+          applyTurnResponse(res, 'voice', true);
+        } catch (serverErr) {
+          // If server Whisper is unavailable in constrained RAM mode, fall back cleanly to browser WASM
+          if (pcm16k.length > 0 && serverErr instanceof Error && /503|low-memory|unavailable/i.test(serverErr.message)) {
+            await runBrowserWhisper();
+          } else {
+            throw serverErr;
+          }
+        }
       } else {
-        const res = await sendVoiceTurn({
-          audioBlob: wavBlob,
-          language,
-          sessionId,
-        });
-        applyTurnResponse(res, 'voice', true);
+        await runBrowserWhisper();
       }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : t.voiceServerFailedError);
     } finally {
       setVoiceProcessing(false);
+      setVoiceStageText(null);
     }
   };
 
@@ -316,7 +346,7 @@ export function AssistantWorkspace({
       {!turnState && (voiceProcessing || loading) && !recorder.isRecording && (
         <p className="mb-3 flex items-center gap-2 rounded-xl border border-civic-border bg-civic-cream/70 px-3.5 py-2 text-xs font-medium text-civic-slate">
           <Loader2 className="h-3.5 w-3.5 animate-spin text-civic-saffron" />
-          <span>{voiceProcessing ? t.processingSpeech : t.checkingRules}</span>
+          <span>{voiceProcessing ? voiceStageText ?? t.processingSpeech : t.checkingRules}</span>
         </p>
       )}
 
@@ -655,7 +685,7 @@ export function AssistantWorkspace({
                 className="flex items-center gap-2 text-xs font-medium text-civic-slate"
               >
                 <Loader2 className="h-4 w-4 animate-spin text-civic-saffron" />
-                <span>{voiceProcessing ? t.processingSpeech : t.checkingRules}</span>
+                <span>{voiceProcessing ? voiceStageText ?? t.processingSpeech : t.checkingRules}</span>
               </motion.div>
             )}
             <div ref={chatEndRef} />

@@ -31,6 +31,7 @@ export type VoiceRecorderErrorCode = 'mic_unsupported' | 'mic_denied' | 'mic_fai
 
 export interface StoppedVoiceRecording {
   wavBlob: Blob;
+  pcm16k: Float32Array;
   browserTranscript: string;
   durationMs: number;
   hasSpeechEnergy: boolean;
@@ -513,6 +514,7 @@ export function useVoiceRecorder(language: SupportedLanguage) {
 
     return {
       wavBlob,
+      pcm16k: downsampled,
       browserTranscript: capturedTranscript,
       durationMs,
       hasSpeechEnergy,

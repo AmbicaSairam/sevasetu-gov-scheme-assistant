@@ -14,6 +14,7 @@ export interface UiStrings {
   speakPrompt: string;
   recordingHint: string;
   listeningLanguageNote: string;
+  preparingVoiceEngine: string;
   processingSpeech: string;
   checkingRules: string;
   voiceUnsupportedError: string;
@@ -94,6 +95,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     speakPrompt: 'Speak Now',
     recordingHint: 'Listening... Tap microphone to finish',
     listeningLanguageNote: 'Listening in English — speak clearly and tap mic when finished',
+    preparingVoiceEngine: 'Loading offline browser speech engine (first time only)...',
     processingSpeech: 'Transcribing your voice...',
     checkingRules: 'Checking verified official rules...',
     voiceUnsupportedError: 'Microphone recording is unavailable in this browser or needs HTTPS. You can type below instead.',
@@ -199,6 +201,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     speakPrompt: 'మాట్లాడండి',
     recordingHint: 'వింటున్నాను... ఆపడానికి మైక్ నొక్కండి',
     listeningLanguageNote: 'తెలుగులో వింటున్నాను — స్పష్టంగా మాట్లాడి పూర్తయ్యాక మైక్ నొక్కండి',
+    preparingVoiceEngine: 'వాయిస్ గుర్తింపు ఇంజిన్ సిద్ధమవుతోంది (మొదటిసారి మాత్రమే)...',
     processingSpeech: 'మీ మాటలను మారుస్తున్నాము...',
     checkingRules: 'అధికారిక నియమాలను తనిఖీ చేస్తున్నాము...',
     voiceUnsupportedError: 'ఈ బ్రౌజర్‌లో మైక్రోఫోన్ రికార్డింగ్ పనిచేయడం లేదు లేదా HTTPS అవసరం. దయచేసి క్రింద టైప్ చేయండి.',
@@ -304,6 +307,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     speakPrompt: 'बोलें',
     recordingHint: 'सुन रहा हूँ... समाप्त करने के लिए माइक दबाएं',
     listeningLanguageNote: 'हिन्दी में सुन रहा हूँ — स्पष्ट बोलें और पूरा होने पर फिर माइक दबाएं',
+    preparingVoiceEngine: 'ब्राउज़र वॉयस इंजन तैयार हो रहा है (केवल पहली बार)...',
     processingSpeech: 'आवाज को पाठ में बदला जा रहा है...',
     checkingRules: 'आधिकारिक नियमों की जांच हो रही है...',
     voiceUnsupportedError: 'इस ब्राउज़र में माइक्रोफोन रिकॉर्डिंग उपलब्ध नहीं है या HTTPS आवश्यक है। कृपया नीचे लिखकर बताएं।',

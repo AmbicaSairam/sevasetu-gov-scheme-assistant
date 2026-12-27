@@ -12,6 +12,7 @@ export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('assistant');
   const [language, setLanguage] = useState<SupportedLanguage>('en');
   const [awsMode, setAwsMode] = useState<'local' | 'aws'>('local');
+  const [serverAsrAvailable, setServerAsrAvailable] = useState<boolean>(true);
   const [fields, setFields] = useState<FieldDefinition[]>([]);
   const [schemes, setSchemes] = useState<SchemeDefinition[]>([]);
 
@@ -23,6 +24,11 @@ export function App() {
         fetchSchemes(),
       ]);
       setAwsMode(health.awsMode);
+      setServerAsrAvailable(
+        typeof health.services?.serverAsrAvailable === 'boolean'
+          ? health.services.serverAsrAvailable
+          : true
+      );
       setFields(schemaFields);
       setSchemes(schemeList);
     } catch {
@@ -61,6 +67,7 @@ export function App() {
                   language={language}
                   onLanguageDetected={setLanguage}
                   fieldDefinitions={fields}
+                  serverAsrAvailable={serverAsrAvailable}
                 />
               </motion.div>
             )}

@@ -44,6 +44,7 @@ export async function registerApiRoutes(
         s3: deps.config.awsMode === 'local' ? deps.config.s3Endpoint : deps.config.s3Bucket,
         bedrock: deps.config.useBedrock,
         transcribe: deps.config.useTranscribe,
+        serverAsrAvailable: deps.asr.isServerAsrSafe(),
         polly: deps.config.usePolly,
         translate: deps.config.useTranslate,
       },

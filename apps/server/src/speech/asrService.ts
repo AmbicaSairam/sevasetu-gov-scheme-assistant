@@ -169,6 +169,13 @@ export class AsrService {
     this.workerModel = null;
   }
 
+  isServerAsrSafe(): boolean {
+    if (this.config.useTranscribe) return true;
+    if (process.env.ALLOW_LOW_MEM_WHISPER === 'true') return true;
+    const { isConstrainedHost } = this.resolveModelName();
+    return !isConstrainedHost;
+  }
+
   async transcribeAudio(params: {
     audioBuffer: Buffer;
     mimeType: string;
@@ -202,6 +209,12 @@ export class AsrService {
       } catch {
         // Fallback to local Whisper ASR if live AWS credentials are unavailable
       }
+    }
+
+    if (!this.isServerAsrSafe()) {
+      throw new Error(
+        'Server local Whisper ASR is disabled in low-memory (512 MiB) mode when AWS Transcribe is off.'
+      );
     }
 
     return await this.transcribeWithLocalWhisper(params.audioBuffer, langHint);
@@ -350,6 +363,14 @@ export class AsrService {
       const child = fork(scriptPath, [model], {
         stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
         execArgv,
+        env: {
+          ...process.env,
+          MALLOC_ARENA_MAX: '2',
+          OMP_NUM_THREADS: '1',
+          OPENBLAS_NUM_THREADS: '1',
+          MKL_NUM_THREADS: '1',
+          UV_THREADPOOL_SIZE: '1',
+        },
       });
 
       let stderrTail = '';
