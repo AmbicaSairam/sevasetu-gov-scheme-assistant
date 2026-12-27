@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { BarChart3, BookOpen, Globe, MessageSquareText, ShieldCheck } from 'lucide-react';
+import { BarChart3, BookOpen, Compass, ShieldCheck } from 'lucide-react';
 import type { SupportedLanguage } from '@gsa/shared';
 import { UI_STRINGS } from '../../i18n/translations.ts';
 
@@ -28,36 +28,41 @@ export function Navbar({
 }: NavbarProps) {
   const t = UI_STRINGS[language];
 
-  const tabs: Array<{ id: ActiveTab; label: string; icon: typeof MessageSquareText }> = [
-    { id: 'assistant', label: t.navAssistant, icon: MessageSquareText },
+  const tabs: Array<{ id: ActiveTab; label: string; icon: typeof Compass }> = [
+    { id: 'assistant', label: t.navAssistant, icon: Compass },
     { id: 'explorer', label: t.navExplorer, icon: BookOpen },
     { id: 'admin', label: t.navAdmin, icon: BarChart3 },
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-civic-border bg-civic-cream/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-civic-navy text-white shadow-sm">
+    <header className="sticky top-0 z-40 border-b border-civic-border/80 bg-civic-cream/85 backdrop-blur-lg">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-8">
+        {/* Brand Identity */}
+        <motion.button
+          type="button"
+          whileHover={{ x: 2 }}
+          whileTap={{ scale: 0.99 }}
+          onClick={() => onSelectTab('assistant')}
+          className="flex items-center gap-3 py-3 text-left"
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-civic-ink text-white shadow-sm ring-1 ring-civic-ink/10">
             <ShieldCheck className="h-5 w-5 text-amber-300" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-serif text-xl font-semibold tracking-tight text-civic-ink">
+              <span className="font-display text-xl font-bold tracking-tight text-civic-ink">
                 {t.brandTitle}
               </span>
-              <span className="hidden rounded-full border border-civic-border bg-white px-2 py-0.5 text-[11px] font-medium text-civic-slate sm:inline-flex">
-                {awsMode === 'aws' ? 'AWS Cloud' : 'Local AWS Stack'}
+              <span className="hidden rounded-md bg-civic-sand px-2 py-0.5 text-[11px] font-semibold text-civic-slate sm:inline-flex">
+                {awsMode === 'aws' ? 'AWS Cloud' : 'Verified Rules'}
               </span>
             </div>
-            <p className="text-xs text-civic-slate">{t.brandSubtitle}</p>
+            <p className="text-xs font-medium text-civic-slate">{t.brandSubtitle}</p>
           </div>
-        </div>
+        </motion.button>
 
-        <nav
-          aria-label="Primary navigation"
-          className="flex items-center gap-1 rounded-full border border-civic-border bg-civic-sand/70 p-1"
-        >
+        {/* Clean Underline Navigation (No boxy pill wrapper) */}
+        <nav aria-label="Primary navigation" className="flex items-center gap-6 self-stretch">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -66,42 +71,54 @@ export function Navbar({
                 key={tab.id}
                 type="button"
                 onClick={() => onSelectTab(tab.id)}
-                className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors duration-200 sm:text-sm ${
-                  isActive ? 'text-white' : 'text-civic-slate hover:text-civic-ink'
+                className={`group relative flex items-center gap-2 py-4 text-sm font-semibold transition-colors duration-150 ${
+                  isActive ? 'text-civic-ink' : 'text-civic-slate hover:text-civic-ink'
                 }`}
               >
+                <Icon
+                  className={`h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 ${
+                    isActive ? 'text-civic-saffron' : 'text-civic-slate group-hover:text-civic-saffron'
+                  }`}
+                />
+                <span>{tab.label}</span>
                 {isActive && (
                   <motion.span
-                    layoutId="activeNavPill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-civic-navy shadow-sm"
+                    layoutId="navUnderline"
+                    transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                    className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-civic-saffron"
                   />
                 )}
-                <Icon className="relative z-10 h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                <span className="relative z-10">{tab.label}</span>
               </button>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-1.5 rounded-full border border-civic-border bg-white px-2 py-1 shadow-sm">
-          <Globe className="ml-1 h-3.5 w-3.5 text-civic-saffron" />
+        {/* Compact Language Switcher */}
+        <div className="flex items-center gap-1 py-2">
           {LANGUAGES.map((lang) => {
             const active = language === lang.code;
             return (
-              <button
+              <motion.button
                 key={lang.code}
                 type="button"
+                whileTap={{ scale: 0.94 }}
                 data-testid={`lang-${lang.code}`}
                 onClick={() => onSelectLanguage(lang.code)}
-                className={`rounded-full px-2.5 py-1 text-xs font-medium transition-all duration-200 ${
+                className={`relative rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                   active
-                    ? 'bg-civic-saffron text-white shadow-sm'
-                    : 'text-civic-slate hover:bg-civic-sand hover:text-civic-ink'
+                    ? 'text-white'
+                    : 'text-civic-slate hover:bg-civic-sand/80 hover:text-civic-ink'
                 }`}
               >
-                {lang.label}
-              </button>
+                {active && (
+                  <motion.span
+                    layoutId="activeLangBg"
+                    transition={{ type: 'spring', stiffness: 440, damping: 32 }}
+                    className="absolute inset-0 rounded-lg bg-civic-ink shadow-sm"
+                  />
+                )}
+                <span className="relative z-10">{lang.label}</span>
+              </motion.button>
             );
           })}
         </div>

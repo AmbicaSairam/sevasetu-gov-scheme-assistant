@@ -4,6 +4,7 @@ import type { FieldDefinition, SchemeDefinition, SupportedLanguage } from '@gsa/
 import { AdminDashboard } from './components/admin/AdminDashboard.tsx';
 import { AssistantWorkspace } from './components/assistant/AssistantWorkspace.tsx';
 import { SchemeExplorer } from './components/explorer/SchemeExplorer.tsx';
+import { CursorSpotlight } from './components/layout/CursorSpotlight.tsx';
 import { Navbar, type ActiveTab } from './components/layout/Navbar.tsx';
 import { fetchFieldSchema, fetchHealth, fetchSchemes } from './services/api.ts';
 
@@ -34,64 +35,68 @@ export function App() {
   }, [loadBootstrapData]);
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <Navbar
-        activeTab={activeTab}
-        onSelectTab={setActiveTab}
-        language={language}
-        onSelectLanguage={setLanguage}
-        awsMode={awsMode}
-      />
+    <div className="relative flex min-h-screen flex-col">
+      <CursorSpotlight />
 
-      <main className="flex-1">
-        <AnimatePresence mode="wait">
-          {activeTab === 'assistant' && (
-            <motion.div
-              key="assistant"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
-            >
-              <AssistantWorkspace
-                language={language}
-                onLanguageDetected={setLanguage}
-                fieldDefinitions={fields}
-              />
-            </motion.div>
-          )}
+      <div className="relative z-10 flex min-h-screen flex-col">
+        <Navbar
+          activeTab={activeTab}
+          onSelectTab={setActiveTab}
+          language={language}
+          onSelectLanguage={setLanguage}
+          awsMode={awsMode}
+        />
 
-          {activeTab === 'explorer' && (
-            <motion.div
-              key="explorer"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
-            >
-              <SchemeExplorer schemes={schemes} language={language} />
-            </motion.div>
-          )}
+        <main className="flex-1">
+          <AnimatePresence mode="wait">
+            {activeTab === 'assistant' && (
+              <motion.div
+                key="assistant"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+              >
+                <AssistantWorkspace
+                  language={language}
+                  onLanguageDetected={setLanguage}
+                  fieldDefinitions={fields}
+                />
+              </motion.div>
+            )}
 
-          {activeTab === 'admin' && (
-            <motion.div
-              key="admin"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2 }}
-            >
-              <AdminDashboard language={language} onSchemeAdded={loadBootstrapData} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </main>
+            {activeTab === 'explorer' && (
+              <motion.div
+                key="explorer"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+              >
+                <SchemeExplorer schemes={schemes} language={language} />
+              </motion.div>
+            )}
 
-      <footer className="border-t border-civic-border bg-white/70 py-4 text-center text-xs text-civic-slate">
-        <div className="mx-auto max-w-7xl px-4">
-          SevaSetu Government Scheme Eligibility Assistant — Deterministic Official Rule Verification with Voice and Chat Support (EN / TE / HI)
-        </div>
-      </footer>
+            {activeTab === 'admin' && (
+              <motion.div
+                key="admin"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22 }}
+              >
+                <AdminDashboard language={language} onSchemeAdded={loadBootstrapData} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </main>
+
+        <footer className="border-t border-civic-border/80 bg-white/60 py-4 text-center text-xs text-civic-slate">
+          <div className="mx-auto max-w-7xl px-4">
+            SevaSetu Government Scheme Eligibility Assistant — Deterministic Official Rule Verification with Voice and Chat Support (EN / TE / HI)
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }

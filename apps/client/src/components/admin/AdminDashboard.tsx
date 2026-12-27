@@ -190,20 +190,20 @@ export function AdminDashboard({ language, onSchemeAdded }: AdminDashboardProps)
   }));
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-civic-border bg-white p-6 shadow-card">
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-civic-border pb-6">
         <div>
-          <h1 className="font-serif text-2xl font-semibold text-civic-ink sm:text-3xl">
+          <h1 className="font-display text-3xl font-bold text-civic-ink sm:text-4xl">
             {t.adminTitle}
           </h1>
-          <p className="mt-1 text-sm text-civic-slate">{t.adminSubtitle}</p>
+          <p className="mt-1 text-base text-civic-slate">{t.adminSubtitle}</p>
         </div>
 
         <button
           type="button"
           onClick={loadAnalytics}
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-full border border-civic-border bg-civic-cream px-4 py-2 text-xs font-semibold text-civic-navy transition-colors hover:border-civic-saffron hover:text-civic-saffron"
+          className="inline-flex items-center gap-2 rounded-xl border border-civic-border bg-white px-4 py-2 text-xs font-semibold text-civic-ink shadow-sm transition-colors hover:border-civic-saffron hover:text-civic-saffron"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
           Refresh Telemetry

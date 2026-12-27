@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Building2,
@@ -15,6 +15,12 @@ import { UI_STRINGS } from '../../i18n/translations.ts';
 interface SchemeExplorerProps {
   schemes: SchemeDefinition[];
   language: SupportedLanguage;
+}
+
+function handleCardSpotlight(e: MouseEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
 }
 
 export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
@@ -46,16 +52,16 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
   }, [schemes, jurisdiction, category, search, language]);
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
-      <div className="rounded-3xl border border-civic-border bg-white p-6 shadow-card">
-        <div className="max-w-2xl space-y-1.5">
-          <h1 className="font-serif text-2xl font-semibold text-civic-ink sm:text-3xl">
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-8">
+      <div className="space-y-5 border-b border-civic-border pb-6">
+        <div className="max-w-3xl space-y-1.5">
+          <h1 className="font-display text-3xl font-bold text-civic-ink sm:text-4xl">
             {t.explorerTitle}
           </h1>
-          <p className="text-sm text-civic-slate">{t.explorerSubtitle}</p>
+          <p className="text-base text-civic-slate">{t.explorerSubtitle}</p>
         </div>
 
-        <div className="mt-5 grid gap-3 md:grid-cols-12">
+        <div className="grid gap-3 md:grid-cols-12">
           <div className="relative md:col-span-6">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-civic-slate" />
             <input
@@ -64,7 +70,7 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t.searchPlaceholder}
               data-testid="explorer-search"
-              className="h-11 w-full rounded-2xl border border-civic-border bg-civic-cream/40 pl-10 pr-4 text-sm text-civic-ink focus:border-civic-saffron focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-xl border border-civic-border bg-white pl-10 pr-4 text-sm text-civic-ink shadow-sm focus:border-civic-saffron focus:outline-none"
             />
           </div>
 
@@ -72,7 +78,7 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
             value={jurisdiction}
             onChange={(e) => setJurisdiction(e.target.value)}
             data-testid="explorer-jurisdiction"
-            className="h-11 rounded-2xl border border-civic-border bg-civic-cream/40 px-4 text-sm font-medium text-civic-ink focus:border-civic-saffron focus:outline-none md:col-span-3"
+            className="h-11 rounded-xl border border-civic-border bg-white px-4 text-sm font-medium text-civic-ink shadow-sm focus:border-civic-saffron focus:outline-none md:col-span-3"
           >
             <option value="all">{t.allJurisdictions}</option>
             <option value="central">{t.jurisdictionCentral}</option>
@@ -83,7 +89,7 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="h-11 rounded-2xl border border-civic-border bg-civic-cream/40 px-4 text-sm font-medium text-civic-ink focus:border-civic-saffron focus:outline-none md:col-span-3"
+            className="h-11 rounded-xl border border-civic-border bg-white px-4 text-sm font-medium text-civic-ink shadow-sm focus:border-civic-saffron focus:outline-none md:col-span-3"
           >
             <option value="all">{t.allCategories}</option>
             {categories.map((cat) => (
@@ -95,20 +101,21 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((scheme, idx) => (
           <motion.div
             key={scheme.id}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.24, delay: Math.min(idx * 0.03, 0.2) }}
-            whileHover={{ y: -4 }}
-            className="group flex flex-col justify-between rounded-3xl border border-civic-border bg-white p-5 shadow-card transition-all duration-200 hover:border-civic-saffron/45 hover:shadow-hover"
+            whileHover={{ y: -3 }}
+            onMouseMove={handleCardSpotlight}
+            className="spotlight-surface group flex flex-col justify-between rounded-2xl border border-civic-border bg-white p-6 shadow-card transition-all duration-200 hover:border-civic-ink/25 hover:shadow-hover"
           >
-            <div className="space-y-3">
+            <div className="relative z-10 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
                     scheme.jurisdiction === 'andhra_pradesh'
                       ? 'bg-orange-50 text-civic-saffron'
                       : scheme.jurisdiction === 'telangana'
@@ -122,12 +129,12 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
                       ? t.jurisdictionTelangana
                       : t.jurisdictionCentral}
                 </span>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-civic-slate">
+                <span className="text-xs font-medium uppercase tracking-wider text-civic-slate">
                   {scheme.category.replace('_', ' ')}
                 </span>
               </div>
 
-              <h2 className="font-serif text-lg font-semibold leading-snug text-civic-ink group-hover:text-civic-navy">
+              <h2 className="font-display text-lg font-bold leading-snug text-civic-ink transition-colors group-hover:text-civic-saffron">
                 {scheme.name[language]}
               </h2>
 
@@ -135,22 +142,23 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
                 {scheme.benefitAmount[language]}
               </p>
 
-              <p className="line-clamp-3 text-xs leading-relaxed text-civic-slate">
+              <p className="line-clamp-3 text-sm leading-relaxed text-civic-slate">
                 {scheme.shortDescription[language]}
               </p>
             </div>
 
-            <div className="mt-5 flex items-center justify-between border-t border-civic-border/70 pt-3.5">
-              <span className="text-[11px] text-civic-slate">
+            <div className="relative z-10 mt-5 flex items-center justify-between border-t border-civic-border/70 pt-4">
+              <span className="text-xs text-civic-slate">
                 {t.lastChecked}: {scheme.lastChecked}
               </span>
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.96 }}
                 onClick={() => setSelectedScheme(scheme)}
-                className="rounded-full bg-civic-sand px-3 py-1.5 text-xs font-semibold text-civic-navy transition-colors hover:bg-civic-navy hover:text-white"
+                className="rounded-lg bg-civic-sand px-3.5 py-1.5 text-xs font-semibold text-civic-ink transition-colors hover:bg-civic-ink hover:text-white"
               >
                 {t.viewDetails}
-              </button>
+              </motion.button>
             </div>
           </motion.div>
         ))}
@@ -171,15 +179,15 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               onClick={(e) => e.stopPropagation()}
-              className="civic-scroll max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-civic-border bg-white p-6 shadow-2xl sm:p-8"
+              className="civic-scroll max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-civic-border bg-white p-6 shadow-2xl sm:p-8"
             >
               <div className="flex items-start justify-between gap-4 border-b border-civic-border pb-4">
                 <div>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-civic-saffron">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-civic-saffron">
                     <ShieldCheck className="h-4 w-4" />
                     {selectedScheme.department[language]}
                   </span>
-                  <h2 className="mt-1 font-serif text-2xl font-semibold text-civic-ink">
+                  <h2 className="mt-1 font-display text-2xl font-bold text-civic-ink">
                     {selectedScheme.name[language]}
                   </h2>
                 </div>
@@ -187,46 +195,46 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
                   type="button"
                   aria-label="Close modal"
                   onClick={() => setSelectedScheme(null)}
-                  className="rounded-full border border-civic-border p-2 text-civic-slate hover:bg-civic-sand hover:text-civic-ink"
+                  className="rounded-lg border border-civic-border p-2 text-civic-slate hover:bg-civic-sand hover:text-civic-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               <div className="mt-5 space-y-5 text-sm">
-                <div className="rounded-2xl bg-civic-cream p-4">
-                  <p className="font-semibold text-civic-saffron">
+                <div className="rounded-xl bg-civic-cream p-4">
+                  <p className="text-base font-semibold text-civic-saffron">
                     {selectedScheme.benefitAmount[language]}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-civic-slate">
+                  <p className="mt-1 leading-relaxed text-civic-slate">
                     {selectedScheme.benefitSummary[language]}
                   </p>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-civic-border p-4">
-                    <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-civic-navy">
+                  <div className="rounded-xl border border-civic-border p-4">
+                    <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-civic-navy">
                       <FileCheck2 className="h-4 w-4 text-civic-saffron" />
                       {t.docsTitle}
                     </div>
-                    <ul className="space-y-2 text-xs text-civic-slate">
+                    <ul className="space-y-2 text-sm text-civic-slate">
                       {selectedScheme.requiredDocuments.map((d, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-civic-saffron" />
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-civic-saffron" />
                           <span>{d.name[language]}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="rounded-2xl border border-civic-border p-4">
-                    <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-civic-navy">
+                  <div className="rounded-xl border border-civic-border p-4">
+                    <div className="mb-2.5 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-civic-navy">
                       <ListChecks className="h-4 w-4 text-civic-saffron" />
                       {t.stepsTitle}
                     </div>
-                    <ol className="space-y-2 text-xs text-civic-slate">
+                    <ol className="space-y-2 text-sm text-civic-slate">
                       {selectedScheme.applicationSteps[language].map((s, idx) => (
-                        <li key={idx} className="flex gap-2">
+                        <li key={idx} className="flex gap-2.5">
                           <span className="font-bold text-civic-navy">{idx + 1}.</span>
                           <span>{s}</span>
                         </li>
@@ -235,14 +243,14 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-civic-border bg-civic-cream/50 p-4 text-xs">
-                  <div className="flex items-start gap-2">
-                    <Building2 className="mt-0.5 h-4 w-4 text-civic-navy" />
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-civic-border bg-civic-cream/50 p-4 text-sm">
+                  <div className="flex items-start gap-3">
+                    <Building2 className="mt-0.5 h-5 w-5 text-civic-navy" />
                     <div>
                       <p className="font-semibold text-civic-ink">{t.officeTitle}</p>
                       <p className="text-civic-slate">{selectedScheme.officeToVisit.name[language]}</p>
                       {selectedScheme.officeToVisit.helpline && (
-                        <p className="mt-0.5 font-medium text-civic-saffron">
+                        <p className="mt-0.5 text-xs font-semibold text-civic-saffron">
                           Helpline: {selectedScheme.officeToVisit.helpline}
                         </p>
                       )}
@@ -252,7 +260,7 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
                     href={selectedScheme.officialSourceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-civic-navy px-4 py-2 text-xs font-semibold text-white hover:bg-civic-saffron"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-civic-ink px-4 py-2 text-xs font-semibold text-white hover:bg-civic-saffron"
                   >
                     {t.officialSource}
                     <ExternalLink className="h-3.5 w-3.5" />
