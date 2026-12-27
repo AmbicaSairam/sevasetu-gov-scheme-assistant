@@ -78,6 +78,10 @@ export async function buildApp(options: {
     tts,
   });
 
+  app.addHook('onClose', async () => {
+    await asr.dispose();
+  });
+
   // Serve built React SPA in production / Render single-service mode
   if (config.serveClient && fs.existsSync(config.clientDistDir)) {
     await app.register(fastifyStatic, {

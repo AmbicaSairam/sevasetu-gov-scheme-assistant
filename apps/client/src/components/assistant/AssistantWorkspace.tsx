@@ -182,6 +182,7 @@ export function AssistantWorkspace({
 
   const handleVoiceToggle = async () => {
     setErrorMsg(null);
+    recorder.clearError();
     setMicTapKey((k) => k + 1);
     if (!recorder.isRecording) {
       player.stop();
@@ -189,7 +190,12 @@ export function AssistantWorkspace({
       return;
     }
 
-    const { wavBlob, browserTranscript } = recorder.stopRecording();
+    const { wavBlob, browserTranscript, hasSpeechEnergy } = await recorder.stopRecording();
+    if (!browserTranscript.trim() && !hasSpeechEnergy) {
+      setErrorMsg(t.voiceEmptyError);
+      return;
+    }
+
     setVoiceProcessing(true);
 
     try {
@@ -204,7 +210,7 @@ export function AssistantWorkspace({
         applyTurnResponse(res, 'voice', true);
       }
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Voice transcription failed.');
+      setErrorMsg(err instanceof Error ? err.message : t.voiceServerFailedError);
     } finally {
       setVoiceProcessing(false);
     }
@@ -297,7 +303,20 @@ export function AssistantWorkspace({
     >
       {(recorder.error || errorMsg) && (
         <p className="mb-3 rounded-xl bg-red-50 px-3.5 py-2 text-xs font-medium text-civic-ruby">
-          {recorder.error ?? errorMsg}
+          {recorder.error === 'mic_unsupported'
+            ? t.voiceUnsupportedError
+            : recorder.error === 'mic_denied'
+              ? t.voicePermissionError
+              : recorder.error
+                ? t.voiceEmptyError
+                : errorMsg}
+        </p>
+      )}
+
+      {!turnState && (voiceProcessing || loading) && !recorder.isRecording && (
+        <p className="mb-3 flex items-center gap-2 rounded-xl border border-civic-border bg-civic-cream/70 px-3.5 py-2 text-xs font-medium text-civic-slate">
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-civic-saffron" />
+          <span>{voiceProcessing ? t.processingSpeech : t.checkingRules}</span>
         </p>
       )}
 
@@ -309,9 +328,11 @@ export function AssistantWorkspace({
             exit={{ opacity: 0, height: 0 }}
             className="mb-3 flex items-center justify-between overflow-hidden rounded-xl border border-orange-200 bg-orange-50/75 px-4 py-2.5"
           >
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 pr-3">
               <p className="text-xs font-semibold text-civic-saffron">{t.recordingHint}</p>
-              {recorder.liveTranscript && (
+              {!recorder.liveTranscript ? (
+                <p className="mt-0.5 text-[11px] text-civic-slate">{t.listeningLanguageNote}</p>
+              ) : (
                 <p className="mt-0.5 truncate text-sm text-civic-ink">{recorder.liveTranscript}</p>
               )}
             </div>
@@ -355,6 +376,8 @@ export function AssistantWorkspace({
               whileTap={{ scale: 0.88 }}
               transition={{ type: 'spring', stiffness: 450, damping: 20 }}
               onClick={handleVoiceToggle}
+              disabled={voiceProcessing || loading}
+              data-testid="voice-mic-button"
               aria-label={recorder.isRecording ? t.recordingHint : t.speakPrompt}
               className={`relative z-10 flex items-center justify-center rounded-full transition-colors duration-200 ${
                 largeHero ? 'h-12 w-12' : 'h-11 w-11'
@@ -386,7 +409,7 @@ export function AssistantWorkspace({
 
         <motion.button
           type="submit"
-          disabled={loading || !inputText.trim()}
+          disabled={loading || voiceProcessing || !inputText.trim()}
           whileHover={{ scale: 1.02, y: -1 }}
           whileTap={{ scale: 0.96 }}
           data-testid="chat-submit"

@@ -12,8 +12,12 @@ const API_BASE = import.meta.env.VITE_API_BASE ?? '';
 
 async function handleJson<T>(res: Response): Promise<T> {
   if (!res.ok) {
-    const errBody = await res.json().catch(() => ({}));
-    throw new Error(errBody.error ?? `Request failed (${res.status})`);
+    const errBody = (await res.json().catch(() => ({}))) as { error?: string; message?: string };
+    const message =
+      errBody.error && errBody.error !== 'Internal Server Error'
+        ? errBody.error
+        : errBody.message ?? errBody.error;
+    throw new Error(message ?? `Request failed (${res.status})`);
   }
   return (await res.json()) as T;
 }

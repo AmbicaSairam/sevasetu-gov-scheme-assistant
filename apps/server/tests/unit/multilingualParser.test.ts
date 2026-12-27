@@ -137,4 +137,28 @@ describe('Multilingual Schema-Driven NLU & Human Response Composer', async () =>
       expect(EMOJI_REGEX.test(reply)).toBe(false);
     }
   });
+
+  it('normalizes spoken English, Telugu, and Hindi number words from voice transcripts', () => {
+    const en = parseUtteranceLocally({
+      text: 'I am sixty five years old farmer with two acres of land',
+      fieldDefinitions: fields,
+      schemes,
+    });
+    expect(en.updates.find((u) => u.field === 'age')?.value).toBe(65);
+    expect(en.updates.find((u) => u.field === 'totalLandAcres')?.value).toBe(2);
+
+    const te = parseUtteranceLocally({
+      text: 'నాకు రెండు ఎకరాల భూమి ఉంది',
+      fieldDefinitions: fields,
+      schemes,
+    });
+    expect(te.updates.find((u) => u.field === 'totalLandAcres')?.value).toBe(2);
+
+    const hi = parseUtteranceLocally({
+      text: 'मेरे पास दो एकड़ जमीन है',
+      fieldDefinitions: fields,
+      schemes,
+    });
+    expect(hi.updates.find((u) => u.field === 'totalLandAcres')?.value).toBe(2);
+  });
 });

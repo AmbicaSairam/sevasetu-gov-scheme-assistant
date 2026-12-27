@@ -9,7 +9,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { createAwsClients } from '../../src/config/awsClients.js';
 import { loadConfig } from '../../src/config/env.js';
 import { BedrockExtractor } from '../../src/nlu/bedrockExtractor.js';
-import { parseWavPcm } from '../../src/speech/asrService.js';
+import { AsrService, computeAudioEnergy, parseWavPcm, resampleFloat32 } from '../../src/speech/asrService.js';
 import { TtsService } from '../../src/speech/ttsService.js';
 import { AwsRepository } from '../../src/storage/awsRepository.js';
 import { loadLocalDataFiles } from '../../src/storage/dynamoBootstrap.js';
@@ -139,5 +139,42 @@ describe('AWS SDK Service Adapters (Bedrock, Polly, Translate, Transcribe PCM)',
     expect(parsed.channels).toBe(1);
     expect(parsed.float32Samples.length).toBe(samples);
     expect(parsed.float32Samples[0]).toBeCloseTo(0.5, 2);
+  });
+
+  it('rejects silent WAV audio safely before loading Whisper worker and resamples 48kHz audio', async () => {
+    const config = loadConfig({ awsMode: 'local', useTranscribe: false });
+    const clients = createAwsClients(config);
+    const repo = new AwsRepository(config, clients);
+    const asr = new AsrService(config, clients, repo);
+
+    const samples = 16000; // 1s pure silence
+    const buf = Buffer.alloc(44 + samples * 2);
+    buf.write('RIFF', 0);
+    buf.writeUInt32LE(36 + samples * 2, 4);
+    buf.write('WAVE', 8);
+    buf.write('fmt ', 12);
+    buf.writeUInt32LE(16, 16);
+    buf.writeUInt16LE(1, 20);
+    buf.writeUInt16LE(1, 22);
+    buf.writeUInt32LE(16000, 24);
+    buf.writeUInt32LE(32000, 28);
+    buf.writeUInt16LE(2, 32);
+    buf.writeUInt16LE(16, 34);
+    buf.write('data', 36);
+    buf.writeUInt32LE(samples * 2, 40);
+
+    const res = await asr.transcribeAudio({
+      audioBuffer: buf,
+      mimeType: 'audio/wav',
+      languageHint: 'en',
+    });
+    expect(res.transcript).toBe('');
+    expect(res.provider).toBe('silence-rejected');
+
+    const hiRate = new Float32Array(4800).fill(0.25);
+    const down = resampleFloat32(hiRate, 48000, 16000);
+    expect(down.length).toBe(1600);
+    expect(computeAudioEnergy(down).rms).toBeCloseTo(0.25, 2);
+    await asr.dispose();
   });
 });

@@ -46,10 +46,139 @@ const DEVANAGARI_DIGITS: Record<string, string> = {
   '९': '9',
 };
 
+const ENGLISH_TENS: Record<string, number> = {
+  twenty: 20,
+  thirty: 30,
+  forty: 40,
+  fifty: 50,
+  sixty: 60,
+  seventy: 70,
+  eighty: 80,
+  ninety: 90,
+};
+
+const ENGLISH_UNITS: Record<string, number> = {
+  zero: 0,
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  seven: 7,
+  eight: 8,
+  nine: 9,
+  ten: 10,
+  eleven: 11,
+  twelve: 12,
+  thirteen: 13,
+  fourteen: 14,
+  fifteen: 15,
+  sixteen: 16,
+  seventeen: 17,
+  eighteen: 18,
+  nineteen: 19,
+};
+
+const UNIT_NUMBER_WORDS: Record<string, string> = {
+  zero: '0',
+  one: '1',
+  two: '2',
+  three: '3',
+  four: '4',
+  five: '5',
+  six: '6',
+  seven: '7',
+  eight: '8',
+  nine: '9',
+  ten: '10',
+  eleven: '11',
+  twelve: '12',
+  thirteen: '13',
+  fourteen: '14',
+  fifteen: '15',
+  sixteen: '16',
+  seventeen: '17',
+  eighteen: '18',
+  nineteen: '19',
+  twenty: '20',
+  thirty: '30',
+  forty: '40',
+  fifty: '50',
+  sixty: '60',
+  seventy: '70',
+  eighty: '80',
+  ninety: '90',
+  ఒక: '1',
+  ఒకటి: '1',
+  రెండు: '2',
+  మూడు: '3',
+  నాలుగు: '4',
+  ఐదు: '5',
+  ఆరు: '6',
+  ఏడు: '7',
+  ఎనిమిది: '8',
+  తొమ్మిది: '9',
+  పది: '10',
+  ఇరవై: '20',
+  ముప్పై: '30',
+  నలభై: '40',
+  యాభై: '50',
+  అరవై: '60',
+  డెబ్భై: '70',
+  ఎనభై: '80',
+  తొంభై: '90',
+  एक: '1',
+  दो: '2',
+  तीन: '3',
+  चार: '4',
+  पांच: '5',
+  पाँच: '5',
+  छह: '6',
+  सात: '7',
+  आठ: '8',
+  नौ: '9',
+  दस: '10',
+  बीस: '20',
+  तीस: '30',
+  चालीस: '40',
+  पचास: '50',
+  साठ: '60',
+  सत्तर: '70',
+  अस्सी: '80',
+  नब्बे: '90',
+};
+
+function normalizeSpokenNumbers(input: string): string {
+  // Replace unambiguous English compound numbers ("sixty five" / "sixty-five" -> "65")
+  let out = input.replace(
+    /\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-]+(one|two|three|four|five|six|seven|eight|nine)\b/gi,
+    (_, tens: string, unit: string) =>
+      String((ENGLISH_TENS[tens.toLowerCase()] ?? 0) + (ENGLISH_UNITS[unit.toLowerCase()] ?? 0))
+  );
+
+  // Replace single spoken number words only when followed by scheme units
+  const wordAlternation = Object.keys(UNIT_NUMBER_WORDS)
+    .sort((a, b) => b.length - a.length)
+    .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
+  const unitRx = new RegExp(
+    `(^|\\s)(${wordAlternation})(?=\\s+(?:acres?|ac|hectares?|ha|cents?|years?|yrs?|lakhs?|lacs?|thousands?|units?|percent|%|rupees?|rs\\.?|ఎకరం|ఎకరాలు|ఎకరాల|సెంట్లు|సంవత్సరాలు|ఏళ్ళు|ఏండ్లు|యూనిట్లు|యూనిట్ల|వేలు|లక్షలు|లక్ష|एकड़|साल|वर्ष|यूनिट|लाख|हजार|हज़ार|रुपये)(?=$|\\s|[.,!?।]))`,
+    'gi'
+  );
+  out = out.replace(unitRx, (_, prefix: string, word: string) => {
+    const mapped = UNIT_NUMBER_WORDS[word.toLowerCase()] ?? UNIT_NUMBER_WORDS[word];
+    return mapped !== undefined ? `${prefix}${mapped}` : `${prefix}${word}`;
+  });
+
+  return out;
+}
+
 export function normalizeIndicDigits(input: string): string {
-  return input
+  const digits = input
     .replace(/[౦-౯]/g, (d) => TELUGU_DIGITS[d] ?? d)
     .replace(/[०-९]/g, (d) => DEVANAGARI_DIGITS[d] ?? d);
+  return normalizeSpokenNumbers(digits);
 }
 
 export function detectLanguageFromText(
@@ -379,8 +508,11 @@ export function parseUtteranceLocally(params: {
     addUpdate('class12Above80Percentile', true, 0.85, 'above 80th percentile');
   }
 
-  if (/\b(no cghs|not cghs|private health|no govt health)\b/i.test(lower)) {
-    addUpdate('coveredByPublicHealthScheme', false, 0.88, 'no cghs');
+  if (
+    /(?:no|not(?:\s+covered\s+by)?|without|don't\s+have|do\s+not\s+have)\s+(?:any\s+)?(?:cghs|echs|capf|govt\.?\s+health|government\s+health)|private\s+health/i.test(lower) ||
+    /(?:cghs|echs|capf|ప్రభుత్వ ఆరోగ్య)\s*లేదు|(?:cghs|echs|capf|सरकारी स्वास्थ्य)\s*नहीं/i.test(lower)
+  ) {
+    addUpdate('coveredByPublicHealthScheme', false, 0.92, 'no cghs');
   } else if (/\b(cghs|echs|capf)\b/i.test(lower)) {
     addUpdate('coveredByPublicHealthScheme', true, 0.9, 'cghs/echs');
   }

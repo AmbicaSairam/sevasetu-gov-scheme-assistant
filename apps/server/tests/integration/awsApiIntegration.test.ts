@@ -305,6 +305,47 @@ describe('End-to-End API + DynamoDB Local + S3 Local Integration', () => {
     expect(matched?.status).toBe('eligible');
   });
 
+  it('handles multipart /api/voice/turn gracefully for silent WAV without OOM or crash', async () => {
+    const samples = 16000;
+    const wav = Buffer.alloc(44 + samples * 2);
+    wav.write('RIFF', 0);
+    wav.writeUInt32LE(36 + samples * 2, 4);
+    wav.write('WAVE', 8);
+    wav.write('fmt ', 12);
+    wav.writeUInt32LE(16, 16);
+    wav.writeUInt16LE(1, 20);
+    wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(16000, 24);
+    wav.writeUInt32LE(32000, 28);
+    wav.writeUInt16LE(2, 32);
+    wav.writeUInt16LE(16, 34);
+    wav.write('data', 36);
+    wav.writeUInt32LE(samples * 2, 40);
+
+    const boundary = '----GsaVoiceTestBoundary';
+    const body = Buffer.concat([
+      Buffer.from(
+        `--${boundary}\r\nContent-Disposition: form-data; name="language"\r\n\r\nen\r\n` +
+          `--${boundary}\r\nContent-Disposition: form-data; name="audio"; filename="test.wav"\r\nContent-Type: audio/wav\r\n\r\n`
+      ),
+      wav,
+      Buffer.from(`\r\n--${boundary}--\r\n`),
+    ]);
+
+    const voiceRes = await container.app.inject({
+      method: 'POST',
+      url: '/api/voice/turn',
+      headers: {
+        'content-type': `multipart/form-data; boundary=${boundary}`,
+      },
+      payload: body,
+    });
+
+    expect(voiceRes.statusCode).toBe(422);
+    const data = voiceRes.json();
+    expect(data.transcription?.provider).toBe('silence-rejected');
+  });
+
   it('aggregates live DynamoDB analytics across queried turns', async () => {
     const analyticsRes = await container.app.inject({
       method: 'GET',

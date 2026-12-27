@@ -30,6 +30,7 @@ export interface AppConfig {
   useTranslate: boolean;
   useCloudWatch: boolean;
   localAsrEngine: string;
+  localAsrModel?: string;
   localTtsEngine: string;
   adminPasscode: string;
   dataDir: string;
@@ -87,6 +88,7 @@ export function loadConfig(overrides: Partial<AppConfig> = {}): AppConfig {
         ? process.env.USE_AWS_CLOUDWATCH === 'true'
         : defaultAwsFlag,
     localAsrEngine: process.env.LOCAL_ASR_ENGINE ?? 'local-whisper',
+    localAsrModel: process.env.LOCAL_ASR_MODEL || undefined,
     localTtsEngine: process.env.LOCAL_TTS_ENGINE ?? 'neural-edge',
     adminPasscode: process.env.ADMIN_PASSCODE ?? 'batch16-admin-verify',
     dataDir: path.join(WORKSPACE_ROOT, 'data'),

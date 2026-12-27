@@ -116,4 +116,192 @@ test.describe('SevaSetu End-to-End Browser Verification', () => {
     );
     expect(fatalErrors).toEqual([]);
   });
+
+  test('captures voice input cleanly via SpeechRecognition delayed final result and server WAV fallback', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      permissions: ['microphone'],
+    });
+    const page = await context.newPage();
+
+    // 1. Test async Web Speech finalization when final result arrives 150ms AFTER stop()
+    await page.addInitScript(() => {
+      // Provide deterministic synthetic mic stream + non-silent oscillator signal
+      navigator.mediaDevices.getUserMedia = async () => {
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        gain.gain.value = 0.08;
+        osc.frequency.value = 220;
+        const dest = ctx.createMediaStreamDestination();
+        osc.connect(gain);
+        gain.connect(dest);
+        osc.start();
+        return dest.stream;
+      };
+
+      class MockSpeechRecognition {
+        lang = 'en-IN';
+        continuous = true;
+        interimResults = true;
+        onresult: ((ev: unknown) => void) | null = null;
+        onerror: ((ev: unknown) => void) | null = null;
+        onend: (() => void) | null = null;
+
+        start() {
+          // Intentionally emit no interim result before stop() to verify delayed final flush
+        }
+
+        stop() {
+          setTimeout(() => {
+            this.onresult?.({
+              results: [
+                Object.assign([{ transcript: 'I am 65 years old farmer with two acres in Telangana' }], {
+                  isFinal: true,
+                }),
+              ],
+            });
+            this.onend?.();
+          }, 150);
+        }
+      }
+
+      const w = window as unknown as {
+        SpeechRecognition?: unknown;
+        webkitSpeechRecognition?: unknown;
+      };
+      w.SpeechRecognition = MockSpeechRecognition;
+      w.webkitSpeechRecognition = MockSpeechRecognition;
+    });
+
+    await page.goto('/');
+    await page.getByTestId('voice-mic-button').click();
+    await expect(page.getByText('Listening in English', { exact: false })).toBeVisible();
+    await page.getByTestId('voice-mic-button').click();
+
+    // Delayed SpeechRecognition transcript must still submit and trigger numeric land confirmation
+    await expect(page.getByText('Waiting for your confirmation')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Yes, correct' })).toBeVisible();
+    await page.getByRole('button', { name: 'Yes, correct' }).click();
+    await expect(
+      page.getByRole('heading', { name: 'Rythu Bharosa (Telangana Farmer Investment Support)' })
+    ).toBeVisible();
+
+    // 2. Test WAV upload fallback to /api/voice/turn when SpeechRecognition fails with network error
+    const page2 = await context.newPage();
+    await page2.addInitScript(() => {
+      navigator.mediaDevices.getUserMedia = async () => {
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        gain.gain.value = 0.08;
+        osc.frequency.value = 260;
+        const dest = ctx.createMediaStreamDestination();
+        osc.connect(gain);
+        gain.connect(dest);
+        osc.start();
+        return dest.stream;
+      };
+
+      class FailingSpeechRecognition {
+        lang = 'en-IN';
+        continuous = true;
+        interimResults = true;
+        onresult: ((ev: unknown) => void) | null = null;
+        onerror: ((ev: { error: string }) => void) | null = null;
+        onend: (() => void) | null = null;
+
+        start() {
+          setTimeout(() => {
+            this.onerror?.({ error: 'network' });
+            this.onend?.();
+          }, 40);
+        }
+        stop() {
+          this.onend?.();
+        }
+      }
+      const w = window as unknown as {
+        SpeechRecognition?: unknown;
+        webkitSpeechRecognition?: unknown;
+      };
+      w.SpeechRecognition = FailingSpeechRecognition;
+      w.webkitSpeechRecognition = FailingSpeechRecognition;
+    });
+
+    let uploadedWavSize = 0;
+    await page2.route('**/api/voice/turn', async (route) => {
+      const postBuf = route.request().postDataBuffer();
+      uploadedWavSize = postBuf?.length ?? 0;
+      const apiRes = await page2.request.post('http://127.0.0.1:4000/api/chat?audio=true', {
+        data: {
+          message: 'I am 72 years old without CGHS',
+          language: 'en',
+          inputModality: 'voice',
+        },
+      });
+      const json = await apiRes.json();
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          transcription: {
+            transcript: 'I am 72 years old without CGHS',
+            detectedLanguage: 'en',
+            provider: 'local-whisper-onnx (Xenova/whisper-tiny)',
+          },
+          ...json,
+        }),
+      });
+    });
+
+    await page2.goto('/');
+    await page2.getByTestId('voice-mic-button').click();
+    await page2.waitForTimeout(450);
+    await page2.getByTestId('voice-mic-button').click();
+
+    await expect(page2.getByRole('button', { name: 'Yes, correct' })).toBeVisible();
+    await page2.getByRole('button', { name: 'Yes, correct' }).click();
+    await expect(
+      page2.getByRole('heading', { name: /Ayushman Bharat PM-JAY Vay Vandana/i })
+    ).toBeVisible();
+    expect(uploadedWavSize).toBeGreaterThan(2000);
+
+    // 3. Test silent recording rejects locally without calling Whisper/server
+    const page3 = await context.newPage();
+    await page3.addInitScript(() => {
+      navigator.mediaDevices.getUserMedia = async () => {
+        const ctx = new AudioContext();
+        const dest = ctx.createMediaStreamDestination();
+        return dest.stream;
+      };
+      class SilentSpeechRecognition {
+        lang = 'en-IN';
+        continuous = true;
+        interimResults = true;
+        onresult: ((ev: unknown) => void) | null = null;
+        onerror: ((ev: { error: string }) => void) | null = null;
+        onend: (() => void) | null = null;
+        start() {}
+        stop() {
+          this.onend?.();
+        }
+      }
+      const w = window as unknown as {
+        SpeechRecognition?: unknown;
+        webkitSpeechRecognition?: unknown;
+      };
+      w.SpeechRecognition = SilentSpeechRecognition;
+      w.webkitSpeechRecognition = SilentSpeechRecognition;
+    });
+
+    await page3.goto('/');
+    await page3.getByTestId('voice-mic-button').click();
+    await page3.waitForTimeout(150);
+    await page3.getByTestId('voice-mic-button').click();
+    await expect(page3.getByText('No clear speech was detected', { exact: false })).toBeVisible();
+
+    await context.close();
+  });
 });

@@ -13,8 +13,13 @@ export interface UiStrings {
   send: string;
   speakPrompt: string;
   recordingHint: string;
+  listeningLanguageNote: string;
   processingSpeech: string;
   checkingRules: string;
+  voiceUnsupportedError: string;
+  voicePermissionError: string;
+  voiceEmptyError: string;
+  voiceServerFailedError: string;
   autoSpeakLabel: string;
   playAudio: string;
   stopAudio: string;
@@ -88,8 +93,13 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     send: 'Check Eligibility',
     speakPrompt: 'Speak Now',
     recordingHint: 'Listening... Tap microphone to finish',
+    listeningLanguageNote: 'Listening in English — speak clearly and tap mic when finished',
     processingSpeech: 'Transcribing your voice...',
     checkingRules: 'Checking verified official rules...',
+    voiceUnsupportedError: 'Microphone recording is unavailable in this browser or needs HTTPS. You can type below instead.',
+    voicePermissionError: 'Microphone access was blocked. Please allow microphone permission in your browser settings and try again.',
+    voiceEmptyError: 'No clear speech was detected. Please speak into your microphone and try again.',
+    voiceServerFailedError: 'Could not transcribe voice recording cleanly. Please try speaking again or switch your language above.',
     autoSpeakLabel: 'Voice Replies',
     playAudio: 'Listen',
     stopAudio: 'Stop',
@@ -188,8 +198,13 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     send: 'అర్హత తనిఖీ చేయండి',
     speakPrompt: 'మాట్లాడండి',
     recordingHint: 'వింటున్నాను... ఆపడానికి మైక్ నొక్కండి',
+    listeningLanguageNote: 'తెలుగులో వింటున్నాను — స్పష్టంగా మాట్లాడి పూర్తయ్యాక మైక్ నొక్కండి',
     processingSpeech: 'మీ మాటలను మారుస్తున్నాము...',
     checkingRules: 'అధికారిక నియమాలను తనిఖీ చేస్తున్నాము...',
+    voiceUnsupportedError: 'ఈ బ్రౌజర్‌లో మైక్రోఫోన్ రికార్డింగ్ పనిచేయడం లేదు లేదా HTTPS అవసరం. దయచేసి క్రింద టైప్ చేయండి.',
+    voicePermissionError: 'మైక్రోఫోన్ అనుమతి నిరాకరించబడింది. దయచేసి బ్రౌజర్ సెట్టింగ్స్‌లో అనుమతి ఇచ్చి మళ్ళీ ప్రయత్నించండి.',
+    voiceEmptyError: 'స్పష్టమైన మాటలు వినిపించలేదు. దయచేసి మైక్రోఫోన్ దగ్గర స్పష్టంగా మాట్లాడి మళ్ళీ ప్రయత్నించండి.',
+    voiceServerFailedError: 'వాయిస్ రికార్డింగ్ గుర్తించలేకపోయాము. దయచేసి మళ్ళీ స్పష్టంగా మాట్లాడండి లేదా పైన భాషను సరిచూడండి.',
     autoSpeakLabel: 'వాయిస్ సమాధానం',
     playAudio: 'వినండి',
     stopAudio: 'ఆపండి',
@@ -288,8 +303,13 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     send: 'पात्रता जांचें',
     speakPrompt: 'बोलें',
     recordingHint: 'सुन रहा हूँ... समाप्त करने के लिए माइक दबाएं',
+    listeningLanguageNote: 'हिन्दी में सुन रहा हूँ — स्पष्ट बोलें और पूरा होने पर फिर माइक दबाएं',
     processingSpeech: 'आवाज को पाठ में बदला जा रहा है...',
     checkingRules: 'आधिकारिक नियमों की जांच हो रही है...',
+    voiceUnsupportedError: 'इस ब्राउज़र में माइक्रोफोन रिकॉर्डिंग उपलब्ध नहीं है या HTTPS आवश्यक है। कृपया नीचे लिखकर बताएं।',
+    voicePermissionError: 'माइक्रोफोन की अनुमति अवरुद्ध है। कृपया ब्राउज़र सेटिंग्स में माइक्रोफोन अनुमति दें और पुनः प्रयास करें।',
+    voiceEmptyError: 'स्पष्ट आवाज सुनाई नहीं दी। कृपया माइक्रोफोन के पास आकर स्पष्ट बोलें और पुनः प्रयास करें।',
+    voiceServerFailedError: 'वॉयस रिकॉर्डिंग स्पष्ट रूप से समझी नहीं जा सकी। कृपया फिर से बोलें या ऊपर भाषा जांचें।',
     autoSpeakLabel: 'आवाज में उत्तर',
     playAudio: 'सुनें',
     stopAudio: 'रोकें',

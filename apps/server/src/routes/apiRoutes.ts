@@ -182,11 +182,21 @@ export async function registerApiRoutes(
       ? (rawLang as SupportedLanguage)
       : 'en';
 
-    const transcription = await deps.asr.transcribeAudio({
-      audioBuffer,
-      mimeType: file.mimetype,
-      languageHint,
-    });
+    let transcription;
+    try {
+      transcription = await deps.asr.transcribeAudio({
+        audioBuffer,
+        mimeType: file.mimetype,
+        languageHint,
+      });
+    } catch (err) {
+      return reply.status(503).send({
+        error:
+          err instanceof Error
+            ? err.message
+            : 'Speech transcription service failed temporarily. Please try again.',
+      });
+    }
     return transcription;
   });
 
@@ -203,11 +213,21 @@ export async function registerApiRoutes(
       : undefined;
     const sessionId = fields.sessionId?.value || undefined;
 
-    const transcription = await deps.asr.transcribeAudio({
-      audioBuffer,
-      mimeType: file.mimetype,
-      languageHint: languageHint ?? 'en',
-    });
+    let transcription;
+    try {
+      transcription = await deps.asr.transcribeAudio({
+        audioBuffer,
+        mimeType: file.mimetype,
+        languageHint: languageHint ?? 'en',
+      });
+    } catch (err) {
+      return reply.status(503).send({
+        error:
+          err instanceof Error
+            ? err.message
+            : 'Speech transcription service failed temporarily. Please try again.',
+      });
+    }
 
     if (!transcription.transcript) {
       return reply.status(422).send({
