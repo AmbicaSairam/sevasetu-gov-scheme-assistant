@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sevasetu-gov-scheme-assistant
+    name: government-scheme-eligibility-assistant
     runtime: node
     plan: free
     buildCommand: npm install --include=dev && npm run build
