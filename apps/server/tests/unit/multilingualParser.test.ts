@@ -161,4 +161,61 @@ describe('Multilingual Schema-Driven NLU & Human Response Composer', async () =>
     });
     expect(hi.updates.find((u) => u.field === 'totalLandAcres')?.value).toBe(2);
   });
+
+  it('handles the exact Abstract utterance, compound Indic numbers, fractions, family govt employee, and confirmation with extra details', () => {
+    const abs = parseUtteranceLocally({
+      text: 'I am 65 years old, I live alone and I have no pension.',
+      fieldDefinitions: fields,
+      schemes,
+    });
+    const absMap = Object.fromEntries(abs.updates.map((u) => [u.field, u.value]));
+    expect(absMap.age).toBe(65);
+    expect(absMap.maritalStatus).toBe('single');
+    expect(absMap.receivesOtherGovtPension).toBe(false);
+
+    const fam = parseUtteranceLocally({
+      text: 'I am a student in Telangana and my father is a government employee',
+      fieldDefinitions: fields,
+      schemes,
+    });
+    const famMap = Object.fromEntries(fam.updates.map((u) => [u.field, u.value]));
+    expect(famMap.occupation).toBe('student');
+    expect(famMap.isGovtEmployeeOrPensionerInFamily).toBe(true);
+
+    const teCompound = parseUtteranceLocally({
+      text: 'నా వయస్సు అరవై ఐదు సంవత్సరాలు, నాకు రెండున్నర ఎకరాల భూమి ఉంది',
+      fieldDefinitions: fields,
+      schemes,
+    });
+    expect(teCompound.updates.find((u) => u.field === 'age')?.value).toBe(65);
+    expect(teCompound.updates.find((u) => u.field === 'totalLandAcres')?.value).toBe(2.5);
+
+    const hiCompound = parseUtteranceLocally({
+      text: 'मेरी उम्र पैंसठ साल है, मेरे पास ढाई एकड़ जमीन है और वार्षिक आय डेढ़ लाख रुपये है',
+      fieldDefinitions: fields,
+      schemes,
+    });
+    expect(hiCompound.updates.find((u) => u.field === 'age')?.value).toBe(65);
+    expect(hiCompound.updates.find((u) => u.field === 'totalLandAcres')?.value).toBe(2.5);
+    expect(hiCompound.updates.find((u) => u.field === 'annualHouseholdIncome')?.value).toBe(150000);
+
+    const confirmExtra = parseUtteranceLocally({
+      text: 'Yes, correct, and I live in Telangana',
+      fieldDefinitions: fields,
+      schemes,
+      pendingConfirmations: [
+        {
+          id: 'p1',
+          field: 'totalLandAcres',
+          proposedValue: 2,
+          displayValue: '2',
+          prompt: { en: '2 acres?', te: '2 ఎకరాలు?', hi: '2 एकड़?' },
+        },
+      ],
+      lastFollowUpField: 'isBplOrWhiteRationCard',
+    });
+    expect(confirmExtra.confirmationResponse).toEqual({ field: 'totalLandAcres', accepted: true });
+    expect(confirmExtra.updates.find((u) => u.field === 'state')?.value).toBe('telangana');
+    expect(confirmExtra.updates.find((u) => u.field === 'isBplOrWhiteRationCard')).toBeUndefined();
+  });
 });

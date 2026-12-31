@@ -2,7 +2,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BedrockRuntimeClient, ConverseCommand } from '@aws-sdk/client-bedrock-runtime';
 import { PollyClient, SynthesizeSpeechCommand } from '@aws-sdk/client-polly';
-import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
+import { S3Client, PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
+import { TranscribeClient, StartTranscriptionJobCommand, GetTranscriptionJobCommand } from '@aws-sdk/client-transcribe';
 import { TranslateClient, TranslateTextCommand } from '@aws-sdk/client-translate';
 import { mockClient } from 'aws-sdk-client-mock';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -22,6 +23,7 @@ const bedrockMock = mockClient(BedrockRuntimeClient);
 const pollyMock = mockClient(PollyClient);
 const translateMock = mockClient(TranslateClient);
 const s3Mock = mockClient(S3Client);
+const transcribeMock = mockClient(TranscribeClient);
 
 describe('AWS SDK Service Adapters (Bedrock, Polly, Translate, Transcribe PCM)', async () => {
   const { fields, schemes } = await loadLocalDataFiles(DATA_DIR);
@@ -31,6 +33,7 @@ describe('AWS SDK Service Adapters (Bedrock, Polly, Translate, Transcribe PCM)',
     pollyMock.reset();
     translateMock.reset();
     s3Mock.reset();
+    transcribeMock.reset();
   });
 
   it('extracts structured attributes via Amazon Bedrock Converse tool calling', async () => {
@@ -190,5 +193,81 @@ describe('AWS SDK Service Adapters (Bedrock, Polly, Translate, Transcribe PCM)',
 
     await asr.dispose();
     await awsAsr.dispose();
+  });
+
+  it('filters hallucinated Bedrock fields and populates focusedSchemeIds deterministically', async () => {
+    const config = loadConfig({ awsMode: 'aws', useBedrock: true });
+    const clients = createAwsClients(config);
+
+    bedrockMock.on(ConverseCommand).resolves({
+      output: {
+        message: {
+          role: 'assistant',
+          content: [
+            {
+              toolUse: {
+                toolUseId: 'tool-2',
+                name: 'extract_citizen_profile',
+                input: {
+                  detectedLanguage: 'en',
+                  extractedFields: {
+                    age: 65,
+                    hallucinatedField: 'should-be-dropped',
+                    totalLandAcres: -5,
+                  },
+                  focusedCategories: ['farmer'],
+                },
+              },
+            },
+          ],
+        },
+      },
+      stopReason: 'tool_use',
+      usage: { inputTokens: 10, outputTokens: 10, totalTokens: 20 },
+      metrics: { latencyMs: 50 },
+    });
+
+    const extractor = new BedrockExtractor(config, clients);
+    const res = await extractor.extract({
+      text: 'Am I eligible for PM-KISAN? I am 65.',
+      currentProfile: {},
+      fieldDefinitions: fields,
+      schemes,
+    });
+
+    expect(res.updates.map((u) => u.field)).toEqual(['age']);
+    expect(res.focusedSchemeIds).toContain('pm-kisan');
+  });
+
+  it('deletes temporary uploaded audio from S3 after AWS Transcribe batch completes or fails', async () => {
+    const config = loadConfig({ awsMode: 'aws', useTranscribe: true });
+    const clients = createAwsClients(config);
+    const repo = new AwsRepository(config, clients);
+    repo.setMemoryFallbackMode(false);
+    const asr = new AsrService(config, clients, repo);
+
+    s3Mock.on(PutObjectCommand).resolves({});
+    s3Mock.on(DeleteObjectCommand).resolves({});
+    transcribeMock.on(StartTranscriptionJobCommand).resolves({});
+    transcribeMock.on(GetTranscriptionJobCommand).resolves({
+      TranscriptionJob: {
+        TranscriptionJobStatus: 'FAILED',
+        FailureReason: 'Simulated failure',
+      },
+    });
+
+    // Even when AWS Transcribe fails, it must attempt S3 DeleteObject before falling back
+    await asr
+      .transcribeAudio({
+        audioBuffer: Buffer.from('fake-webm-bytes'),
+        mimeType: 'audio/webm',
+        languageHint: 'en',
+      })
+      .catch(() => undefined);
+
+    const deleteCalls = s3Mock.commandCalls(DeleteObjectCommand);
+    expect(deleteCalls.length).toBe(1);
+    expect(deleteCalls[0].args[0].input.Key).toMatch(/^audio\/uploads\/asr-.*\.webm$/);
+    await asr.dispose();
   });
 });

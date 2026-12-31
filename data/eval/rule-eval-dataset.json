@@ -1,0 +1,244 @@
+{
+  "version": "1.0.0",
+  "description": "Manually verified golden eligibility decisions covering Central, Andhra Pradesh, and Telangana schemes plus boundary conditions.",
+  "cases": [
+    {
+      "id": "ap-65yo-bpl-senior",
+      "profile": {
+        "state": "andhra_pradesh",
+        "residenceArea": "rural",
+        "age": 65,
+        "isBplOrWhiteRationCard": true,
+        "receivesOtherGovtPension": false,
+        "monthlyHouseholdIncome": 6000,
+        "totalLandAcres": 1,
+        "isGovtEmployeeOrPensionerInFamily": false,
+        "isIncomeTaxPayer": false,
+        "ownsFourWheelerPrivate": false,
+        "monthlyElectricityUnits": 120,
+        "coveredByPublicHealthScheme": false
+      },
+      "assertions": {
+        "ap-ntr-bharosa-oap": "eligible",
+        "nsap-ignoaps": "eligible",
+        "ap-ntr-vaidya-seva": "eligible",
+        "pm-kisan": "eligible",
+        "ap-annadata-sukhibhava": "eligible",
+        "ab-pmjay-vay-vandana": "not_eligible",
+        "tg-cheyutha-oap": "not_eligible"
+      }
+    },
+    {
+      "id": "boundary-age-59-vs-60",
+      "profile": {
+        "state": "andhra_pradesh",
+        "residenceArea": "rural",
+        "age": 59,
+        "isBplOrWhiteRationCard": true,
+        "receivesOtherGovtPension": false,
+        "monthlyHouseholdIncome": 6000,
+        "totalLandAcres": 0,
+        "isGovtEmployeeOrPensionerInFamily": false,
+        "isIncomeTaxPayer": false,
+        "ownsFourWheelerPrivate": false,
+        "monthlyElectricityUnits": 100
+      },
+      "assertions": {
+        "ap-ntr-bharosa-oap": "not_eligible",
+        "nsap-ignoaps": "not_eligible"
+      }
+    },
+    {
+      "id": "boundary-age-70-pmjay",
+      "profile": {
+        "age": 70,
+        "coveredByPublicHealthScheme": false
+      },
+      "assertions": {
+        "ab-pmjay-vay-vandana": "eligible"
+      }
+    },
+    {
+      "id": "boundary-age-69-pmjay",
+      "profile": {
+        "age": 69,
+        "coveredByPublicHealthScheme": false
+      },
+      "assertions": {
+        "ab-pmjay-vay-vandana": "not_eligible"
+      }
+    },
+    {
+      "id": "tenant-farmer-ap",
+      "profile": {
+        "state": "andhra_pradesh",
+        "occupation": "tenant_farmer",
+        "ownsAgriculturalLand": false,
+        "isIncomeTaxPayer": false,
+        "isGovtEmployeeOrPensionerInFamily": false
+      },
+      "assertions": {
+        "pm-kisan": "not_eligible",
+        "ap-annadata-sukhibhava": "eligible"
+      }
+    },
+    {
+      "id": "woman-no-lpg-bpl",
+      "profile": {
+        "state": "andhra_pradesh",
+        "gender": "female",
+        "age": 34,
+        "isBplOrWhiteRationCard": true,
+        "hasExistingLpgConnection": false
+      },
+      "assertions": {
+        "pmuy-2": "eligible",
+        "ap-deepam-2": "not_eligible"
+      }
+    },
+    {
+      "id": "woman-with-lpg-bpl",
+      "profile": {
+        "state": "andhra_pradesh",
+        "gender": "female",
+        "age": 34,
+        "isBplOrWhiteRationCard": true,
+        "hasExistingLpgConnection": true
+      },
+      "assertions": {
+        "pmuy-2": "not_eligible",
+        "ap-deepam-2": "eligible"
+      }
+    },
+    {
+      "id": "ntr-oap-income-convergence-low",
+      "profile": {
+        "state": "andhra_pradesh",
+        "age": 64,
+        "isBplOrWhiteRationCard": true,
+        "receivesOtherGovtPension": false,
+        "monthlyHouseholdIncome": 8000,
+        "totalLandAcres": 0,
+        "isGovtEmployeeOrPensionerInFamily": false,
+        "isIncomeTaxPayer": false,
+        "ownsFourWheelerPrivate": false,
+        "monthlyElectricityUnits": 90
+      },
+      "assertions": {
+        "ap-ntr-bharosa-oap": "eligible"
+      }
+    },
+    {
+      "id": "ntr-oap-income-convergence-borderline",
+      "profile": {
+        "state": "andhra_pradesh",
+        "age": 64,
+        "isBplOrWhiteRationCard": true,
+        "receivesOtherGovtPension": false,
+        "monthlyHouseholdIncome": 11000,
+        "totalLandAcres": 0,
+        "isGovtEmployeeOrPensionerInFamily": false,
+        "isIncomeTaxPayer": false,
+        "ownsFourWheelerPrivate": false,
+        "monthlyElectricityUnits": 90
+      },
+      "assertions": {
+        "ap-ntr-bharosa-oap": "needs_more_info"
+      }
+    },
+    {
+      "id": "ntr-oap-income-convergence-high",
+      "profile": {
+        "state": "andhra_pradesh",
+        "age": 64,
+        "isBplOrWhiteRationCard": true,
+        "receivesOtherGovtPension": false,
+        "monthlyHouseholdIncome": 15000,
+        "totalLandAcres": 0,
+        "isGovtEmployeeOrPensionerInFamily": false,
+        "isIncomeTaxPayer": false,
+        "ownsFourWheelerPrivate": false,
+        "monthlyElectricityUnits": 90
+      },
+      "assertions": {
+        "ap-ntr-bharosa-oap": "not_eligible"
+      }
+    },
+    {
+      "id": "ap-engineering-student-obc",
+      "profile": {
+        "state": "andhra_pradesh",
+        "occupation": "student",
+        "studentCourseLevel": "ug_degree_prof",
+        "isRegularCollegeMode": true,
+        "socialCategory": "obc",
+        "annualHouseholdIncome": 180000,
+        "class12Above80Percentile": true,
+        "totalLandAcres": 1,
+        "ownsFourWheelerPrivate": false,
+        "isGovtEmployeeOrPensionerInFamily": false,
+        "isIncomeTaxPayer": false
+      },
+      "assertions": {
+        "ap-jnanabhumi-post-matric": "eligible",
+        "nsp-post-matric": "eligible",
+        "pm-usp-csss": "eligible"
+      }
+    },
+    {
+      "id": "tg-58yo-farmer-household",
+      "profile": {
+        "state": "telangana",
+        "residenceArea": "rural",
+        "age": 58,
+        "occupation": "farmer",
+        "totalLandAcres": 3,
+        "isBplOrWhiteRationCard": true,
+        "receivesOtherGovtPension": false,
+        "annualHouseholdIncome": 120000,
+        "hasExistingLpgConnection": true,
+        "monthlyElectricityUnits": 165,
+        "hasPuccaHouse": false,
+        "isGovtEmployeeOrPensionerInFamily": false,
+        "isIncomeTaxPayer": false
+      },
+      "assertions": {
+        "tg-rythu-bharosa": "eligible",
+        "tg-cheyutha-oap": "eligible",
+        "ap-ntr-bharosa-oap": "not_eligible",
+        "nsap-ignoaps": "not_eligible",
+        "tg-mahalakshmi-lpg": "eligible",
+        "tg-gruha-jyothi": "eligible",
+        "tg-indiramma-indlu": "eligible",
+        "tg-rajiv-aarogyasri": "eligible",
+        "pm-kisan": "eligible"
+      }
+    },
+    {
+      "id": "tg-gruha-jyothi-over-200",
+      "profile": {
+        "state": "telangana",
+        "isBplOrWhiteRationCard": true,
+        "monthlyElectricityUnits": 250
+      },
+      "assertions": {
+        "tg-gruha-jyothi": "not_eligible"
+      }
+    },
+    {
+      "id": "tg-epass-rural-vs-urban",
+      "profile": {
+        "state": "telangana",
+        "residenceArea": "rural",
+        "occupation": "student",
+        "studentCourseLevel": "ug_degree_prof",
+        "isRegularCollegeMode": true,
+        "socialCategory": "obc",
+        "annualHouseholdIncome": 180000
+      },
+      "assertions": {
+        "tg-epass-post-matric": "not_eligible"
+      }
+    }
+  ]
+}

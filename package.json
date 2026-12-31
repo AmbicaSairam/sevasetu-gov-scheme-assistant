@@ -1,8 +1,8 @@
 {
   "name": "gov-scheme-assistant",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Government Scheme Eligibility Assistant with Multilingual Voice and Chat Support (Central & Andhra Pradesh)",
+  "description": "Government Scheme Eligibility Assistant with Multilingual Voice and Chat Support (Central, Andhra Pradesh & Telangana)",
   "workspaces": [
     "packages/*",
     "apps/*"
@@ -14,11 +14,13 @@
     "dev:server": "npm run dev --workspace=@gsa/server",
     "dev:client": "npm run dev --workspace=@gsa/client",
     "build": "npm run build --workspace=@gsa/shared && npm run build --workspace=@gsa/server && npm run build --workspace=@gsa/client",
+    "build:lambda": "node infra/scripts/build-lambda.mjs",
     "typecheck": "npm run build --workspace=@gsa/shared && npm run typecheck --workspace=@gsa/server && npm run typecheck --workspace=@gsa/client",
+    "eval": "npx tsx apps/server/src/eval/runEval.ts",
     "test:unit": "npm run test:unit --workspace=@gsa/server",
     "test:integration": "npm run test:integration --workspace=@gsa/server",
     "test:e2e": "npm run test:e2e --workspace=@gsa/client",
-    "test:all": "npm run test:unit && npm run test:integration && npm run test:e2e"
+    "test:all": "npm run test:unit && npm run eval && npm run test:integration && npm run test:e2e"
   },
   "engines": {
     "node": ">=22.0.0"

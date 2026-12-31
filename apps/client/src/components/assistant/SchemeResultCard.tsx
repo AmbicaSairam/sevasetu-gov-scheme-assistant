@@ -38,6 +38,7 @@ export function SchemeResultCard({
 
   const isEligible = evaluation.status === 'eligible';
   const isNotEligible = evaluation.status === 'not_eligible';
+  const isBlocked = evaluation.status === 'blocked_unverified';
 
   const statusMeta = isEligible
     ? {
@@ -53,12 +54,19 @@ export function SchemeResultCard({
           label: t.tabNotEligible,
           Icon: ShieldAlert,
         }
-      : {
-          accentBorder: 'border-l-amber-500',
-          badge: 'bg-amber-50 text-amber-800',
-          label: t.tabNeedsInfo,
-          Icon: HelpCircle,
-        };
+      : isBlocked
+        ? {
+            accentBorder: 'border-l-slate-500',
+            badge: 'bg-slate-100 text-slate-700',
+            label: t.blockedRuleBadge,
+            Icon: AlertCircle,
+          }
+        : {
+            accentBorder: 'border-l-amber-500',
+            badge: 'bg-amber-50 text-amber-800',
+            label: t.tabNeedsInfo,
+            Icon: HelpCircle,
+          };
 
   const StatusIcon = statusMeta.Icon;
 
@@ -74,6 +82,7 @@ export function SchemeResultCard({
     >
       <button
         type="button"
+        aria-expanded={expanded}
         onClick={() => setExpanded((v) => !v)}
         className="relative z-10 flex w-full items-start justify-between gap-4 p-5 text-left sm:p-6"
       >
@@ -137,6 +146,18 @@ export function SchemeResultCard({
             className="relative z-10 overflow-hidden border-t border-civic-border/70 bg-civic-cream/45"
           >
             <div className="space-y-5 p-5 sm:p-6">
+              {evaluation.status === 'blocked_unverified' && evaluation.blockedReason && (
+                <div className="space-y-2 rounded-xl border border-slate-300 bg-slate-100 p-4 text-sm text-civic-ink">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-slate-700">
+                    <AlertCircle className="h-4 w-4" />
+                    {evaluation.verificationStatus === 'needs_review'
+                      ? t.needsReviewBadge
+                      : t.unverifiedBadge}
+                  </div>
+                  <p className="text-slate-700">{evaluation.blockedReason[language]}</p>
+                </div>
+              )}
+
               {evaluation.failedRules.length > 0 && (
                 <div className="space-y-3 rounded-xl border border-red-200 bg-red-50/60 p-4">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-civic-ruby">

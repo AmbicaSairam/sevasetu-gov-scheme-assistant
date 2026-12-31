@@ -8,7 +8,7 @@ import {
   HeadBucketCommand,
   PutObjectCommand,
 } from '@aws-sdk/client-s3';
-import { BatchWriteCommand } from '@aws-sdk/lib-dynamodb';
+import { BatchWriteCommand, ScanCommand } from '@aws-sdk/lib-dynamodb';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { FieldDefinition, SchemeDefinition } from '@gsa/shared';
@@ -59,7 +59,7 @@ export async function loadLocalDataFiles(dataDir: string): Promise<{
   const fieldSchemaParsed = JSON.parse(fieldSchemaRaw) as { fields: FieldDefinition[] };
 
   const schemesDir = path.join(dataDir, 'schemes');
-  const schemeFiles = (await fs.readdir(schemesDir)).filter((f) => f.endsWith('.json'));
+  const schemeFiles = (await fs.readdir(schemesDir)).filter((f) => f.endsWith('.json')).sort();
 
   const schemes: SchemeDefinition[] = [];
   const rawFiles: Array<{ key: string; body: string }> = [
@@ -91,26 +91,53 @@ export async function bootstrapAwsStorage(
 }> {
   const { fields, schemes, rawFiles } = await loadLocalDataFiles(config.dataDir);
 
-  await ensureTable(clients, config.schemesTable, 'schemeId');
-  await ensureTable(clients, config.sessionsTable, 'sessionId');
-  await ensureTable(clients, config.analyticsTable, 'metricKey');
-  await ensureBucket(clients, config.s3Bucket);
-
-  // Sync verified JSON rule files to S3
-  for (const file of rawFiles) {
-    await clients.s3.send(
-      new PutObjectCommand({
-        Bucket: config.s3Bucket,
-        Key: file.key,
-        Body: file.body,
-        ContentType: 'application/json',
-      })
-    );
+  if (!config.skipStorageDdl) {
+    await ensureTable(clients, config.schemesTable, 'schemeId');
+    await ensureTable(clients, config.sessionsTable, 'sessionId');
+    await ensureTable(clients, config.analyticsTable, 'metricKey');
+    await ensureBucket(clients, config.s3Bucket);
   }
 
-  // Upsert schemes into DynamoDB in batches of 25
-  for (let i = 0; i < schemes.length; i += 25) {
-    const chunk = schemes.slice(i, i + 25);
+  // Sync verified JSON rule files to S3 (skipped in Lambda unless explicitly needed via forceReseedSchemes)
+  if (!config.skipStorageDdl || config.forceReseedSchemes) {
+    for (const file of rawFiles) {
+      await clients.s3.send(
+        new PutObjectCommand({
+          Bucket: config.s3Bucket,
+          Key: file.key,
+          Body: file.body,
+          ContentType: 'application/json',
+        })
+      );
+    }
+  }
+
+  // Preserve admin edits and explicit verification status on existing DynamoDB scheme items unless forceReseedSchemes=true,
+  // while migrating legacy items missing verificationStatus cleanly.
+  const existingVerification = new Map<string, unknown>();
+  if (!config.forceReseedSchemes) {
+    const existing = await clients.dynamoDoc.send(
+      new ScanCommand({
+        TableName: config.schemesTable,
+        ProjectionExpression: 'schemeId, verificationStatus',
+      })
+    );
+    for (const item of existing.Items ?? []) {
+      if (typeof item.schemeId === 'string') {
+        existingVerification.set(item.schemeId, item.verificationStatus);
+      }
+    }
+  }
+
+  const toSeed = config.forceReseedSchemes
+    ? schemes
+    : schemes.filter((s) => {
+        if (!existingVerification.has(s.id)) return true;
+        return existingVerification.get(s.id) === undefined && Boolean(s.verificationStatus);
+      });
+
+  for (let i = 0; i < toSeed.length; i += 25) {
+    const chunk = toSeed.slice(i, i + 25);
     await clients.dynamoDoc.send(
       new BatchWriteCommand({
         RequestItems: {

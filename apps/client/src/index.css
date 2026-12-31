@@ -9,6 +9,21 @@
     font-family: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif;
   }
 
+  html.large-text {
+    font-size: 18.5px;
+  }
+
+  @media print {
+    header,
+    footer,
+    .no-print {
+      display: none !important;
+    }
+    body {
+      background: #ffffff !important;
+    }
+  }
+
   body {
     background-color: #f8f6f2;
     background-image:

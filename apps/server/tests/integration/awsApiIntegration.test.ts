@@ -287,6 +287,33 @@ describe('End-to-End API + DynamoDB Local + S3 Local Integration', () => {
       throw new Error(`POST /api/schemes failed (${created.statusCode}): ${created.body}`);
     }
     expect(created.statusCode).toBe(201);
+    expect(created.json().scheme.verificationStatus).toBe('unverified');
+
+    // Fail-closed safety: newly authored unverified schemes must stay blocked until verified
+    const blockedEval = await container.app.inject({
+      method: 'POST',
+      url: '/api/evaluate',
+      payload: {
+        profile: {
+          state: 'andhra_pradesh',
+          ownsTraditionalHandloom: true,
+        },
+      },
+    });
+    expect(blockedEval.statusCode).toBe(200);
+    const blockedMatch = blockedEval
+      .json()
+      .evaluations.find((e: { schemeId: string }) => e.schemeId === 'ap-nethanna-test');
+    expect(blockedMatch?.status).toBe('blocked_unverified');
+
+    // Admin verifies the scheme rule -> now evaluates deterministically as eligible
+    const verifyRes = await container.app.inject({
+      method: 'PATCH',
+      url: '/api/schemes/ap-nethanna-test/verification',
+      headers: { 'x-admin-passcode': 'batch16-admin-verify' },
+      payload: { verificationStatus: 'verified', verifiedBy: 'Integration Reviewer' },
+    });
+    expect(verifyRes.statusCode).toBe(200);
 
     const evalRes = await container.app.inject({
       method: 'POST',

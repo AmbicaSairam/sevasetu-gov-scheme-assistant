@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -6,6 +7,15 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const WORKSPACE_ROOT = path.resolve(__dirname, '../../../..');
 
 dotenv.config({ path: path.join(WORKSPACE_ROOT, '.env') });
+
+function resolveDefaultDataDir(): string {
+  const candidates = [
+    path.join(WORKSPACE_ROOT, 'data'),
+    path.resolve(__dirname, '../../data'),
+    path.join(process.cwd(), 'data'),
+  ];
+  return candidates.find((p) => fs.existsSync(p)) ?? candidates[0];
+}
 
 export interface AppConfig {
   port: number;
@@ -21,6 +31,8 @@ export interface AppConfig {
   sessionsTable: string;
   analyticsTable: string;
   s3Bucket: string;
+  skipStorageDdl: boolean;
+  forceReseedSchemes: boolean;
   useBedrock: boolean;
   bedrockModelId: string;
   useTranscribe: boolean;
@@ -33,6 +45,9 @@ export interface AppConfig {
   localAsrModel?: string;
   localTtsEngine: string;
   adminPasscode: string;
+  requireAnalyticsAuth: boolean;
+  persistLocalFallback: boolean;
+  localStorePath: string;
   dataDir: string;
   serveClient: boolean;
   clientDistDir: string;
@@ -42,6 +57,7 @@ export function loadConfig(overrides: Partial<AppConfig> = {}): AppConfig {
   const awsMode = (process.env.AWS_MODE === 'aws' ? 'aws' : 'local') as 'local' | 'aws';
   const defaultAwsFlag = awsMode === 'aws';
   const nodeEnv = process.env.NODE_ENV ?? 'development';
+  const isLambda = Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME);
 
   return {
     port: Number(process.env.PORT ?? 4000),
@@ -63,6 +79,11 @@ export function loadConfig(overrides: Partial<AppConfig> = {}): AppConfig {
     sessionsTable: process.env.DYNAMODB_SESSIONS_TABLE ?? 'gsa-sessions',
     analyticsTable: process.env.DYNAMODB_ANALYTICS_TABLE ?? 'gsa-analytics',
     s3Bucket: process.env.S3_DATA_BUCKET ?? 'gsa-scheme-assets-local',
+    skipStorageDdl:
+      process.env.SKIP_STORAGE_DDL !== undefined
+        ? process.env.SKIP_STORAGE_DDL === 'true'
+        : isLambda,
+    forceReseedSchemes: process.env.FORCE_RESEED_SCHEMES === 'true',
     useBedrock:
       process.env.USE_AWS_BEDROCK !== undefined
         ? process.env.USE_AWS_BEDROCK === 'true'
@@ -91,7 +112,14 @@ export function loadConfig(overrides: Partial<AppConfig> = {}): AppConfig {
     localAsrModel: process.env.LOCAL_ASR_MODEL || undefined,
     localTtsEngine: process.env.LOCAL_TTS_ENGINE ?? 'neural-edge',
     adminPasscode: process.env.ADMIN_PASSCODE ?? 'batch16-admin-verify',
-    dataDir: path.join(WORKSPACE_ROOT, 'data'),
+    requireAnalyticsAuth: process.env.ADMIN_ANALYTICS_REQUIRE_AUTH === 'true',
+    persistLocalFallback:
+      process.env.PERSIST_LOCAL_FALLBACK !== undefined
+        ? process.env.PERSIST_LOCAL_FALLBACK === 'true'
+        : nodeEnv !== 'test' && !isLambda,
+    localStorePath:
+      process.env.LOCAL_STORE_PATH ?? path.join(WORKSPACE_ROOT, '.local-data', 'store.json'),
+    dataDir: resolveDefaultDataDir(),
     serveClient:
       process.env.SERVE_CLIENT !== undefined
         ? process.env.SERVE_CLIENT === 'true'

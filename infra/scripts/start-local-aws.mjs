@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process';
-import fs from 'node:fs/promises';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
 import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,50 +42,74 @@ export async function waitForPort(port, timeoutMs = 20000) {
 }
 
 export async function startLocalAwsServices({ dynamoPort = 8000, s3Port = 4569 } = {}) {
-  await fs.mkdir(DYNAMO_DATA, { recursive: true });
-  await fs.mkdir(S3_DATA, { recursive: true });
+  await fsp.mkdir(DYNAMO_DATA, { recursive: true });
+  await fsp.mkdir(S3_DATA, { recursive: true });
 
   let dynamoProc = null;
-  if (!(await isPortOpen(dynamoPort))) {
-    const jarPath = path.join(DYNAMO_DIR, 'DynamoDBLocal.jar');
-    const libPath = path.join(DYNAMO_DIR, 'DynamoDBLocal_lib');
-    dynamoProc = spawn(
-      'java',
-      [
-        `-Djava.library.path=${libPath}`,
-        '-jar',
-        jarPath,
-        '-sharedDb',
-        '-dbPath',
-        DYNAMO_DATA,
-        '-port',
-        String(dynamoPort),
-      ],
-      { cwd: DYNAMO_DIR, stdio: 'pipe' }
-    );
-    dynamoProc.stderr.on('data', (d) => {
-      const text = d.toString();
-      if (text.toLowerCase().includes('error')) {
-        console.error('[DynamoDB Local]', text.trim());
-      }
-    });
-    await waitForPort(dynamoPort);
-    console.log(`[Local AWS] DynamoDB Local running on http://127.0.0.1:${dynamoPort}`);
-  } else {
+  const jarPath = path.join(DYNAMO_DIR, 'DynamoDBLocal.jar');
+  const libPath = path.join(DYNAMO_DIR, 'DynamoDBLocal_lib');
+
+  if (await isPortOpen(dynamoPort)) {
     console.log(`[Local AWS] DynamoDB Local already active on http://127.0.0.1:${dynamoPort}`);
+  } else if (!fs.existsSync(jarPath)) {
+    console.log(
+      `[Local AWS] DynamoDBLocal.jar not found at ${jarPath}. Server will use persistent local store (.local-data/store.json).`
+    );
+  } else {
+    try {
+      dynamoProc = spawn(
+        'java',
+        [
+          `-Djava.library.path=${libPath}`,
+          '-jar',
+          jarPath,
+          '-sharedDb',
+          '-dbPath',
+          DYNAMO_DATA,
+          '-port',
+          String(dynamoPort),
+        ],
+        { cwd: DYNAMO_DIR, stdio: 'pipe' }
+      );
+      dynamoProc.on('error', (err) => {
+        console.warn(`[Local AWS] Unable to launch Java for DynamoDB Local: ${err.message}`);
+        dynamoProc = null;
+      });
+      dynamoProc.stderr.on('data', (d) => {
+        const text = d.toString();
+        if (text.toLowerCase().includes('error')) {
+          console.error('[DynamoDB Local]', text.trim());
+        }
+      });
+      await waitForPort(dynamoPort, 12000);
+      console.log(`[Local AWS] DynamoDB Local running on http://127.0.0.1:${dynamoPort}`);
+    } catch (err) {
+      console.warn(
+        `[Local AWS] DynamoDB Local unavailable (${err.message}). Server will fall back to persistent local JSON store (.local-data/store.json).`
+      );
+      if (dynamoProc && !dynamoProc.killed) {
+        dynamoProc.kill('SIGTERM');
+      }
+      dynamoProc = null;
+    }
   }
 
   let s3Instance = null;
   if (!(await isPortOpen(s3Port))) {
-    s3Instance = new S3rver({
-      port: s3Port,
-      address: '127.0.0.1',
-      directory: S3_DATA,
-      silent: true,
-      configureBuckets: [{ name: process.env.S3_DATA_BUCKET ?? 'gsa-scheme-assets-local' }],
-    });
-    await s3Instance.run();
-    console.log(`[Local AWS] S3 Local running on http://127.0.0.1:${s3Port}`);
+    try {
+      s3Instance = new S3rver({
+        port: s3Port,
+        address: '127.0.0.1',
+        directory: S3_DATA,
+        silent: true,
+        configureBuckets: [{ name: process.env.S3_DATA_BUCKET ?? 'gsa-scheme-assets-local' }],
+      });
+      await s3Instance.run();
+      console.log(`[Local AWS] S3 Local running on http://127.0.0.1:${s3Port}`);
+    } catch (err) {
+      console.warn(`[Local AWS] S3 Local unavailable (${err.message}); continuing without S3rver.`);
+      s3Instance = null;
+    }
   } else {
     console.log(`[Local AWS] S3 Local already active on http://127.0.0.1:${s3Port}`);
   }

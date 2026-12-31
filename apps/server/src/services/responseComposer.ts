@@ -21,6 +21,12 @@ export function composeHumanAssistantReply(params: {
   const eligible = params.evaluations.filter((e) => e.status === 'eligible');
   const notEligible = params.evaluations.filter((e) => e.status === 'not_eligible');
   const needsInfo = params.evaluations.filter((e) => e.status === 'needs_more_info');
+  const blockedFocused = params.evaluations.filter(
+    (e) =>
+      e.status === 'blocked_unverified' &&
+      (params.focusedSchemeIds.includes(e.schemeId) ||
+        params.focusedCategories.includes(e.category))
+  );
 
   const lines: string[] = [];
 
@@ -111,6 +117,18 @@ export function composeHumanAssistantReply(params: {
         );
       }
     }
+  }
+
+  if (blockedFocused.length > 0) {
+    const firstBlocked = blockedFocused[0];
+    const reason = firstBlocked.blockedReason?.[lang] ?? '';
+    lines.push(
+      lang === 'te'
+        ? `గమనిక: ${firstBlocked.schemeName.te} - ${reason}`
+        : lang === 'hi'
+          ? `सूचना: ${firstBlocked.schemeName.hi} - ${reason}`
+          : `Note: ${firstBlocked.schemeName.en} — ${reason}`
+    );
   }
 
   if (params.followUp) {

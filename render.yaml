@@ -19,6 +19,8 @@ services:
         value: local
       - key: AWS_REGION
         value: ap-south-1
+      - key: PERSIST_LOCAL_FALLBACK
+        value: "true"
       - key: USE_AWS_BEDROCK
         value: "false"
       - key: USE_AWS_TRANSCRIBE
@@ -31,5 +33,7 @@ services:
         value: "false"
       - key: LOCAL_TTS_ENGINE
         value: neural-edge
+      - key: ADMIN_ANALYTICS_REQUIRE_AUTH
+        value: "false"
       - key: ADMIN_PASSCODE
         generateValue: true

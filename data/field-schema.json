@@ -307,7 +307,7 @@
           "value": "farmer",
           "label": { "en": "Landowning Farmer", "te": "భూమి ఉన్న రైతు", "hi": "किसान (भूमिधारक)" },
           "synonyms": {
-            "en": ["farmer", "farming", "agriculture", "cultivator", "kisan", "rythu", "paddy"],
+            "en": ["farmer", "farming", "agriculture", "cultivator", "kisan", "rythu", "raythu", "paddy"],
             "te": ["రైతు", "వ్యవసాయం", "సాగు", "పంట"],
             "hi": ["किसान", "खेती", "कृषि", "काश्तकार"]
           }

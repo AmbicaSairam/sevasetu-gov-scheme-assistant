@@ -6,6 +6,7 @@ coverage/
 .env.local
 .local-tools/
 .local-data/
+.lambda-bundle/
 .aws-sam/
 cdk.out/
 playwright-report/

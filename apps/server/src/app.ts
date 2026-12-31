@@ -13,6 +13,7 @@ import { AsrService } from './speech/asrService.js';
 import { TtsService } from './speech/ttsService.js';
 import { AwsRepository } from './storage/awsRepository.js';
 import { bootstrapAwsStorage, loadLocalDataFiles } from './storage/dynamoBootstrap.js';
+import { TranslateService } from './translation/translateService.js';
 
 export interface ServerContainer {
   app: FastifyInstance;
@@ -20,6 +21,18 @@ export interface ServerContainer {
   clients: AwsClientRegistry;
   repo: AwsRepository;
   conversation: ConversationService;
+}
+
+function resolveCorsOrigins(corsOrigin: string, nodeEnv: string): boolean | string[] {
+  if (corsOrigin.trim() === '*') return true;
+  const configured = corsOrigin
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (nodeEnv !== 'production') {
+    return Array.from(new Set([...configured, 'http://127.0.0.1:5173', 'http://localhost:5173']));
+  }
+  return configured;
 }
 
 export async function buildApp(options: {
@@ -36,8 +49,31 @@ export async function buildApp(options: {
   });
 
   await app.register(cors, {
-    origin: config.corsOrigin === '*' ? true : [config.corsOrigin, 'http://127.0.0.1:5173', 'http://localhost:5173'],
+    origin: resolveCorsOrigins(config.corsOrigin, config.nodeEnv),
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+  });
+
+  // Baseline security headers
+  app.addHook('onSend', async (_request, reply, payload) => {
+    reply.header('X-Content-Type-Options', 'nosniff');
+    reply.header('X-Frame-Options', 'DENY');
+    reply.header('Referrer-Policy', 'strict-origin-when-cross-origin');
+    return payload;
+  });
+
+  app.setErrorHandler((err, _request, reply) => {
+    app.log.error({ err }, 'Unhandled API error');
+    const statusCode =
+      typeof (err as { statusCode?: unknown }).statusCode === 'number'
+        ? (err as { statusCode: number }).statusCode
+        : 500;
+    const message =
+      config.nodeEnv === 'production' && statusCode >= 500
+        ? 'An unexpected server error occurred. Please try again.'
+        : err instanceof Error
+          ? err.message
+          : 'Request failed';
+    return reply.status(statusCode).send({ error: message });
   });
 
   await app.register(multipart, {
@@ -57,7 +93,12 @@ export async function buildApp(options: {
       const { fields, schemes } = await loadLocalDataFiles(config.dataDir);
       repo.setInitialCatalog(fields, schemes);
       repo.setMemoryFallbackMode(true);
-      app.log.warn({ err }, 'AWS storage unavailable; running with in-memory catalog and session fallback');
+      app.log.warn(
+        { err },
+        config.persistLocalFallback
+          ? 'AWS storage unavailable; running with persistent local JSON store (.local-data/store.json)'
+          : 'AWS storage unavailable; running with in-memory catalog and session fallback'
+      );
     }
   } else {
     const { fields, schemes } = await loadLocalDataFiles(config.dataDir);
@@ -68,6 +109,7 @@ export async function buildApp(options: {
   const nlu = new NluService(config, clients);
   const asr = new AsrService(config, clients, repo);
   const tts = new TtsService(config, clients, repo);
+  const translator = new TranslateService(config, clients);
   const conversation = new ConversationService(repo, nlu, tts);
 
   await registerApiRoutes(app, {
@@ -76,9 +118,11 @@ export async function buildApp(options: {
     conversation,
     asr,
     tts,
+    translator,
   });
 
   app.addHook('onClose', async () => {
+    repo.flushLocalStore();
     await asr.dispose();
   });
 

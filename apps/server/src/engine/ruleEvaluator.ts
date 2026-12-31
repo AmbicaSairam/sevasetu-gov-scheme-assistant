@@ -312,7 +312,24 @@ export function evaluateRuleNode(node: RuleNode, profile: CitizenProfile): NodeE
     return thenRes;
   }
   if (thenRes.status === 'failed' && elseRes.status === 'failed') {
-    return thenRes;
+    const thenIds = thenRes.failedRules.map((r) => r.ruleId).sort().join('|');
+    const elseIds = elseRes.failedRules.map((r) => r.ruleId).sort().join('|');
+    if (thenIds === elseIds) {
+      return thenRes;
+    }
+    // Branches failed differently while condition field is missing: surface both without misattributing a branch
+    const seen = new Set<string>();
+    const combinedFailed = [...thenRes.failedRules, ...elseRes.failedRules].filter((r) => {
+      if (seen.has(r.ruleId)) return false;
+      seen.add(r.ruleId);
+      return true;
+    });
+    return {
+      status: 'failed',
+      passedRules: [],
+      failedRules: combinedFailed,
+      missingFields: new Set(),
+    };
   }
 
   const combinedMissing = new Set<string>(condResult.missingFields);
@@ -330,6 +347,48 @@ export function evaluateScheme(
   scheme: SchemeDefinition,
   rawProfile: CitizenProfile
 ): SchemeEvaluationResult {
+  const verificationStatus = scheme.verificationStatus ?? 'unverified';
+
+  // Fail-closed rule verification gate: unverified or needs_review schemes are blocked from eligibility verdicts
+  if (verificationStatus !== 'verified') {
+    const blockedReason: LocalizedText =
+      verificationStatus === 'needs_review'
+        ? {
+            en: 'This scheme rule is flagged for re-verification against official guidelines. Assessment is temporarily paused to prevent inaccurate advice.',
+            te: 'ఈ పథకం నియమాలు అధికారిక మార్గదర్శకాలతో మళ్ళీ ధృవీకరించబడుతున్నాయి. తప్పుడు సమాచారం నివారించేందుకు అర్హత తనిఖీ తాత్కాలికంగా నిలిపివేయబడింది.',
+            hi: 'इस योजना के नियम आधिकारिक दिशानिर्देशों के साथ पुनः सत्यापन हेतु चिह्नित हैं। गलत जानकारी रोकने के लिए पात्रता जांच अस्थायी रूप से रोकी गई है।',
+          }
+        : {
+            en: 'This scheme rule has not yet been verified against an official government notification. Eligibility assessment is blocked until an administrator verifies it.',
+            te: 'ఈ పథకం నియమాలు ఇంకా అధికారిక ప్రభుత్వ ప్రకటనతో ధృవీకరించబడలేదు. నిర్వాహకుడు ధృవీకరించే వరకు అర్హత తనిఖీ నిలిపివేయబడింది.',
+            hi: 'इस योजना के नियम अभी तक आधिकारिक सरकारी अधिसूचना से सत्यापित नहीं हुए हैं। व्यवस्थापक द्वारा सत्यापन होने तक पात्रता जांच अवरुद्ध है।',
+          };
+
+    return {
+      schemeId: scheme.id,
+      schemeName: scheme.name,
+      jurisdiction: scheme.jurisdiction,
+      category: scheme.category,
+      status: 'blocked_unverified',
+      matchScore: 0,
+      benefitAmount: scheme.benefitAmount,
+      benefitSummary: scheme.benefitSummary,
+      officialSourceUrl: scheme.officialSourceUrl,
+      lastChecked: scheme.lastChecked,
+      verificationStatus,
+      verifiedBy: scheme.verifiedBy,
+      verifiedAt: scheme.verifiedAt,
+      blockedReason,
+      department: scheme.department,
+      passedRules: [],
+      failedRules: [],
+      missingFields: [],
+      requiredDocuments: scheme.requiredDocuments,
+      applicationSteps: scheme.applicationSteps,
+      officeToVisit: scheme.officeToVisit,
+    };
+  }
+
   const profile = normalizeProfile(rawProfile);
   const outcome = evaluateRuleNode(scheme.eligibilityRule, profile);
 
@@ -367,6 +426,9 @@ export function evaluateScheme(
     benefitSummary: scheme.benefitSummary,
     officialSourceUrl: scheme.officialSourceUrl,
     lastChecked: scheme.lastChecked,
+    verificationStatus,
+    verifiedBy: scheme.verifiedBy,
+    verifiedAt: scheme.verifiedAt,
     department: scheme.department,
     passedRules: outcome.passedRules,
     failedRules: outcome.failedRules,
@@ -397,6 +459,7 @@ export function evaluateAllSchemes(
     eligible: 0,
     needs_more_info: 1,
     not_eligible: 2,
+    blocked_unverified: 3,
   };
 
   return results.sort((a, b) => {

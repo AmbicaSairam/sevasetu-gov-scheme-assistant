@@ -30,8 +30,8 @@ export class TranslateService {
         if (res.TranslatedText) {
           return { translatedText: res.TranslatedText, provider: 'aws-translate' };
         }
-      } catch {
-        // Fallback cleanly if live AWS credentials are not yet supplied
+      } catch (err) {
+        console.warn('[TranslateService] AWS Translate failed; using local templates:', err);
       }
     }
 

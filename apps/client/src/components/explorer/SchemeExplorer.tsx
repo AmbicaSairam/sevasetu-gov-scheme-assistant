@@ -1,4 +1,4 @@
-import { useMemo, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   Building2,
@@ -28,7 +28,17 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
   const [search, setSearch] = useState('');
   const [jurisdiction, setJurisdiction] = useState<string>('all');
   const [category, setCategory] = useState<string>('all');
+  const [verificationFilter, setVerificationFilter] = useState<string>('all');
   const [selectedScheme, setSelectedScheme] = useState<SchemeDefinition | null>(null);
+
+  useEffect(() => {
+    if (!selectedScheme) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelectedScheme(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedScheme]);
 
   const categories = useMemo(
     () => Array.from(new Set(schemes.map((s) => s.category))).sort(),
@@ -39,6 +49,8 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
     return schemes.filter((s) => {
       if (jurisdiction !== 'all' && s.jurisdiction !== jurisdiction) return false;
       if (category !== 'all' && s.category !== category) return false;
+      const vStatus = s.verificationStatus ?? 'unverified';
+      if (verificationFilter !== 'all' && vStatus !== verificationFilter) return false;
       if (!search.trim()) return true;
       const q = search.trim().toLowerCase();
       return (
@@ -49,7 +61,7 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
         s.targetTags.some((tag) => tag.toLowerCase().includes(q))
       );
     });
-  }, [schemes, jurisdiction, category, search, language]);
+  }, [schemes, jurisdiction, category, verificationFilter, search, language]);
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-8">
@@ -62,7 +74,7 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
         </div>
 
         <div className="grid gap-3 md:grid-cols-12">
-          <div className="relative md:col-span-6">
+          <div className="relative md:col-span-4">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-civic-slate" />
             <input
               type="text"
@@ -97,6 +109,18 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
                 {cat.replace('_', ' ').toUpperCase()}
               </option>
             ))}
+          </select>
+
+          <select
+            value={verificationFilter}
+            onChange={(e) => setVerificationFilter(e.target.value)}
+            data-testid="explorer-verification"
+            className="h-11 rounded-xl border border-civic-border bg-white px-4 text-sm font-medium text-civic-ink shadow-sm focus:border-civic-saffron focus:outline-none md:col-span-2"
+          >
+            <option value="all">{t.allVerificationStatuses}</option>
+            <option value="verified">{t.verifiedRuleBadge}</option>
+            <option value="needs_review">{t.needsReviewBadge}</option>
+            <option value="unverified">{t.unverifiedBadge}</option>
           </select>
         </div>
       </div>
@@ -147,10 +171,27 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
               </p>
             </div>
 
-            <div className="relative z-10 mt-5 flex items-center justify-between border-t border-civic-border/70 pt-4">
-              <span className="text-xs text-civic-slate">
-                {t.lastChecked}: {scheme.lastChecked}
-              </span>
+            <div className="relative z-10 mt-5 flex items-center justify-between gap-2 border-t border-civic-border/70 pt-4">
+              <div className="space-y-1">
+                <span
+                  className={`inline-flex rounded px-2 py-0.5 text-[11px] font-semibold ${
+                    (scheme.verificationStatus ?? 'unverified') === 'verified'
+                      ? 'bg-emerald-50 text-civic-emerald'
+                      : scheme.verificationStatus === 'needs_review'
+                        ? 'bg-amber-50 text-amber-800'
+                        : 'bg-slate-100 text-slate-700'
+                  }`}
+                >
+                  {(scheme.verificationStatus ?? 'unverified') === 'verified'
+                    ? t.verifiedRuleBadge
+                    : scheme.verificationStatus === 'needs_review'
+                      ? t.needsReviewBadge
+                      : t.unverifiedBadge}
+                </span>
+                <p className="text-xs text-civic-slate">
+                  {t.lastChecked}: {scheme.lastChecked}
+                </p>
+              </div>
               <motion.button
                 type="button"
                 whileTap={{ scale: 0.96 }}
@@ -175,6 +216,9 @@ export function SchemeExplorer({ schemes, language }: SchemeExplorerProps) {
             onClick={() => setSelectedScheme(null)}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedScheme.name[language]}
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}

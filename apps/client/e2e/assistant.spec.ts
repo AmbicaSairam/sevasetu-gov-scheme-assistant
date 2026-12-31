@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const EMOJI_REGEX = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
 
-test.describe('SevaSetu End-to-End Browser Verification', () => {
+test.describe('Government Scheme Eligibility Assistant End-to-End Browser Verification', () => {
   test('completes full multilingual eligibility check, confirmation loop, directory search, and analytics', async ({
     page,
   }) => {
@@ -14,7 +14,7 @@ test.describe('SevaSetu End-to-End Browser Verification', () => {
     });
 
     await page.goto('/');
-    await expect(page.getByText('SevaSetu', { exact: true })).toBeVisible();
+    await expect(page.getByText('Government Scheme Eligibility Assistant', { exact: true })).toBeVisible();
 
     // Verify zero emojis in rendered UI
     const bodyText = await page.locator('body').innerText();
@@ -66,7 +66,7 @@ test.describe('SevaSetu End-to-End Browser Verification', () => {
       .getByTestId('chat-input')
       .fill('నేను తెలంగాణ రైతును, నాకు 3 ఎకరాల భూమి, తెల్ల రేషన్ కార్డు, 150 యూనిట్ల కరెంట్ ఉంది.');
     await page.getByTestId('chat-submit').click();
-    await expect(page.getByText('సేవాసేతు', { exact: true })).toBeVisible();
+    await expect(page.getByText('ప్రభుత్వ పథకాల అర్హత సహాయకుడు', { exact: true })).toBeVisible();
     await expect(page.getByText('మీ నిర్ధారణ కోసం వేచి ఉన్నాము')).toBeVisible();
     await expect(page.getByRole('button', { name: 'అవును, సరైనదే' })).toBeVisible();
     await page.getByRole('button', { name: 'అవును, సరైనదే' }).click();

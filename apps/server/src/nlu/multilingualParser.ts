@@ -80,6 +80,53 @@ const ENGLISH_UNITS: Record<string, number> = {
   nineteen: 19,
 };
 
+const TELUGU_TENS: Record<string, number> = {
+  ఇరవై: 20,
+  ముప్పై: 30,
+  నలభై: 40,
+  యాభై: 50,
+  అరవై: 60,
+  డెబ్భై: 70,
+  డెబ్బై: 70,
+  ఎనభై: 80,
+  తొంభై: 90,
+};
+
+const TELUGU_UNITS: Record<string, number> = {
+  ఒకటి: 1,
+  ఒక: 1,
+  రెండు: 2,
+  మూడు: 3,
+  నాలుగు: 4,
+  ఐదు: 5,
+  ఆరు: 6,
+  ఏడు: 7,
+  ఎనిమిది: 8,
+  తొమ్మిది: 9,
+};
+
+const HINDI_COMPOUND_NUMBERS: Record<string, string> = {
+  अठारह: '18',
+  पच्चीस: '25',
+  पैंतीस: '35',
+  पैंतालीस: '45',
+  पचपन: '55',
+  अट्ठावन: '58',
+  अठ्ठावन: '58',
+  पैंसठ: '65',
+  बहत्तर: '72',
+  पचहत्तर: '75',
+  सत्तावन: '57',
+  बासठ: '62',
+  इकसठ: '61',
+  सड़सठ: '67',
+  अड़सठ: '68',
+  डेढ़: '1.5',
+  ढाई: '2.5',
+  आधा: '0.5',
+  आधे: '0.5',
+};
+
 const UNIT_NUMBER_WORDS: Record<string, string> = {
   zero: '0',
   one: '1',
@@ -126,8 +173,14 @@ const UNIT_NUMBER_WORDS: Record<string, string> = {
   యాభై: '50',
   అరవై: '60',
   డెబ్భై: '70',
+  డెబ్బై: '70',
   ఎనభై: '80',
   తొంభై: '90',
+  అర: '0.5',
+  ఒకటిన్నర: '1.5',
+  రెండున్నర: '2.5',
+  మూడున్నర: '3.5',
+  నాలుగున్నర: '4.5',
   एक: '1',
   दो: '2',
   तीन: '3',
@@ -147,14 +200,37 @@ const UNIT_NUMBER_WORDS: Record<string, string> = {
   सत्तर: '70',
   अस्सी: '80',
   नब्बे: '90',
+  ...HINDI_COMPOUND_NUMBERS,
 };
 
 function normalizeSpokenNumbers(input: string): string {
-  // Replace unambiguous English compound numbers ("sixty five" / "sixty-five" -> "65")
-  let out = input.replace(
-    /\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-]+(one|two|three|four|five|six|seven|eight|nine)\b/gi,
-    (_, tens: string, unit: string) =>
-      String((ENGLISH_TENS[tens.toLowerCase()] ?? 0) + (ENGLISH_UNITS[unit.toLowerCase()] ?? 0))
+  // Replace compound fractions FIRST so "two and a half acres" becomes "2.5 acres" (never "two and a 0.5 acres")
+  let out = input
+    .replace(
+      /\b(one|two|three|four|five|six|seven|eight|nine|ten)\s+and\s+a\s+half\b/gi,
+      (_, w: string) => String((ENGLISH_UNITS[w.toLowerCase()] ?? 0) + 0.5)
+    )
+    .replace(/(?<!and\s+a\s+)\bhalf\s+(?:an\s+)?(acres?|ac|hectares?|ha|lakhs?|lacs?)\b/gi, '0.5 $1')
+    .replace(/\bquarter\s+(?:of\s+an\s+|an\s+)?(acres?|ac)\b/gi, '0.25 $1')
+    // Hindi "साढ़े तीन" -> "3.5"
+    .replace(
+      /साढ़े\s+(तीन|चार|पांच|पाँच|छह|सात|आठ|नौ|दस)/g,
+      (_, w: string) => `${UNIT_NUMBER_WORDS[w] ?? w}.5`
+    )
+    // Replace unambiguous English compound numbers ("sixty five" / "sixty-five" -> "65")
+    .replace(
+      /\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-]+(one|two|three|four|five|six|seven|eight|nine)\b/gi,
+      (_, tens: string, unit: string) =>
+        String((ENGLISH_TENS[tens.toLowerCase()] ?? 0) + (ENGLISH_UNITS[unit.toLowerCase()] ?? 0))
+    );
+
+  // Replace unambiguous Telugu compound tens + units ("అరవై ఐదు" -> "65")
+  const teTensAlt = Object.keys(TELUGU_TENS).join('|');
+  const teUnitsAlt = Object.keys(TELUGU_UNITS).join('|');
+  out = out.replace(
+    new RegExp(`(^|\\s)(${teTensAlt})\\s+(${teUnitsAlt})(?=$|\\s|[.,!?।])`, 'g'),
+    (_, prefix: string, tens: string, unit: string) =>
+      `${prefix}${TELUGU_TENS[tens] + TELUGU_UNITS[unit]}`
   );
 
   // Replace single spoken number words only when followed by scheme units
@@ -268,9 +344,11 @@ export function parseUtteranceLocally(params: {
     }
   };
 
-  // 1. Resolve pending confirmation if present
+  // 1. Resolve pending confirmation if present (without discarding extra details in the same message)
   let confirmationResponse: ParsedUtteranceResult['confirmationResponse'];
   const activePending = params.pendingConfirmations?.[0];
+  let parseText = normalized;
+  let parseLower = lower;
   if (activePending) {
     const isAff = AFFIRMATIVE_PATTERNS.some((rx) => rx.test(lower));
     const isNeg = NEGATIVE_PATTERNS.some((rx) => rx.test(lower));
@@ -279,15 +357,25 @@ export function parseUtteranceLocally(params: {
         field: activePending.field,
         accepted: true,
       };
-      return {
-        detectedLanguage,
-        updates: [],
-        focusedCategories: [],
-        focusedSchemeIds: [],
-        confirmationResponse,
-      };
-    }
-    if (isNeg) {
+      // Strip the leading affirmation token and continue parsing if citizen included extra details
+      const remainder = normalized
+        .replace(
+          /^\s*(?:yes|yeah|yep|yup|correct|right|true|ok|okay|sure|confirm|confirmed|avunu|ounu|sare|haan|ha|ji|sahi|అవును|సరే|సరైనదే|हाँ|हां|जी|सही|सही है)[\s,.;!।]*(?:correct|right|it is|that is|సరైనదే|सही है)?[\s,.;!।]*(?:and|also|but|మరియు|और)?\s*/i,
+          ''
+        )
+        .trim();
+      if (remainder.length < 3) {
+        return {
+          detectedLanguage,
+          updates: [],
+          focusedCategories: [],
+          focusedSchemeIds: [],
+          confirmationResponse,
+        };
+      }
+      parseText = remainder;
+      parseLower = remainder.toLowerCase();
+    } else if (isNeg) {
       confirmationResponse = {
         field: activePending.field,
         accepted: false,
@@ -296,18 +384,18 @@ export function parseUtteranceLocally(params: {
     }
   }
 
-  // 2. Direct contextual binding if answering the exact follow-up question concisely
-  if (params.lastFollowUpField) {
+  // 2. Direct contextual binding if answering the exact follow-up question concisely (skip if turn answered a confirmation)
+  if (params.lastFollowUpField && !confirmationResponse) {
     const followDef = fieldDefMap.get(params.lastFollowUpField);
     if (followDef) {
       if (followDef.type === 'boolean' && updates.every((u) => u.field !== followDef.key)) {
-        if (AFFIRMATIVE_PATTERNS.some((rx) => rx.test(lower)) || /\b(i have|i am|we have|ఉంది|ఉన్నారు|है|हूँ)\b/i.test(lower)) {
+        if (AFFIRMATIVE_PATTERNS.some((rx) => rx.test(parseLower)) || /\b(i have|i am|we have|ఉంది|ఉన్నారు|है|हूँ)\b/i.test(parseLower)) {
           addUpdate(followDef.key, true, 0.95, params.text);
-        } else if (NEGATIVE_PATTERNS.some((rx) => rx.test(lower)) || /\b(don't have|do not have|none|never|లేదు|లేరు|नहीं है)\b/i.test(lower)) {
+        } else if (NEGATIVE_PATTERNS.some((rx) => rx.test(parseLower)) || /\b(don't have|do not have|none|never|లేదు|లేరు|नहीं है)\b/i.test(parseLower)) {
           addUpdate(followDef.key, false, 0.95, params.text);
         }
       } else if (followDef.type === 'number') {
-        const bareNum = normalized.trim().match(/^(\d+(?:\.\d+)?)\s*(lakh|lakhs|lac|k|thousand|వేలు|లక్షలు|लाख|हजार)?$/i);
+        const bareNum = parseText.trim().match(/^(\d+(?:\.\d+)?)\s*(lakh|lakhs|lac|k|thousand|వేలు|లక్షలు|लाख|हजार)?$/i);
         if (bareNum) {
           const val = parseNumberToken(bareNum[1], bareNum[2]);
           addUpdate(followDef.key, val, 0.95, bareNum[0]);
@@ -321,7 +409,8 @@ export function parseUtteranceLocally(params: {
   const ageRegexes = [
     /(?:i am|i'm|age(?:\s+is)?|aged)\s+(\d{1,3})\s*(?:years?|yrs?|y\.?o\.?)?/i,
     /\b(\d{1,3})\s*(?:years?\s+old|yrs?\s+old|years?\s+of\s+age)\b/i,
-    /(?:వయస్సు|వయసు|నాకు|నా వయస్సు)\s*(\d{1,3})\s*(?:సంవత్సరాలు|ఏళ్ళు|ఏండ్లు)?/i,
+    /(?:వయస్సు|వయసు|నా వయస్సు)\s*(\d{1,3})\s*(?:సంవత్సరాలు|ఏళ్ళు|ఏండ్లు)?/i,
+    /నాకు\s*(\d{1,3})\s*(?:సంవత్సరాలు|ఏళ్ళు|ఏండ్లు)/i,
     /(\d{1,3})\s*(?:సంవత్సరాలు|ఏళ్ళు|ఏండ్లు|saal|sal|varsh|वर्ष|साल)/i,
     /(?:उम्र|आयु)\s*(\d{1,3})/i,
   ];
@@ -395,10 +484,14 @@ export function parseUtteranceLocally(params: {
   }
 
   // Disability %
-  const disabilityMatch = normalized.match(/(\d{1,3})\s*%\s*(?:disab|handicap|sadarem|udid|వైకల్య|विकलांग|दिव्यांग)|(?:disability|sadarem|వైకల్యం|विकलांगता)\D{0,15}(\d{1,3})\s*%?/i);
-  if (disabilityMatch) {
-    const pct = Number(disabilityMatch[1] ?? disabilityMatch[2]);
-    if (pct >= 0 && pct <= 100) addUpdate('disabilityPercentage', pct, 0.93, disabilityMatch[0]);
+  if (/\b(no disability|not disabled|without disability|zero disability)\b/i.test(parseLower) || /వైకల్యం\s*లేదు|विकलांगता\s*नहीं/.test(parseText)) {
+    addUpdate('disabilityPercentage', 0, 0.92, 'no disability');
+  } else {
+    const disabilityMatch = parseText.match(/(\d{1,3})\s*%\s*(?:disab|handicap|sadarem|udid|వైకల్య|विकलांग|दिव्यांग)|(?:disability|sadarem|వైకల్యం|विकलांगता)\D{0,15}(\d{1,3})\s*%?/i);
+    if (disabilityMatch) {
+      const pct = Number(disabilityMatch[1] ?? disabilityMatch[2]);
+      if (pct >= 0 && pct <= 100) addUpdate('disabilityPercentage', pct, 0.93, disabilityMatch[0]);
+    }
   }
 
   // Electricity units
@@ -409,20 +502,51 @@ export function parseUtteranceLocally(params: {
   }
 
   // 4. Schema-driven enum options extraction across ALL enum fields
+  const mentionsFamilyGovtEmployee =
+    /(?:father|mother|parents?|spouse|husband|wife|son|daughter|brother|sister|family\s+member|household\s+member)\s+(?:is\s+(?:a\s+|an\s+)?|works?\s+as\s+(?:a\s+)?|has\s+(?:a\s+)?)(?:regular\s+)?(?:govt\.?|government|public\s+sector|central|state)\s*(?:govt\.?|government)?\s*(?:employee|job|servant|officer|pensioner)/i.test(
+      parseLower
+    ) ||
+    /(?:నాన్న|అమ్మ|భర్త|భార్య|కొడుకు|కుటుంబంలో)\s*(?:ప్రభుత్వ\s*ఉద్యోగి|ప్రభుత్వ\s*పెన్షనర్)/.test(parseText) ||
+    /(?:पिता|माता|पति|पत्नी|बेटे|परिवार\s*में)\s*(?:सरकारी\s*कर्मचारी|सरकारी\s*नौकरी|सरकारी\s*पेंशनभोगी)/.test(parseText);
+
+  if (mentionsFamilyGovtEmployee) {
+    addUpdate('isGovtEmployeeOrPensionerInFamily', true, 0.92, 'family govt employee');
+  }
+
+  // Strip third-person family clauses before matching user-owned gender/occupation
+  const selfOnlyLower = mentionsFamilyGovtEmployee
+    ? parseLower
+        .replace(
+          /(?:my\s+)?(?:father|mother|parents?|spouse|husband|wife|son|daughter|brother|sister|family\s+member|household\s+member)\s+(?:is\s+(?:a\s+|an\s+)?|works?\s+as\s+(?:a\s+)?|has\s+(?:a\s+)?)(?:regular\s+)?(?:govt\.?|government|public\s+sector|central|state)\s*(?:govt\.?|government)?\s*(?:employee|job|servant|officer|pensioner)/gi,
+          ' '
+        )
+        .replace(
+          /(?:మా\s+)?(?:నాన్న|అమ్మ|భర్త|భార్య|కొడుకు|కుటుంబంలో)\s*(?:ప్రభుత్వ\s*ఉద్యోగి|ప్రభుత్వ\s*పెన్షనర్)/g,
+          ' '
+        )
+        .replace(
+          /(?:मेरे|मेरी)?\s*(?:पिता|माता|पति|पत्नी|बेटे|परिवार\s*में)\s*(?:सरकारी\s*कर्मचारी|सरकारी\s*नौकरी|सरकारी\s*पेंशनभोगी)(?:\s*हैं|\s*है)?/g,
+          ' '
+        )
+    : parseLower;
+
   for (const field of params.fieldDefinitions) {
     if (field.type !== 'enum' || !field.options) continue;
+    const matchTarget =
+      field.key === 'gender' || field.key === 'occupation' ? selfOnlyLower : parseLower;
     for (const option of field.options) {
       const allSyns = [
         ...option.synonyms.en,
         ...option.synonyms.te,
         ...option.synonyms.hi,
       ];
-      if (allSyns.some((syn) => containsCue(lower, syn))) {
-        // Avoid setting occupation=govt_employee on negative "not a govt employee"
+      if (allSyns.some((syn) => containsCue(matchTarget, syn))) {
+        // Avoid setting user's own occupation=govt_employee on negations or when referring to a family member
         if (
           field.key === 'occupation' &&
           option.value === 'govt_employee' &&
-          /(?:not|no|never|without|కాదు|లేరు|नहीं)\s+(?:a\s+|any\s+)?(?:govt|government|ప్రభుత్వ|सरकारी)/i.test(lower)
+          (mentionsFamilyGovtEmployee ||
+            /(?:not|no|never|without|కాదు|లేరు|नहीं)\s+(?:a\s+|any\s+)?(?:govt|government|ప్రభుత్వ|सरकारी)/i.test(parseLower))
         ) {
           continue;
         }
@@ -434,20 +558,20 @@ export function parseUtteranceLocally(params: {
 
   // 5. Contextual negation and affirmation for boolean fields
   if (
-    /(?:no|don't|do\s+not|not|never|without)\s+(?:get(?:ting)?|receiv(?:e|ing)|have|draw(?:ing)?)\s+(?:any\s+)?(?:other\s+|govt\.?\s+|government\s+)?pension|\bno\s+(?:other\s+)?pension\b/i.test(lower) ||
-    /పింఛను?\s*లేదు|పెన్షన్\s*లేదు|पेंशन\s*नहीं/.test(lower)
+    /(?:no|don't|do\s+not|not|never|without)\s+(?:get(?:ting)?|receiv(?:e|ing)|have|draw(?:ing)?)\s+(?:any\s+)?(?:other\s+|govt\.?\s+|government\s+)?pension|\bno\s+(?:other\s+)?pension\b/i.test(parseLower) ||
+    /పింఛను?\s*లేదు|పెన్షన్\s*లేదు|पेंशन\s*नहीं/.test(parseLower)
   ) {
     addUpdate('receivesOtherGovtPension', false, 0.94, 'no pension');
-  } else if (/\b(already getting pension|receiving pension|have a govt pension)\b/i.test(lower)) {
+  } else if (/\b(already getting pension|receiving pension|have a govt pension)\b/i.test(parseLower)) {
     addUpdate('receivesOtherGovtPension', true, 0.9, 'receiving pension');
   }
 
   if (
-    /(?:no|not|don't\s+have|do\s+not\s+have|without)\s+(?:a\s+|any\s+)?(?:bpl|white\s+ration\s+card|rice\s+card|ration\s+card)/i.test(lower) ||
-    /రేషన్\s*కార్డు\s*లేదు|రైస్\s*కార్డు\s*లేదు|राशन\s*कार्ड\s*नहीं/.test(lower)
+    /(?:no|not|don't\s+have|do\s+not\s+have|without)\s+(?:a\s+|any\s+)?(?:bpl|white\s+ration\s+card|rice\s+card|ration\s+card)/i.test(parseLower) ||
+    /రేషన్\s*కార్డు\s*లేదు|రైస్\s*కార్డు\s*లేదు|राशन\s*कार्ड\s*नहीं/.test(parseLower)
   ) {
     addUpdate('isBplOrWhiteRationCard', false, 0.92, 'no ration card');
-  } else if (/\b(bpl|white ration card|rice card|antyodaya|aay card)\b/i.test(lower) || /తెల్ల రేషన్|రైస్ కార్డు|बीपीएल|राशन कार्ड/.test(lower)) {
+  } else if (/\b(bpl|white ration card|rice card|antyodaya|aay card)\b/i.test(parseLower) || /తెల్ల రేషన్|రైస్ కార్డు|बीपीएल|राशन कार्ड/.test(parseLower)) {
     addUpdate('isBplOrWhiteRationCard', true, 0.92, 'bpl/rice card');
   }
 
@@ -525,7 +649,8 @@ export function parseUtteranceLocally(params: {
     addUpdate('hasStreetVendingCertOrLoR', true, 0.88, 'cov/lor');
   }
 
-  // Handle negative correction when user rejected a pending confirmation with a new number (e.g. "No, 3 acres")
+  // Use parseText for bare correction only when negative correction was given
+  // Wait — also handle non-numeric Telugu/Hindi compound corrections handled upstream via normalizeSpokenNumbers
   if (confirmationResponse && !confirmationResponse.accepted) {
     const corrected = updates.find((u) => u.field === confirmationResponse.field);
     if (corrected) {
@@ -544,6 +669,7 @@ export function parseUtteranceLocally(params: {
   const focusedSchemeIds = new Set<string>();
   for (const scheme of params.schemes) {
     const nameTokens = [
+      scheme.id.toLowerCase(),
       scheme.name.en.toLowerCase(),
       scheme.name.te.toLowerCase(),
       scheme.name.hi.toLowerCase(),

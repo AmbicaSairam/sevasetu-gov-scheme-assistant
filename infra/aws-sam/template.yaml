@@ -2,8 +2,9 @@ AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: >
   Government Scheme Eligibility Assistant with Voice and Chat Support (Batch 16).
-  Production serverless AWS stack: API Gateway HTTP API, AWS Lambda (Node.js),
-  Amazon DynamoDB, Amazon S3, Amazon Bedrock, Amazon Transcribe, Amazon Polly, and Amazon Translate.
+  Production serverless AWS stack: API Gateway HTTP API, AWS Lambda (Node.js 22),
+  Amazon DynamoDB, Amazon S3 (with 24h audio lifecycle expiry), Amazon Bedrock,
+  Amazon Transcribe, Amazon Polly, and Amazon Translate.
 
 Parameters:
   EnvironmentName:
@@ -16,7 +17,11 @@ Parameters:
   AdminPasscode:
     Type: String
     NoEcho: true
-    Default: change-me-before-deploy
+    Description: Strong passcode required for scheme rule authoring, verification, deletion, and analytics.
+  CorsAllowedOrigin:
+    Type: String
+    Default: "*"
+    Description: Comma-separated allowed browser origins (set to CloudFront/S3 domain in production).
 
 Globals:
   Function:
@@ -39,11 +44,17 @@ Resources:
         BlockPublicPolicy: true
         IgnorePublicAcls: true
         RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: DeleteTemporaryVoiceAudio
+            Status: Enabled
+            Prefix: audio/
+            ExpirationInDays: 1
       CorsConfiguration:
         CorsRules:
           - AllowedHeaders: ["*"]
             AllowedMethods: [GET, PUT, POST]
-            AllowedOrigins: ["*"]
+            AllowedOrigins: [!Ref CorsAllowedOrigin]
             MaxAge: 3600
 
   FrontendHostingBucket:
@@ -95,19 +106,24 @@ Resources:
     Properties:
       CorsConfiguration:
         AllowMethods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"]
-        AllowOrigins: ["*"]
+        AllowOrigins: [!Ref CorsAllowedOrigin]
         AllowHeaders: ["Content-Type", "x-admin-passcode"]
 
   AssistantApiFunction:
     Type: AWS::Serverless::Function
     Properties:
       FunctionName: !Sub "gsa-api-${EnvironmentName}"
-      CodeUri: ../../apps/server/dist
-      Handler: lambda.handler
+      # Built via `npm run build:lambda` (bundles dist/, data/, and production node_modules/)
+      CodeUri: ../../.lambda-bundle
+      Handler: dist/lambda.handler
       Environment:
         Variables:
           AWS_MODE: aws
           NODE_ENV: production
+          CORS_ORIGIN: !Ref CorsAllowedOrigin
+          SKIP_STORAGE_DDL: "true"
+          PERSIST_LOCAL_FALLBACK: "false"
+          ADMIN_ANALYTICS_REQUIRE_AUTH: "true"
           DYNAMODB_SCHEMES_TABLE: !Ref SchemesTable
           DYNAMODB_SESSIONS_TABLE: !Ref SessionsTable
           DYNAMODB_ANALYTICS_TABLE: !Ref AnalyticsTable

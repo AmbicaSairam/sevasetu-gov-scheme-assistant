@@ -33,7 +33,13 @@
         "te": "వ్యవసాయ మరియు రైతు సంక్షేమ మంత్రిత్వ శాఖ, భారత ప్రభుత్వం",
         "hi": "कृषि एवं किसान कल्याण मंत्रालय, भारत सरकार"
       },
-      "targetTags": ["farmer", "agriculture", "land", "income_support", "rural"],
+      "targetTags": [
+        "farmer",
+        "agriculture",
+        "land",
+        "income_support",
+        "rural"
+      ],
       "priorityQuestionOrder": [
         "ownsAgriculturalLand",
         "totalLandAcres",
@@ -178,9 +184,21 @@
               "id": "pmkisan_has_occ",
               "field": "occupation",
               "op": "exists",
-              "label": { "en": "Occupation provided", "te": "వృత్తి తెలిపినప్పుడు", "hi": "व्यवसाय दर्ज होने पर" },
-              "failReason": { "en": "No occupation", "te": "వృత్తి లేదు", "hi": "व्यवसाय नहीं" },
-              "remediation": { "en": "Optional", "te": "ఐచ్ఛికం", "hi": "वैकल्पिक" }
+              "label": {
+                "en": "Occupation provided",
+                "te": "వృత్తి తెలిపినప్పుడు",
+                "hi": "व्यवसाय दर्ज होने पर"
+              },
+              "failReason": {
+                "en": "No occupation",
+                "te": "వృత్తి లేదు",
+                "hi": "व्यवसाय नहीं"
+              },
+              "remediation": {
+                "en": "Optional",
+                "te": "ఐచ్ఛికం",
+                "hi": "वैकल्पिक"
+              }
             },
             "then": {
               "type": "condition",
@@ -250,7 +268,10 @@
             }
           }
         ]
-      }
+      },
+      "verificationStatus": "verified",
+      "verifiedBy": "Batch-16 Official Portal Audit",
+      "verifiedAt": "2026-12-27T00:00:00.000Z"
     },
     {
       "id": "nsap-ignoaps",
@@ -283,8 +304,17 @@
         "te": "గ్రామీణాభివృద్ధి మంత్రిత్వ శాఖ, భారత ప్రభుత్వం",
         "hi": "ग्रामीण विकास मंत्रालय, भारत सरकार"
       },
-      "targetTags": ["senior", "pension", "old_age", "bpl", "elderly"],
-      "priorityQuestionOrder": ["age", "isBplOrWhiteRationCard"],
+      "targetTags": [
+        "senior",
+        "pension",
+        "old_age",
+        "bpl",
+        "elderly"
+      ],
+      "priorityQuestionOrder": [
+        "age",
+        "isBplOrWhiteRationCard"
+      ],
       "requiredDocuments": [
         {
           "name": {
@@ -394,7 +424,10 @@
             }
           }
         ]
-      }
+      },
+      "verificationStatus": "verified",
+      "verifiedBy": "Batch-16 Official Portal Audit",
+      "verifiedAt": "2026-12-27T00:00:00.000Z"
     },
     {
       "id": "nsap-ignwps",
@@ -427,8 +460,18 @@
         "te": "గ్రామీణాభివృద్ధి మంత్రిత్వ శాఖ, భారత ప్రభుత్వం",
         "hi": "ग्रामीण विकास मंत्रालय, भारत सरकार"
       },
-      "targetTags": ["widow", "women", "pension", "bpl"],
-      "priorityQuestionOrder": ["gender", "maritalStatus", "age", "isBplOrWhiteRationCard"],
+      "targetTags": [
+        "widow",
+        "women",
+        "pension",
+        "bpl"
+      ],
+      "priorityQuestionOrder": [
+        "gender",
+        "maritalStatus",
+        "age",
+        "isBplOrWhiteRationCard"
+      ],
       "requiredDocuments": [
         {
           "name": {
@@ -499,7 +542,11 @@
             "field": "gender",
             "op": "eq",
             "value": "female",
-            "label": { "en": "Applicant must be female", "te": "దరఖాస్తుదారు మహిళ అయి ఉండాలి", "hi": "आवेदक महिला होनी चाहिए" },
+            "label": {
+              "en": "Applicant must be female",
+              "te": "దరఖాస్తుదారు మహిళ అయి ఉండాలి",
+              "hi": "आवेदक महिला होनी चाहिए"
+            },
             "failReason": {
               "en": "IGNWPS is strictly designated for female widow beneficiaries.",
               "te": "IGNWPS కేవలం మహిళా వితంతువులకు మాత్రమే ఉద్దేశించబడింది.",
@@ -517,7 +564,11 @@
             "field": "maritalStatus",
             "op": "eq",
             "value": "widow",
-            "label": { "en": "Marital status must be Widow", "te": "వితంతువు అయి ఉండాలి", "hi": "वैवाहिक स्थिति विधवा होनी चाहिए" },
+            "label": {
+              "en": "Marital status must be Widow",
+              "te": "వితంతువు అయి ఉండాలి",
+              "hi": "वैवाहिक स्थिति विधवा होनी चाहिए"
+            },
             "failReason": {
               "en": "Current marital status ({actualValue}) does not qualify under Widow Pension.",
               "te": "మీ ప్రస్తుత వైవాహిక స్థితి ({actualValue}) వితంతు పింఛన్‌కు సరిపోలడం లేదు.",
@@ -534,8 +585,15 @@
             "id": "ignwps_age",
             "field": "age",
             "op": "between",
-            "value": [40, 79],
-            "label": { "en": "Age between 40 and 79 years", "te": "వయస్సు 40 నుండి 79 సంవత్సరాల మధ్య", "hi": "आयु 40 से 79 वर्ष के बीच" },
+            "value": [
+              40,
+              79
+            ],
+            "label": {
+              "en": "Age between 40 and 79 years",
+              "te": "వయస్సు 40 నుండి 79 సంవత్సరాల మధ్య",
+              "hi": "आयु 40 से 79 वर्ष के बीच"
+            },
             "failReason": {
               "en": "Your age ({actualValue}) is outside the Central IGNWPS bracket of 40-79 years.",
               "te": "మీ వయస్సు ({actualValue}) కేంద్ర IGNWPS పరిమితి (40-79 ఏళ్ళు) వెలుపల ఉంది.",
@@ -553,7 +611,11 @@
             "field": "isBplOrWhiteRationCard",
             "op": "eq",
             "value": true,
-            "label": { "en": "BPL household status", "te": "BPL కుటుంబం", "hi": "BPL परिवार" },
+            "label": {
+              "en": "BPL household status",
+              "te": "BPL కుటుంబం",
+              "hi": "BPL परिवार"
+            },
             "failReason": {
               "en": "IGNWPS requires the applicant to belong to a BPL household.",
               "te": "IGNWPS పొందడానికి BPL కుటుంబ కార్డు అవసరం.",
@@ -566,7 +628,10 @@
             }
           }
         ]
-      }
+      },
+      "verificationStatus": "verified",
+      "verifiedBy": "Batch-16 Official Portal Audit",
+      "verifiedAt": "2026-12-27T00:00:00.000Z"
     },
     {
       "id": "nsap-igndps",
@@ -599,8 +664,17 @@
         "te": "గ్రామీణాభివృద్ధి మంత్రిత్వ శాఖ, భారత ప్రభుత్వం",
         "hi": "ग्रामीण विकास मंत्रालय, भारत सरकार"
       },
-      "targetTags": ["disability", "divyang", "pension", "bpl"],
-      "priorityQuestionOrder": ["disabilityPercentage", "age", "isBplOrWhiteRationCard"],
+      "targetTags": [
+        "disability",
+        "divyang",
+        "pension",
+        "bpl"
+      ],
+      "priorityQuestionOrder": [
+        "disabilityPercentage",
+        "age",
+        "isBplOrWhiteRationCard"
+      ],
       "requiredDocuments": [
         {
           "name": {
@@ -611,11 +685,19 @@
           "mandatory": true
         },
         {
-          "name": { "en": "Aadhaar Card & Age Proof", "te": "ఆధార్ కార్డు మరియు వయస్సు రుజువు", "hi": "आधार कार्ड और आयु प्रमाण" },
+          "name": {
+            "en": "Aadhaar Card & Age Proof",
+            "te": "ఆధార్ కార్డు మరియు వయస్సు రుజువు",
+            "hi": "आधार कार्ड और आयु प्रमाण"
+          },
           "mandatory": true
         },
         {
-          "name": { "en": "BPL / White Ration Card & Bank Passbook", "te": "BPL కార్డు మరియు బ్యాంకు పాస్‌బుక్", "hi": "BPL कार्ड और बैंक पासबुक" },
+          "name": {
+            "en": "BPL / White Ration Card & Bank Passbook",
+            "te": "BPL కార్డు మరియు బ్యాంకు పాస్‌బుక్",
+            "hi": "BPL कार्ड और बैंक पासबुक"
+          },
           "mandatory": true
         }
       ],
@@ -655,7 +737,11 @@
             "field": "disabilityPercentage",
             "op": "gte",
             "value": 80,
-            "label": { "en": "Certified severe disability of 80% or more", "te": "80% లేదా అంతకంటే ఎక్కువ వైకల్యం", "hi": "80% या उससे अधिक गंभीर विकलांगता" },
+            "label": {
+              "en": "Certified severe disability of 80% or more",
+              "te": "80% లేదా అంతకంటే ఎక్కువ వైకల్యం",
+              "hi": "80% या उससे अधिक गंभीर विकलांगता"
+            },
             "failReason": {
               "en": "Central IGNDPS requires at least 80% severe disability (recorded: {actualValue}%).",
               "te": "కేంద్ర IGNDPS కోసం కనీసం 80% వైకల్యం ఉండాలి (మీరు తెలిపినది: {actualValue}%).",
@@ -672,8 +758,15 @@
             "id": "igndps_age",
             "field": "age",
             "op": "between",
-            "value": [18, 79],
-            "label": { "en": "Age between 18 and 79 years", "te": "వయస్సు 18 నుండి 79 సంవత్సరాలు", "hi": "आयु 18 से 79 वर्ष" },
+            "value": [
+              18,
+              79
+            ],
+            "label": {
+              "en": "Age between 18 and 79 years",
+              "te": "వయస్సు 18 నుండి 79 సంవత్సరాలు",
+              "hi": "आयु 18 से 79 वर्ष"
+            },
             "failReason": {
               "en": "Central IGNDPS covers ages 18 to 79 (recorded: {actualValue}).",
               "te": "కేంద్ర IGNDPS 18 నుండి 79 ఏళ్ళ వారికి వర్తిస్తుంది (మీ వయస్సు: {actualValue}).",
@@ -691,7 +784,11 @@
             "field": "isBplOrWhiteRationCard",
             "op": "eq",
             "value": true,
-            "label": { "en": "BPL household", "te": "BPL కుటుంబం", "hi": "BPL परिवार" },
+            "label": {
+              "en": "BPL household",
+              "te": "BPL కుటుంబం",
+              "hi": "BPL परिवार"
+            },
             "failReason": {
               "en": "IGNDPS requires BPL household status.",
               "te": "IGNDPS పొందడానికి BPL కార్డు తప్పనిసరి.",
@@ -704,7 +801,10 @@
             }
           }
         ]
-      }
+      },
+      "verificationStatus": "verified",
+      "verifiedBy": "Batch-16 Official Portal Audit",
+      "verifiedAt": "2026-12-27T00:00:00.000Z"
     },
     {
       "id": "ab-pmjay-vay-vandana",
@@ -737,15 +837,32 @@
         "te": "నేషనల్ హెల్త్ అథారిటీ (NHA), కేంద్ర ఆరోగ్య మంత్రిత్వ శాఖ",
         "hi": "राष्ट्रीय स्वास्थ्य प्राधिकरण (NHA), स्वास्थ्य एवं परिवार कल्याण मंत्रालय"
       },
-      "targetTags": ["senior", "health", "hospital", "insurance", "70_plus"],
-      "priorityQuestionOrder": ["age", "coveredByPublicHealthScheme"],
+      "targetTags": [
+        "senior",
+        "health",
+        "hospital",
+        "insurance",
+        "70_plus"
+      ],
+      "priorityQuestionOrder": [
+        "age",
+        "coveredByPublicHealthScheme"
+      ],
       "requiredDocuments": [
         {
-          "name": { "en": "Aadhaar Card (for age 70+ verification & e-KYC)", "te": "ఆధార్ కార్డు (70+ వయస్సు మరియు e-KYC కోసం)", "hi": "आधार कार्ड (70+ आयु सत्यापन व ई-केवाईसी के लिए)" },
+          "name": {
+            "en": "Aadhaar Card (for age 70+ verification & e-KYC)",
+            "te": "ఆధార్ కార్డు (70+ వయస్సు మరియు e-KYC కోసం)",
+            "hi": "आधार कार्ड (70+ आयु सत्यापन व ई-केवाईसी के लिए)"
+          },
           "mandatory": true
         },
         {
-          "name": { "en": "Aadhaar-linked Mobile Number for OTP", "te": "OTP కోసం ఆధార్ లింక్ చేసిన మొబైల్ నంబర్", "hi": "ओटीपी के लिए आधार से जुड़ा मोबाइल नंबर" },
+          "name": {
+            "en": "Aadhaar-linked Mobile Number for OTP",
+            "te": "OTP కోసం ఆధార్ లింక్ చేసిన మొబైల్ నంబర్",
+            "hi": "ओटीपी के लिए आधार से जुड़ा मोबाइल नंबर"
+          },
           "mandatory": true
         }
       ],
@@ -788,7 +905,11 @@
             "field": "age",
             "op": "gte",
             "value": 70,
-            "label": { "en": "Age 70 years or older per Aadhaar", "te": "ఆధార్ ప్రకారం వయస్సు 70 ఏళ్ళు లేదా అంతకంటే ఎక్కువ", "hi": "आधार के अनुसार आयु 70 वर्ष या उससे अधिक" },
+            "label": {
+              "en": "Age 70 years or older per Aadhaar",
+              "te": "ఆధార్ ప్రకారం వయస్సు 70 ఏళ్ళు లేదా అంతకంటే ఎక్కువ",
+              "hi": "आधार के अनुसार आयु 70 वर्ष या उससे अधिक"
+            },
             "failReason": {
               "en": "Ayushman Vay Vandana universal coverage begins at age 70 (your age: {actualValue} years).",
               "te": "ఆయుష్మాన్ వయ వందన సార్వత్రిక కవరేజీ 70 సంవత్సరాల నుండి ప్రారంభమవుతుంది (మీ వయస్సు: {actualValue}).",
@@ -823,7 +944,10 @@
             }
           }
         ]
-      }
+      },
+      "verificationStatus": "verified",
+      "verifiedBy": "Batch-16 Official Portal Audit",
+      "verifiedAt": "2026-12-27T00:00:00.000Z"
     },
     {
       "id": "pmuy-2",
@@ -856,12 +980,45 @@
         "te": "పెట్రోలియం మరియు సహజ వాయువు మంత్రిత్వ శాఖ, భారత ప్రభుత్వం",
         "hi": "पेट्रोलियम एवं प्राकृतिक गैस मंत्रालय, भारत सरकार"
       },
-      "targetTags": ["women", "lpg", "gas", "cooking", "bpl"],
-      "priorityQuestionOrder": ["gender", "age", "hasExistingLpgConnection", "isBplOrWhiteRationCard", "socialCategory"],
+      "targetTags": [
+        "women",
+        "lpg",
+        "gas",
+        "cooking",
+        "bpl"
+      ],
+      "priorityQuestionOrder": [
+        "gender",
+        "age",
+        "hasExistingLpgConnection",
+        "isBplOrWhiteRationCard",
+        "socialCategory"
+      ],
       "requiredDocuments": [
-        { "name": { "en": "e-KYC Form & Aadhaar Card of Applicant Woman", "te": "దరఖాస్తుదారు మహిళ ఆధార్ కార్డు & e-KYC", "hi": "आवेदक महिला का आधार कार्ड व ई-केवाईसी" }, "mandatory": true },
-        { "name": { "en": "Ration Card / Family Composition Document (or Migrant Self-Declaration)", "te": "రేషన్ కార్డు / కుటుంబ సభ్యుల ధృవీకరణ", "hi": "राशन कार्ड / परिवार विवरण प्रमाण (प्रवासियों के लिए स्व-घोषणा)" }, "mandatory": true },
-        { "name": { "en": "Bank Account Passbook (Name, Account No, IFSC)", "te": "బ్యాంకు ఖాతా పాస్‌బుక్", "hi": "बैंक खाता पासबुक (आईएफएससी सहित)" }, "mandatory": true }
+        {
+          "name": {
+            "en": "e-KYC Form & Aadhaar Card of Applicant Woman",
+            "te": "దరఖాస్తుదారు మహిళ ఆధార్ కార్డు & e-KYC",
+            "hi": "आवेदक महिला का आधार कार्ड व ई-केवाईसी"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Ration Card / Family Composition Document (or Migrant Self-Declaration)",
+            "te": "రేషన్ కార్డు / కుటుంబ సభ్యుల ధృవీకరణ",
+            "hi": "राशन कार्ड / परिवार विवरण प्रमाण (प्रवासियों के लिए स्व-घोषणा)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Bank Account Passbook (Name, Account No, IFSC)",
+            "te": "బ్యాంకు ఖాతా పాస్‌బుక్",
+            "hi": "बैंक खाता पासबुक (आईएफएससी सहित)"
+          },
+          "mandatory": true
+        }
       ],
       "applicationSteps": {
         "en": [
@@ -899,7 +1056,11 @@
             "field": "gender",
             "op": "eq",
             "value": "female",
-            "label": { "en": "Applicant must be an adult woman", "te": "దరఖాస్తుదారు వయోజన మహిళ అయి ఉండాలి", "hi": "आवेदक वयस्क महिला होनी चाहिए" },
+            "label": {
+              "en": "Applicant must be an adult woman",
+              "te": "దరఖాస్తుదారు వయోజన మహిళ అయి ఉండాలి",
+              "hi": "आवेदक वयस्क महिला होनी चाहिए"
+            },
             "failReason": {
               "en": "PMUY 2.0 connections are issued strictly in the name of an adult woman of the household.",
               "te": "PMUY 2.0 గ్యాస్ కనెక్షన్ కుటుంబంలోని వయోజన మహిళ పేరుతో మాత్రమే మంజూరు చేయబడుతుంది.",
@@ -917,7 +1078,11 @@
             "field": "age",
             "op": "gte",
             "value": 18,
-            "label": { "en": "Age 18 years or above", "te": "వయస్సు 18 ఏళ్ళు లేదా అంతకంటే ఎక్కువ", "hi": "आयु 18 वर्ष या उससे अधिक" },
+            "label": {
+              "en": "Age 18 years or above",
+              "te": "వయస్సు 18 ఏళ్ళు లేదా అంతకంటే ఎక్కువ",
+              "hi": "आयु 18 वर्ष या उससे अधिक"
+            },
             "failReason": {
               "en": "Applicant must be at least 18 years old (current age: {actualValue}).",
               "te": "దరఖాస్తుదారు వయస్సు కనీసం 18 ఏళ్ళు ఉండాలి (మీ వయస్సు: {actualValue}).",
@@ -935,7 +1100,11 @@
             "field": "hasExistingLpgConnection",
             "op": "eq",
             "value": false,
-            "label": { "en": "No existing LPG connection in the household", "te": "ఇంట్లో ఇప్పటికే LPG కనెక్షన్ ఉండకూడదు", "hi": "परिवार में पहले से कोई LPG कनेक्शन न हो" },
+            "label": {
+              "en": "No existing LPG connection in the household",
+              "te": "ఇంట్లో ఇప్పటికే LPG కనెక్షన్ ఉండకూడదు",
+              "hi": "परिवार में पहले से कोई LPG कनेक्शन न हो"
+            },
             "failReason": {
               "en": "Households that already possess an LPG connection from any OMC are not eligible for a second new PMUY connection.",
               "te": "ఇప్పటికే గ్యాస్ కనెక్షన్ ఉన్న కుటుంబాలు కొత్త ఉజ్వల కనెక్షన్‌కు అర్హులు కారు.",
@@ -950,7 +1119,11 @@
           {
             "type": "any",
             "id": "pmuy_vulnerable",
-            "label": { "en": "Belongs to BPL / Rice Card / SC / ST / vulnerable household", "te": "BPL / తెల్ల రేషన్ కార్డు / SC / ST కుటుంబం", "hi": "BPL / सफेद राशन कार्ड / SC / ST / वंचित परिवार" },
+            "label": {
+              "en": "Belongs to BPL / Rice Card / SC / ST / vulnerable household",
+              "te": "BPL / తెల్ల రేషన్ కార్డు / SC / ST కుటుంబం",
+              "hi": "BPL / सफेद राशन कार्ड / SC / ST / वंचित परिवार"
+            },
             "failReason": {
               "en": "PMUY 2.0 requires BPL/AAY/White Ration Card, SC/ST status, PMAY-G, or 14-point deprivation eligibility.",
               "te": "PMUY 2.0 కోసం BPL/తెల్ల రేషన్ కార్డు లేదా SC/ST అర్హత వర్గానికి చెంది ఉండాలి.",
@@ -968,24 +1141,54 @@
                 "field": "isBplOrWhiteRationCard",
                 "op": "eq",
                 "value": true,
-                "label": { "en": "BPL / AAY / White Ration Card", "te": "BPL / తెల్ల రేషన్ కార్డు", "hi": "BPL / सफेद राशन कार्ड" },
-                "failReason": { "en": "No BPL/Ration card.", "te": "BPL కార్డు లేదు.", "hi": "BPL कार्ड नहीं।" },
-                "remediation": { "en": "Submit BPL or Ration Card.", "te": "BPL కార్డు సమర్పించండి.", "hi": "BPL कार्ड जमा करें।" }
+                "label": {
+                  "en": "BPL / AAY / White Ration Card",
+                  "te": "BPL / తెల్ల రేషన్ కార్డు",
+                  "hi": "BPL / सफेद राशन कार्ड"
+                },
+                "failReason": {
+                  "en": "No BPL/Ration card.",
+                  "te": "BPL కార్డు లేదు.",
+                  "hi": "BPL कार्ड नहीं।"
+                },
+                "remediation": {
+                  "en": "Submit BPL or Ration Card.",
+                  "te": "BPL కార్డు సమర్పించండి.",
+                  "hi": "BPL कार्ड जमा करें।"
+                }
               },
               {
                 "type": "condition",
                 "id": "pmuy_scst",
                 "field": "socialCategory",
                 "op": "in",
-                "value": ["sc", "st"],
-                "label": { "en": "SC or ST household", "te": "SC లేదా ST కుటుంబం", "hi": "SC या ST परिवार" },
-                "failReason": { "en": "Not SC/ST.", "te": "SC/ST కాదు.", "hi": "SC/ST नहीं।" },
-                "remediation": { "en": "SC/ST households qualify directly.", "te": "SC/ST కుటుంబాలు అర్హులు.", "hi": "SC/ST परिवार पात्र हैं।" }
+                "value": [
+                  "sc",
+                  "st"
+                ],
+                "label": {
+                  "en": "SC or ST household",
+                  "te": "SC లేదా ST కుటుంబం",
+                  "hi": "SC या ST परिवार"
+                },
+                "failReason": {
+                  "en": "Not SC/ST.",
+                  "te": "SC/ST కాదు.",
+                  "hi": "SC/ST नहीं।"
+                },
+                "remediation": {
+                  "en": "SC/ST households qualify directly.",
+                  "te": "SC/ST కుటుంబాలు అర్హులు.",
+                  "hi": "SC/ST परिवार पात्र हैं।"
+                }
               }
             ]
           }
         ]
-      }
+      },
+      "verificationStatus": "verified",
+      "verifiedBy": "Batch-16 Official Portal Audit",
+      "verifiedAt": "2026-12-27T00:00:00.000Z"
     },
     {
       "id": "pmay-urban-2",
@@ -1018,13 +1221,50 @@
         "te": "గృహ మరియు పట్టణ వ్యవహారాల మంత్రిత్వ శాఖ, భారత ప్రభుత్వం",
         "hi": "आवास एवं शहरी कार्य मंत्रालय, भारत सरकार"
       },
-      "targetTags": ["housing", "house", "urban", "home_loan"],
-      "priorityQuestionOrder": ["residenceArea", "hasPuccaHouse", "annualHouseholdIncome"],
+      "targetTags": [
+        "housing",
+        "house",
+        "urban",
+        "home_loan"
+      ],
+      "priorityQuestionOrder": [
+        "residenceArea",
+        "hasPuccaHouse",
+        "annualHouseholdIncome"
+      ],
       "requiredDocuments": [
-        { "name": { "en": "Aadhaar Cards of all family members", "te": "కుటుంబ సభ్యులందరి ఆధార్ కార్డులు", "hi": "सभी परिवार सदस्यों के आधार कार्ड" }, "mandatory": true },
-        { "name": { "en": "Income Certificate / Salary Slips / ITR", "te": "ఆదాయ ధృవీకరణ పత్రం", "hi": "आय प्रमाणपत्र / वेतन पर्ची / आईटीआर" }, "mandatory": true },
-        { "name": { "en": "Self-Affidavit declaring no pucca house anywhere in India", "te": "దేశంలో ఎక్కడా పక్కా ఇల్లు లేదని అఫిడవిట్", "hi": "भारत में कहीं भी पक्का मकान न होने का शपथ पत्र" }, "mandatory": true },
-        { "name": { "en": "Land ownership documents (for BLC vertical)", "te": "స్థల యాజమాన్య పత్రాలు (BLC కింద ఇంటి నిర్మాణానికి)", "hi": "भूमि स्वामित्व दस्तावेज (BLC के तहत निर्माण हेतु)" }, "mandatory": false }
+        {
+          "name": {
+            "en": "Aadhaar Cards of all family members",
+            "te": "కుటుంబ సభ్యులందరి ఆధార్ కార్డులు",
+            "hi": "सभी परिवार सदस्यों के आधार कार्ड"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Income Certificate / Salary Slips / ITR",
+            "te": "ఆదాయ ధృవీకరణ పత్రం",
+            "hi": "आय प्रमाणपत्र / वेतन पर्ची / आईटीआर"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Self-Affidavit declaring no pucca house anywhere in India",
+            "te": "దేశంలో ఎక్కడా పక్కా ఇల్లు లేదని అఫిడవిట్",
+            "hi": "भारत में कहीं भी पक्का मकान न होने का शपथ पत्र"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Land ownership documents (for BLC vertical)",
+            "te": "స్థల యాజమాన్య పత్రాలు (BLC కింద ఇంటి నిర్మాణానికి)",
+            "hi": "भूमि स्वामित्व दस्तावेज (BLC के तहत निर्माण हेतु)"
+          },
+          "mandatory": false
+        }
       ],
       "applicationSteps": {
         "en": [
@@ -1062,7 +1302,11 @@
             "field": "residenceArea",
             "op": "eq",
             "value": "urban",
-            "label": { "en": "Urban residence area", "te": "పట్టణ ప్రాంత నివాసి", "hi": "शहरी क्षेत्र निवासी" },
+            "label": {
+              "en": "Urban residence area",
+              "te": "పట్టణ ప్రాంత నివాసి",
+              "hi": "शहरी क्षेत्र निवासी"
+            },
             "failReason": {
               "en": "PMAY-U 2.0 applies to statutory towns and urban local body areas (your area: {actualValue}).",
               "te": "PMAY-U 2.0 పట్టణ/మున్సిపల్ ప్రాంతాలకు వర్తిస్తుంది (మీ ప్రాంతం: {actualValue}).",
@@ -1080,7 +1324,11 @@
             "field": "hasPuccaHouse",
             "op": "eq",
             "value": false,
-            "label": { "en": "Family does not own a pucca house in India", "te": "దేశంలో ఎక్కడా పక్కా ఇల్లు ఉండకూడదు", "hi": "भारत में परिवार के पास कोई पक्का मकान नहीं होना चाहिए" },
+            "label": {
+              "en": "Family does not own a pucca house in India",
+              "te": "దేశంలో ఎక్కడా పక్కా ఇల్లు ఉండకూడదు",
+              "hi": "भारत में परिवार के पास कोई पक्का मकान नहीं होना चाहिए"
+            },
             "failReason": {
               "en": "Families already owning a pucca house in India are excluded from PMAY-U 2.0.",
               "te": "ఇప్పటికే పక్కా ఇల్లు ఉన్న కుటుంబాలు PMAY-U 2.0 కింద అనర్హులు.",
@@ -1098,7 +1346,11 @@
             "field": "annualHouseholdIncome",
             "op": "lte",
             "value": 900000,
-            "label": { "en": "Annual household income up to Rs 9,00,000 (EWS/LIG/MIG)", "te": "వార్షిక కుటుంబ ఆదాయం రూ. 9,00,000 లోపు", "hi": "वार्षिक पारिवारिक आय 9,00,000 रुपये तक" },
+            "label": {
+              "en": "Annual household income up to Rs 9,00,000 (EWS/LIG/MIG)",
+              "te": "వార్షిక కుటుంబ ఆదాయం రూ. 9,00,000 లోపు",
+              "hi": "वार्षिक पारिवारिक आय 9,00,000 रुपये तक"
+            },
             "failReason": {
               "en": "Annual income of Rs {actualValue} exceeds the Rs 9,00,000 MIG cap for PMAY-U 2.0.",
               "te": "మీ వార్షిక ఆదాయం రూ. {actualValue} PMAY-U 2.0 గరిష్ట పరిమితి రూ. 9,00,000 మించింది.",
@@ -1111,7 +1363,10 @@
             }
           }
         ]
-      }
+      },
+      "verificationStatus": "verified",
+      "verifiedBy": "Batch-16 Official Portal Audit",
+      "verifiedAt": "2026-12-27T00:00:00.000Z"
     },
     {
       "id": "pm-usp-csss",
@@ -1144,13 +1399,54 @@
         "te": "ఉన్నత విద్యా శాఖ, కేంద్ర విద్యా మంత్రిత్వ శాఖ",
         "hi": "उच्च शिक्षा विभाग, शिक्षा मंत्रालय, भारत सरकार"
       },
-      "targetTags": ["student", "scholarship", "college", "merit", "ug", "pg"],
-      "priorityQuestionOrder": ["occupation", "studentCourseLevel", "isRegularCollegeMode", "class12Above80Percentile", "annualHouseholdIncome"],
+      "targetTags": [
+        "student",
+        "scholarship",
+        "college",
+        "merit",
+        "ug",
+        "pg"
+      ],
+      "priorityQuestionOrder": [
+        "occupation",
+        "studentCourseLevel",
+        "isRegularCollegeMode",
+        "class12Above80Percentile",
+        "annualHouseholdIncome"
+      ],
       "requiredDocuments": [
-        { "name": { "en": "NSP One-Time Registration (OTR) & Aadhaar Card", "te": "NSP OTR నంబర్ & ఆధార్ కార్డు", "hi": "NSP वन-टाइम रजिस्ट्रेशन (OTR) व आधार कार्ड" }, "mandatory": true },
-        { "name": { "en": "Class 12 Board Marks Sheet (confirming >= 80th percentile)", "te": "12వ తరగతి మార్కుల జాబితా", "hi": "कक्षा 12 की अंकतालिका" }, "mandatory": true },
-        { "name": { "en": "Income Certificate (issued by Tehsildar/Competent Authority)", "te": "ఆదాయ ధృవీకరణ పత్రం", "hi": "आय प्रमाणपत्र" }, "mandatory": true },
-        { "name": { "en": "Bonafide / College Enrollment & Fee Receipt (with AISHE Code)", "te": "కాలేజీ బోనఫైడ్ & ఫీజు రసీదు", "hi": "कॉलेज बोनाफाइड व शुल्क रसीद (AISHE कोड सहित)" }, "mandatory": true }
+        {
+          "name": {
+            "en": "NSP One-Time Registration (OTR) & Aadhaar Card",
+            "te": "NSP OTR నంబర్ & ఆధార్ కార్డు",
+            "hi": "NSP वन-टाइम रजिस्ट्रेशन (OTR) व आधार कार्ड"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Class 12 Board Marks Sheet (confirming >= 80th percentile)",
+            "te": "12వ తరగతి మార్కుల జాబితా",
+            "hi": "कक्षा 12 की अंकतालिका"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Income Certificate (issued by Tehsildar/Competent Authority)",
+            "te": "ఆదాయ ధృవీకరణ పత్రం",
+            "hi": "आय प्रमाणपत्र"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Bonafide / College Enrollment & Fee Receipt (with AISHE Code)",
+            "te": "కాలేజీ బోనఫైడ్ & ఫీజు రసీదు",
+            "hi": "कॉलेज बोनाफाइड व शुल्क रसीद (AISHE कोड सहित)"
+          },
+          "mandatory": true
+        }
       ],
       "applicationSteps": {
         "en": [
@@ -1188,17 +1484,36 @@
             "field": "occupation",
             "op": "eq",
             "value": "student",
-            "label": { "en": "Applicant is a student", "te": "దరఖాస్తుదారు విద్యార్థి అయి ఉండాలి", "hi": "आवेदक छात्र होना चाहिए" },
-            "failReason": { "en": "CSSS is open only to enrolled college students.", "te": "CSSS కేవలం కళాశాల విద్యార్థులకు మాత్రమే వర్తిస్తుంది.", "hi": "CSSS केवल नामांकित कॉलेज छात्रों के लिए है।" },
-            "remediation": { "en": "Must be enrolled as a full-time student.", "te": "రెగ్యులర్ విద్యార్థిగా ప్రవేశం పొంది ఉండాలి.", "hi": "नियमित छात्र के रूप में नामांकित होना आवश्यक है।" }
+            "label": {
+              "en": "Applicant is a student",
+              "te": "దరఖాస్తుదారు విద్యార్థి అయి ఉండాలి",
+              "hi": "आवेदक छात्र होना चाहिए"
+            },
+            "failReason": {
+              "en": "CSSS is open only to enrolled college students.",
+              "te": "CSSS కేవలం కళాశాల విద్యార్థులకు మాత్రమే వర్తిస్తుంది.",
+              "hi": "CSSS केवल नामांकित कॉलेज छात्रों के लिए है।"
+            },
+            "remediation": {
+              "en": "Must be enrolled as a full-time student.",
+              "te": "రెగ్యులర్ విద్యార్థిగా ప్రవేశం పొంది ఉండాలి.",
+              "hi": "नियमित छात्र के रूप में नामांकित होना आवश्यक है।"
+            }
           },
           {
             "type": "condition",
             "id": "csss_level",
             "field": "studentCourseLevel",
             "op": "in",
-            "value": ["ug_degree_prof", "pg_phd"],
-            "label": { "en": "Enrolled in UG Degree / Professional / PG course", "te": "డిగ్రీ / ఇంజనీరింగ్ / PG కోర్సులో ఉండాలి", "hi": "स्नातक / व्यावसायिक / स्नातकोत्तर पाठ्यक्रम में नामांकित" },
+            "value": [
+              "ug_degree_prof",
+              "pg_phd"
+            ],
+            "label": {
+              "en": "Enrolled in UG Degree / Professional / PG course",
+              "te": "డిగ్రీ / ఇంజనీరింగ్ / PG కోర్సులో ఉండాలి",
+              "hi": "स्नातक / व्यावसायिक / स्नातकोत्तर पाठ्यक्रम में नामांकित"
+            },
             "failReason": {
               "en": "CSSS covers undergraduate and postgraduate university courses (not diploma/school levels; yours: {actualValue}).",
               "te": "CSSS కేవలం UG డిగ్రీ మరియు PG కోర్సులకు మాత్రమే (డిప్లొమా/స్కూల్ కాదు).",
@@ -1216,7 +1531,11 @@
             "field": "isRegularCollegeMode",
             "op": "eq",
             "value": true,
-            "label": { "en": "Regular full-time mode (not correspondence/distance)", "te": "రెగ్యులర్ ఫుల్-టైమ్ చదువు", "hi": "नियमित पूर्णकालिक पाठ्यक्रम" },
+            "label": {
+              "en": "Regular full-time mode (not correspondence/distance)",
+              "te": "రెగ్యులర్ ఫుల్-టైమ్ చదువు",
+              "hi": "नियमित पूर्णकालिक पाठ्यक्रम"
+            },
             "failReason": {
               "en": "Distance/correspondence students are ineligible for CSSS.",
               "te": "దూర విద్య (డిస్టెన్స్) విద్యార్థులు CSSS కు అనర్హులు.",
@@ -1234,7 +1553,11 @@
             "field": "class12Above80Percentile",
             "op": "eq",
             "value": true,
-            "label": { "en": "Above 80th percentile in Class 12 board exam", "te": "12వ తరగతిలో 80వ పర్సంటైల్ పైన", "hi": "कक्षा 12 में 80वें पर्सेंटाइल से अधिक" },
+            "label": {
+              "en": "Above 80th percentile in Class 12 board exam",
+              "te": "12వ తరగతిలో 80వ పర్సంటైల్ పైన",
+              "hi": "कक्षा 12 में 80वें पर्सेंटाइल से अधिक"
+            },
             "failReason": {
               "en": "CSSS requires scoring above the 80th percentile in the relevant Class 12 board stream.",
               "te": "12వ తరగతి బోర్డు పరీక్షలో 80వ పర్సంటైల్ కంటే ఎక్కువ స్కోరు తప్పనిసరి.",
@@ -1252,7 +1575,11 @@
             "field": "annualHouseholdIncome",
             "op": "lte",
             "value": 450000,
-            "label": { "en": "Parental/family annual income <= Rs 4,50,000", "te": "వార్షిక కుటుంబ ఆదాయం రూ. 4,50,000 లోపు", "hi": "वार्षिक पारिवारिक आय <= 4,50,000 रुपये" },
+            "label": {
+              "en": "Parental/family annual income <= Rs 4,50,000",
+              "te": "వార్షిక కుటుంబ ఆదాయం రూ. 4,50,000 లోపు",
+              "hi": "वार्षिक पारिवारिक आय <= 4,50,000 रुपये"
+            },
             "failReason": {
               "en": "Family income of Rs {actualValue} exceeds the Rs 4,50,000 annual limit for CSSS.",
               "te": "మీ కుటుంబ ఆదాయం రూ. {actualValue} CSSS పరిమితి రూ. 4,50,000 కంటే ఎక్కువ.",
@@ -1265,7 +1592,10 @@
             }
           }
         ]
-      }
+      },
+      "verificationStatus": "verified",
+      "verifiedBy": "Batch-16 Official Portal Audit",
+      "verifiedAt": "2026-12-27T00:00:00.000Z"
     },
     {
       "id": "nsp-post-matric",
@@ -1298,13 +1628,53 @@
         "te": "సామాజిక న్యాయ మరియు గిరిజన వ్యవహారాల మంత్రిత్వ శాఖ",
         "hi": "सामाजिक न्याय एवं अधिकारिता / जनजातीय कार्य मंत्रालय"
       },
-      "targetTags": ["student", "scholarship", "sc", "st", "obc", "post_matric"],
-      "priorityQuestionOrder": ["occupation", "studentCourseLevel", "socialCategory", "annualHouseholdIncome"],
+      "targetTags": [
+        "student",
+        "scholarship",
+        "sc",
+        "st",
+        "obc",
+        "post_matric"
+      ],
+      "priorityQuestionOrder": [
+        "occupation",
+        "studentCourseLevel",
+        "socialCategory",
+        "annualHouseholdIncome"
+      ],
       "requiredDocuments": [
-        { "name": { "en": "Caste Certificate (SC / ST / OBC)", "te": "కుల ధృవీకరణ పత్రం", "hi": "जाति प्रमाणपत्र" }, "mandatory": true },
-        { "name": { "en": "Income Certificate (<= Rs 2.50 Lakh)", "te": "ఆదాయ ధృవీకరణ పత్రం (రూ. 2.50 లక్షల లోపు)", "hi": "आय प्रमाणपत्र (<= 2.50 लाख रुपये)" }, "mandatory": true },
-        { "name": { "en": "Aadhaar Card & Aadhaar-seeded Bank Passbook", "te": "ఆధార్ కార్డు & బ్యాంకు పాస్‌బుక్", "hi": "आधार कार्ड और बैंक पासबुक" }, "mandatory": true },
-        { "name": { "en": "Previous Year Mark Sheet & Admission Fee Receipt", "te": "గత సంవత్సరం మార్కుల జాబితా & ఫీజు రసీదు", "hi": "पिछली परीक्षा की अंकतालिका व शुल्क रसीद" }, "mandatory": true }
+        {
+          "name": {
+            "en": "Caste Certificate (SC / ST / OBC)",
+            "te": "కుల ధృవీకరణ పత్రం",
+            "hi": "जाति प्रमाणपत्र"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Income Certificate (<= Rs 2.50 Lakh)",
+            "te": "ఆదాయ ధృవీకరణ పత్రం (రూ. 2.50 లక్షల లోపు)",
+            "hi": "आय प्रमाणपत्र (<= 2.50 लाख रुपये)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Aadhaar Card & Aadhaar-seeded Bank Passbook",
+            "te": "ఆధార్ కార్డు & బ్యాంకు పాస్‌బుక్",
+            "hi": "आधार कार्ड और बैंक पासबुक"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Previous Year Mark Sheet & Admission Fee Receipt",
+            "te": "గత సంవత్సరం మార్కుల జాబితా & ఫీజు రసీదు",
+            "hi": "पिछली परीक्षा की अंकतालिका व शुल्क रसीद"
+          },
+          "mandatory": true
+        }
       ],
       "applicationSteps": {
         "en": [
@@ -1342,17 +1712,39 @@
             "field": "occupation",
             "op": "eq",
             "value": "student",
-            "label": { "en": "Applicant is a student", "te": "దరఖాస్తుదారు విద్యార్థి", "hi": "आवेदक छात्र हो" },
-            "failReason": { "en": "Post-Matric Scholarship applies only to enrolled students.", "te": "పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్ విద్యార్థులకు మాత్రమే.", "hi": "पोस्ट-मैट्रिक छात्रवृत्ति केवल छात्रों के लिए है।" },
-            "remediation": { "en": "Must be enrolled in Class 11 or higher education.", "te": "11వ తరగతి లేదా ఆ పై చదువుల్లో ప్రవేశం ఉండాలి.", "hi": "कक्षा 11 या उच्च शिक्षा में नामांकन आवश्यक है।" }
+            "label": {
+              "en": "Applicant is a student",
+              "te": "దరఖాస్తుదారు విద్యార్థి",
+              "hi": "आवेदक छात्र हो"
+            },
+            "failReason": {
+              "en": "Post-Matric Scholarship applies only to enrolled students.",
+              "te": "పోస్ట్-మెట్రిక్ స్కాలర్‌షిప్ విద్యార్థులకు మాత్రమే.",
+              "hi": "पोस्ट-मैट्रिक छात्रवृत्ति केवल छात्रों के लिए है।"
+            },
+            "remediation": {
+              "en": "Must be enrolled in Class 11 or higher education.",
+              "te": "11వ తరగతి లేదా ఆ పై చదువుల్లో ప్రవేశం ఉండాలి.",
+              "hi": "कक्षा 11 या उच्च शिक्षा में नामांकन आवश्यक है।"
+            }
           },
           {
             "type": "condition",
             "id": "pms_level",
             "field": "studentCourseLevel",
             "op": "in",
-            "value": ["class_11_12_inter", "iti", "polytechnic", "ug_degree_prof", "pg_phd"],
-            "label": { "en": "Post-matric course (Class 11 to PhD)", "te": "పోస్ట్-మెట్రిక్ కోర్సు (11వ తరగతి నుండి PhD వరకు)", "hi": "पोस्ट-मैट्रिक पाठ्यक्रम (कक्षा 11 से पीएचडी)" },
+            "value": [
+              "class_11_12_inter",
+              "iti",
+              "polytechnic",
+              "ug_degree_prof",
+              "pg_phd"
+            ],
+            "label": {
+              "en": "Post-matric course (Class 11 to PhD)",
+              "te": "పోస్ట్-మెట్రిక్ కోర్సు (11వ తరగతి నుండి PhD వరకు)",
+              "hi": "पोस्ट-मैट्रिक पाठ्यक्रम (कक्षा 11 से पीएचडी)"
+            },
             "failReason": {
               "en": "Selected education level ({actualValue}) is not a post-matric course.",
               "te": "మీ ప్రస్తుత విద్యా స్థాయి ({actualValue}) పోస్ట్-మెట్రిక్ పరిధిలో లేదు.",
@@ -1369,8 +1761,16 @@
             "id": "pms_category",
             "field": "socialCategory",
             "op": "in",
-            "value": ["sc", "st", "obc"],
-            "label": { "en": "Belongs to SC, ST, or OBC/BC category", "te": "SC, ST, లేదా OBC/BC వర్గానికి చెందినవారు", "hi": "SC, ST, या OBC श्रेणी से संबंधित" },
+            "value": [
+              "sc",
+              "st",
+              "obc"
+            ],
+            "label": {
+              "en": "Belongs to SC, ST, or OBC/BC category",
+              "te": "SC, ST, లేదా OBC/BC వర్గానికి చెందినవారు",
+              "hi": "SC, ST, या OBC श्रेणी से संबंधित"
+            },
             "failReason": {
               "en": "This central scheme specifically targets SC, ST, and OBC students (your category: {actualValue}).",
               "te": "ఈ కేంద్ర పథకం SC, ST, OBC విద్యార్థులకు మాత్రమే వర్తిస్తుంది (మీ వర్గం: {actualValue}).",
@@ -1388,7 +1788,11 @@
             "field": "annualHouseholdIncome",
             "op": "lte",
             "value": 250000,
-            "label": { "en": "Annual family income <= Rs 2,50,000", "te": "వార్షిక కుటుంబ ఆదాయం రూ. 2,50,000 లోపు", "hi": "वार्षिक पारिवारिक आय <= 2,50,000 रुपये" },
+            "label": {
+              "en": "Annual family income <= Rs 2,50,000",
+              "te": "వార్షిక కుటుంబ ఆదాయం రూ. 2,50,000 లోపు",
+              "hi": "वार्षिक पारिवारिक आय <= 2,50,000 रुपये"
+            },
             "failReason": {
               "en": "Annual income Rs {actualValue} exceeds the Rs 2,50,000 threshold.",
               "te": "వార్షిక ఆదాయం రూ. {actualValue} గరిష్ట పరిమితి రూ. 2,50,000 కంటే ఎక్కువగా ఉంది.",
@@ -1401,7 +1805,10 @@
             }
           }
         ]
-      }
+      },
+      "verificationStatus": "verified",
+      "verifiedBy": "Batch-16 Official Portal Audit",
+      "verifiedAt": "2026-12-27T00:00:00.000Z"
     },
     {
       "id": "pm-vishwakarma",
@@ -1434,12 +1841,46 @@
         "te": "సూక్ష్మ, చిన్న మరియు మధ్య తరహా పరిశ్రమల మంత్రిత్వ శాఖ (MSME)",
         "hi": "सूक्ष्म, लघु एवं मध्यम उद्यम मंत्रालय (MSME), भारत सरकार"
       },
-      "targetTags": ["artisan", "carpenter", "tailor", "potter", "blacksmith", "loan", "skill"],
-      "priorityQuestionOrder": ["occupation", "isRegisteredArtisanTrade", "age", "isGovtEmployeeOrPensionerInFamily"],
+      "targetTags": [
+        "artisan",
+        "carpenter",
+        "tailor",
+        "potter",
+        "blacksmith",
+        "loan",
+        "skill"
+      ],
+      "priorityQuestionOrder": [
+        "occupation",
+        "isRegisteredArtisanTrade",
+        "age",
+        "isGovtEmployeeOrPensionerInFamily"
+      ],
       "requiredDocuments": [
-        { "name": { "en": "Aadhaar Card & Aadhaar-linked Mobile Number", "te": "ఆధార్ కార్డు & మొబైల్ నంబర్", "hi": "आधार कार्ड व लिंक मोबाइल नंबर" }, "mandatory": true },
-        { "name": { "en": "Ration Card (or Aadhaar of all family members)", "te": "రేషన్ కార్డు", "hi": "राशन कार्ड (या परिवार के आधार कार्ड)" }, "mandatory": true },
-        { "name": { "en": "Savings Bank Account Passbook", "te": "బ్యాంకు ఖాతా పాస్‌బుక్", "hi": "बचत बैंक खाता पासबुक" }, "mandatory": true }
+        {
+          "name": {
+            "en": "Aadhaar Card & Aadhaar-linked Mobile Number",
+            "te": "ఆధార్ కార్డు & మొబైల్ నంబర్",
+            "hi": "आधार कार्ड व लिंक मोबाइल नंबर"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Ration Card (or Aadhaar of all family members)",
+            "te": "రేషన్ కార్డు",
+            "hi": "राशन कार्ड (या परिवार के आधार कार्ड)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Savings Bank Account Passbook",
+            "te": "బ్యాంకు ఖాతా పాస్‌బుక్",
+            "hi": "बचत बैंक खाता पासबुक"
+          },
+          "mandatory": true
+        }
       ],
       "applicationSteps": {
         "en": [
@@ -1477,14 +1918,30 @@
             "field": "age",
             "op": "gte",
             "value": 18,
-            "label": { "en": "Age 18 years or older", "te": "వయస్సు 18 ఏళ్ళు లేదా అంతకంటే ఎక్కువ", "hi": "आयु 18 वर्ष या अधिक" },
-            "failReason": { "en": "Applicant must be at least 18 years old (your age: {actualValue}).", "te": "దరఖాస్తుదారు వయస్సు కనీసం 18 ఏళ్ళు ఉండాలి.", "hi": "आवेदक की आयु कम से कम 18 वर्ष होनी चाहिए।" },
-            "remediation": { "en": "Apply once you reach 18 years of age.", "te": "18 ఏళ్ళు నిండిన తర్వాత దరఖాస్తు చేయండి.", "hi": "18 वर्ष पूर्ण होने पर आवेदन करें।" }
+            "label": {
+              "en": "Age 18 years or older",
+              "te": "వయస్సు 18 ఏళ్ళు లేదా అంతకంటే ఎక్కువ",
+              "hi": "आयु 18 वर्ष या अधिक"
+            },
+            "failReason": {
+              "en": "Applicant must be at least 18 years old (your age: {actualValue}).",
+              "te": "దరఖాస్తుదారు వయస్సు కనీసం 18 ఏళ్ళు ఉండాలి.",
+              "hi": "आवेदक की आयु कम से कम 18 वर्ष होनी चाहिए।"
+            },
+            "remediation": {
+              "en": "Apply once you reach 18 years of age.",
+              "te": "18 ఏళ్ళు నిండిన తర్వాత దరఖాస్తు చేయండి.",
+              "hi": "18 वर्ष पूर्ण होने पर आवेदन करें।"
+            }
           },
           {
             "type": "any",
             "id": "vishwakarma_trade",
-            "label": { "en": "Self-employed in one of 18 traditional hand-tool trades", "te": "18 సంప్రదాయ చేతివృత్తులలో స్వయం ఉపాధి", "hi": "18 पारंपरिक हस्तशिल्प व्यवसायों में से एक में स्वरोजगार" },
+            "label": {
+              "en": "Self-employed in one of 18 traditional hand-tool trades",
+              "te": "18 సంప్రదాయ చేతివృత్తులలో స్వయం ఉపాధి",
+              "hi": "18 पारंपरिक हस्तशिल्प व्यवसायों में से एक में स्वरोजगार"
+            },
             "failReason": {
               "en": "PM Vishwakarma covers only self-employed artisans engaged in the 18 designated traditional trades.",
               "te": "PM విశ్వకర్మ కేవలం 18 నిర్దేశిత సంప్రదాయ చేతివృత్తిదారులకు మాత్రమే వర్తిస్తుంది.",
@@ -1502,9 +1959,21 @@
                 "field": "occupation",
                 "op": "eq",
                 "value": "artisan",
-                "label": { "en": "Occupation is traditional artisan/craftsperson", "te": "సంప్రదాయ చేతివృత్తి", "hi": "पारंपरिक कारीगर व्यवसाय" },
-                "failReason": { "en": "Not artisan occupation.", "te": "చేతివృత్తి కాదు.", "hi": "कारीगर व्यवसाय नहीं।" },
-                "remediation": { "en": "Specify one of the 18 traditional trades.", "te": "18 చేతివృత్తులలో ఒకటి ఎంచుకోండి.", "hi": "18 पारंपरिक व्यवसायों में से चुनें।" }
+                "label": {
+                  "en": "Occupation is traditional artisan/craftsperson",
+                  "te": "సంప్రదాయ చేతివృత్తి",
+                  "hi": "पारंपरिक कारीगर व्यवसाय"
+                },
+                "failReason": {
+                  "en": "Not artisan occupation.",
+                  "te": "చేతివృత్తి కాదు.",
+                  "hi": "कारीगर व्यवसाय नहीं।"
+                },
+                "remediation": {
+                  "en": "Specify one of the 18 traditional trades.",
+                  "te": "18 చేతివృత్తులలో ఒకటి ఎంచుకోండి.",
+                  "hi": "18 पारंपरिक व्यवसायों में से चुनें।"
+                }
               },
               {
                 "type": "condition",
@@ -1512,9 +1981,21 @@
                 "field": "isRegisteredArtisanTrade",
                 "op": "eq",
                 "value": true,
-                "label": { "en": "Works in 18 designated trades", "te": "18 నిర్దేశిత వృత్తులలో పనిచేస్తున్నారు", "hi": "18 निर्दिष्ट व्यवसायों में कार्यरत" },
-                "failReason": { "en": "Not in 18 designated trades.", "te": "18 వృత్తులలో లేదు.", "hi": "18 व्यवसायों में नहीं।" },
-                "remediation": { "en": "Must practice one of the 18 unorganized artisan trades.", "te": "18 సంప్రదాయ వృత్తులలో పనిచేస్తూ ఉండాలి.", "hi": "18 पारंपरिक हस्तशिल्प कार्यों में संलग्न होना आवश्यक है।" }
+                "label": {
+                  "en": "Works in 18 designated trades",
+                  "te": "18 నిర్దేశిత వృత్తులలో పనిచేస్తున్నారు",
+                  "hi": "18 निर्दिष्ट व्यवसायों में कार्यरत"
+                },
+                "failReason": {
+                  "en": "Not in 18 designated trades.",
+                  "te": "18 వృత్తులలో లేదు.",
+                  "hi": "18 व्यवसायों में नहीं।"
+                },
+                "remediation": {
+                  "en": "Must practice one of the 18 unorganized artisan trades.",
+                  "te": "18 సంప్రదాయ వృత్తులలో పనిచేస్తూ ఉండాలి.",
+                  "hi": "18 पारंपरिक हस्तशिल्प कार्यों में संलग्न होना आवश्यक है।"
+                }
               }
             ]
           },
@@ -1524,12 +2005,27 @@
             "field": "isGovtEmployeeOrPensionerInFamily",
             "op": "eq",
             "value": false,
-            "label": { "en": "No government employee in immediate family", "te": "కుటుంబంలో ప్రభుత్వ ఉద్యోగి ఉండకూడదు", "hi": "परिवार में कोई सरकारी कर्मचारी नहीं होना चाहिए" },
-            "failReason": { "en": "Persons in government service or their family members are excluded.", "te": "ప్రభుత్వ ఉద్యోగులు మరియు వారి కుటుంబ సభ్యులు అనర్హులు.", "hi": "सरकारी कर्मचारी और उनके परिवार के सदस्य अपात्र हैं।" },
-            "remediation": { "en": "Applies only if no spouse or unmarried child is in government service.", "te": "కుటుంబంలో ప్రభుత్వ ఉద్యోగి లేని పక్షంలో మాత్రమే అర్హత లభిస్తుంది.", "hi": "परिवार में सरकारी सेवा में कोई न होने पर ही पात्रता मिलती है।" }
+            "label": {
+              "en": "No government employee in immediate family",
+              "te": "కుటుంబంలో ప్రభుత్వ ఉద్యోగి ఉండకూడదు",
+              "hi": "परिवार में कोई सरकारी कर्मचारी नहीं होना चाहिए"
+            },
+            "failReason": {
+              "en": "Persons in government service or their family members are excluded.",
+              "te": "ప్రభుత్వ ఉద్యోగులు మరియు వారి కుటుంబ సభ్యులు అనర్హులు.",
+              "hi": "सरकारी कर्मचारी और उनके परिवार के सदस्य अपात्र हैं।"
+            },
+            "remediation": {
+              "en": "Applies only if no spouse or unmarried child is in government service.",
+              "te": "కుటుంబంలో ప్రభుత్వ ఉద్యోగి లేని పక్షంలో మాత్రమే అర్హత లభిస్తుంది.",
+              "hi": "परिवार में सरकारी सेवा में कोई न होने पर ही पात्रता मिलती है।"
+            }
           }
         ]
-      }
+      },
+      "verificationStatus": "verified",
+      "verifiedBy": "Batch-16 Official Portal Audit",
+      "verifiedAt": "2026-12-27T00:00:00.000Z"
     },
     {
       "id": "pm-svanidhi",
@@ -1562,12 +2058,43 @@
         "te": "గృహ మరియు పట్టణ వ్యవహారాల మంత్రిత్వ శాఖ",
         "hi": "आवास एवं शहरी कार्य मंत्रालय, भारत सरकार"
       },
-      "targetTags": ["street_vendor", "hawker", "urban", "loan", "microcredit"],
-      "priorityQuestionOrder": ["occupation", "residenceArea", "hasStreetVendingCertOrLoR"],
+      "targetTags": [
+        "street_vendor",
+        "hawker",
+        "urban",
+        "loan",
+        "microcredit"
+      ],
+      "priorityQuestionOrder": [
+        "occupation",
+        "residenceArea",
+        "hasStreetVendingCertOrLoR"
+      ],
       "requiredDocuments": [
-        { "name": { "en": "Certificate of Vending (CoV) / ULB ID Card / Letter of Recommendation (LoR)", "te": "మున్సిపాలిటీ జారీ చేసిన CoV / ID కార్డు / LoR లేఖ", "hi": "नगर निकाय का वेंडिंग प्रमाणपत्र (CoV) / ID / सिफारिश पत्र (LoR)" }, "mandatory": true },
-        { "name": { "en": "Aadhaar Card or Voter ID", "te": "ఆధార్ కార్డు లేదా ఓటర్ ఐడీ", "hi": "आधार कार्ड या मतदाता पहचान पत्र" }, "mandatory": true },
-        { "name": { "en": "Savings Bank Account Passbook linked with Mobile", "te": "మొబైల్ నంబర్‌తో లింక్ అయిన బ్యాంకు పాస్‌బుక్", "hi": "मोबाइल से जुड़ा बैंक पासबुक" }, "mandatory": true }
+        {
+          "name": {
+            "en": "Certificate of Vending (CoV) / ULB ID Card / Letter of Recommendation (LoR)",
+            "te": "మున్సిపాలిటీ జారీ చేసిన CoV / ID కార్డు / LoR లేఖ",
+            "hi": "नगर निकाय का वेंडिंग प्रमाणपत्र (CoV) / ID / सिफारिश पत्र (LoR)"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Aadhaar Card or Voter ID",
+            "te": "ఆధార్ కార్డు లేదా ఓటర్ ఐడీ",
+            "hi": "आधार कार्ड या मतदाता पहचान पत्र"
+          },
+          "mandatory": true
+        },
+        {
+          "name": {
+            "en": "Savings Bank Account Passbook linked with Mobile",
+            "te": "మొబైల్ నంబర్‌తో లింక్ అయిన బ్యాంకు పాస్‌బుక్",
+            "hi": "मोबाइल से जुड़ा बैंक पासबुक"
+          },
+          "mandatory": true
+        }
       ],
       "applicationSteps": {
         "en": [
@@ -1605,9 +2132,21 @@
             "field": "occupation",
             "op": "eq",
             "value": "street_vendor",
-            "label": { "en": "Primary occupation is street vending", "te": "వీధి వ్యాపారం ప్రధాన వృత్తి", "hi": "मुख्य व्यवसाय स्ट्रीट वेंडिंग" },
-            "failReason": { "en": "PM SVANidhi is exclusively for street vendors / hawkers.", "te": "PM స్వనిధి కేవలం వీధి వ్యాపారులకు మాత్రమే.", "hi": "पीएम स्वनिधि केवल रेहड़ी-पटरी विक्रेताओं के लिए है।" },
-            "remediation": { "en": "Other trades can explore PM Vishwakarma or Mudra loans.", "te": "ఇతర వృత్తుల వారు PM విశ్వకర్మ లేదా ముద్రా రుణాలను పరిశీలించవచ్చు.", "hi": "अन्य व्यवसायी पीएम विश्वकर्मा या मुद्रा ऋण देख सकते हैं।" }
+            "label": {
+              "en": "Primary occupation is street vending",
+              "te": "వీధి వ్యాపారం ప్రధాన వృత్తి",
+              "hi": "मुख्य व्यवसाय स्ट्रीट वेंडिंग"
+            },
+            "failReason": {
+              "en": "PM SVANidhi is exclusively for street vendors / hawkers.",
+              "te": "PM స్వనిధి కేవలం వీధి వ్యాపారులకు మాత్రమే.",
+              "hi": "पीएम स्वनिधि केवल रेहड़ी-पटरी विक्रेताओं के लिए है।"
+            },
+            "remediation": {
+              "en": "Other trades can explore PM Vishwakarma or Mudra loans.",
+              "te": "ఇతర వృత్తుల వారు PM విశ్వకర్మ లేదా ముద్రా రుణాలను పరిశీలించవచ్చు.",
+              "hi": "अन्य व्यवसायी पीएम विश्वकर्मा या मुद्रा ऋण देख सकते हैं।"
+            }
           },
           {
             "type": "condition",
@@ -1615,10 +2154,21 @@
             "field": "residenceArea",
             "op": "eq",
             "value": "urban",
-            "label": { "en": "Vending in an urban or peri-urban ULB area", "te": "పట్టణ ప్రాంతంలో వ్యాపారం", "hi": "शहरी या पेरी-अर्बन नगर निकाय क्षेत्र में व्यापार" },
-            "failReason": { "en": "Vendor must operate within an Urban Local Body (ULB) jurisdiction.", "te": "వ్యాపారి మున్సిపల్/పట్టణ పరిధిలో వ్యాపారం చేస్తూ ఉండాలి.", "hi": "विक्रेता को शहरी स्थानीय निकाय सीमा के भीतर कार्य करना आवश्यक है।" },
-            "remediation": { "en": "Rural vendors vending inside nearby ULBs can qualify by obtaining a ULB Letter of Recommendation.", "te": "పట్టణ పరిధిలో వ్యాపారం చేసే గ్రామీణ వ్యాపారులు ULB నుండి LoR లేఖ పొందవచ్చు.",
-              "hi": "निकटवर्ती शहर में व्यापार करने वाले ग्रामीण विक्रेता ULB से LoR प्राप्त कर सकते हैं।" }
+            "label": {
+              "en": "Vending in an urban or peri-urban ULB area",
+              "te": "పట్టణ ప్రాంతంలో వ్యాపారం",
+              "hi": "शहरी या पेरी-अर्बन नगर निकाय क्षेत्र में व्यापार"
+            },
+            "failReason": {
+              "en": "Vendor must operate within an Urban Local Body (ULB) jurisdiction.",
+              "te": "వ్యాపారి మున్సిపల్/పట్టణ పరిధిలో వ్యాపారం చేస్తూ ఉండాలి.",
+              "hi": "विक्रेता को शहरी स्थानीय निकाय सीमा के भीतर कार्य करना आवश्यक है।"
+            },
+            "remediation": {
+              "en": "Rural vendors vending inside nearby ULBs can qualify by obtaining a ULB Letter of Recommendation.",
+              "te": "పట్టణ పరిధిలో వ్యాపారం చేసే గ్రామీణ వ్యాపారులు ULB నుండి LoR లేఖ పొందవచ్చు.",
+              "hi": "निकटवर्ती शहर में व्यापार करने वाले ग्रामीण विक्रेता ULB से LoR प्राप्त कर सकते हैं।"
+            }
           },
           {
             "type": "condition",
@@ -1626,12 +2176,27 @@
             "field": "hasStreetVendingCertOrLoR",
             "op": "eq",
             "value": true,
-            "label": { "en": "Holds Certificate of Vending (CoV), ULB ID, or LoR", "te": "వెండింగ్ సర్టిఫికేట్ (CoV) లేదా LoR కలిగి ఉన్నారు", "hi": "CoV, ULB आईडी या सिफारिश पत्र (LoR) उपलब्ध" },
-            "failReason": { "en": "Requires a ULB Certificate of Vending, Survey ID, or Letter of Recommendation.", "te": "మున్సిపాలిటీ నుండి CoV లేదా సిఫార్సు లేఖ (LoR) తప్పనిసరి.", "hi": "ULB से CoV या सिफारिश पत्र (LoR) होना आवश्यक है।" },
-            "remediation": { "en": "Request a Letter of Recommendation (LoR) from your Municipal Town Vending Committee using past vending/association proof.", "te": "మీ మున్సిపాలిటీ టౌన్ వెండింగ్ కమిటీ వద్ద వ్యాపార రుజువులతో LoR కోసం దరఖాస్తు చేయండి.", "hi": "अपनी नगरपालिका की टाउन वेंडिंग कमेटी में प्रमाण दिखाकर LoR के लिए आवेदन करें।" }
+            "label": {
+              "en": "Holds Certificate of Vending (CoV), ULB ID, or LoR",
+              "te": "వెండింగ్ సర్టిఫికేట్ (CoV) లేదా LoR కలిగి ఉన్నారు",
+              "hi": "CoV, ULB आईडी या सिफारिश पत्र (LoR) उपलब्ध"
+            },
+            "failReason": {
+              "en": "Requires a ULB Certificate of Vending, Survey ID, or Letter of Recommendation.",
+              "te": "మున్సిపాలిటీ నుండి CoV లేదా సిఫార్సు లేఖ (LoR) తప్పనిసరి.",
+              "hi": "ULB से CoV या सिफारिश पत्र (LoR) होना आवश्यक है।"
+            },
+            "remediation": {
+              "en": "Request a Letter of Recommendation (LoR) from your Municipal Town Vending Committee using past vending/association proof.",
+              "te": "మీ మున్సిపాలిటీ టౌన్ వెండింగ్ కమిటీ వద్ద వ్యాపార రుజువులతో LoR కోసం దరఖాస్తు చేయండి.",
+              "hi": "अपनी नगरपालिका की टाउन वेंडिंग कमेटी में प्रमाण दिखाकर LoR के लिए आवेदन करें।"
+            }
           }
         ]
-      }
+      },
+      "verificationStatus": "verified",
+      "verifiedBy": "Batch-16 Official Portal Audit",
+      "verifiedAt": "2026-12-27T00:00:00.000Z"
     }
   ]
 }

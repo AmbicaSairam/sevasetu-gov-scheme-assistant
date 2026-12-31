@@ -1,14 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Activity,
+  AlertTriangle,
   CheckCircle2,
   Cloud,
   Database,
+  Download,
+  Lock,
   Mic,
   PlusCircle,
   RefreshCw,
   Server,
+  ShieldAlert,
+  ShieldCheck,
+  Trash2,
+  Unlock,
   Users,
 } from 'lucide-react';
 import {
@@ -23,16 +30,29 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import type { AdminAnalyticsSummary, SchemeDefinition, SupportedLanguage } from '@gsa/shared';
+import type {
+  AdminAnalyticsSummary,
+  SchemeDefinition,
+  SupportedLanguage,
+  VerificationStatus,
+} from '@gsa/shared';
 import { UI_STRINGS } from '../../i18n/translations.ts';
-import { createOrUpdateScheme, fetchAdminAnalytics } from '../../services/api.ts';
+import {
+  createOrUpdateScheme,
+  deleteScheme,
+  fetchAdminAnalytics,
+  updateSchemeVerification,
+  verifyAdminPasscode,
+} from '../../services/api.ts';
 
 interface AdminDashboardProps {
   language: SupportedLanguage;
+  schemes: SchemeDefinition[];
   onSchemeAdded: () => void;
 }
 
 const CHART_COLORS = ['#1B365D', '#C2591A', '#146C43', '#D97706'];
+const ADMIN_SESSION_KEY = 'gsa-admin-passcode';
 
 const SAMPLE_NEW_SCHEME_TEMPLATE: SchemeDefinition = {
   id: 'ap-nethanna-nestham',
@@ -42,9 +62,9 @@ const SAMPLE_NEW_SCHEME_TEMPLATE: SchemeDefinition = {
     hi: 'नेथन्ना नेस्तम / भरोसा (हथकरघा बुनकर सहायता)',
   },
   shortDescription: {
-    en: 'Annual financial assistance of Rs 24,000–25,000 for eligible handloom weaver families owning a traditional loom in Andhra Pradesh.',
-    te: 'ఆంధ్రప్రదేశ్‌లో సొంత చేనేత మగ్గం కలిగిన అర్హులైన చేనేత కుటుంబాలకు ఏడాదికి రూ. 24,000–25,000 ఆర్థిక సహాయం.',
-    hi: 'आंध्र प्रदेश में पारंपरिक हथकरघा वाले बुनकर परिवारों को प्रति वर्ष 24,000–25,000 रुपये की आर्थिक सहायता।',
+    en: 'Annual financial assistance of Rs 24,000-25,000 for eligible handloom weaver families owning a traditional loom in Andhra Pradesh.',
+    te: 'ఆంధ్రప్రదేశ్‌లో సొంత చేనేత మగ్గం కలిగిన అర్హులైన చేనేత కుటుంబాలకు ఏడాదికి రూ. 24,000-25,000 ఆర్థిక సహాయం.',
+    hi: 'आंध्र प्रदेश में पारंपरिक हथकरघा वाले बुनकर परिवारों को प्रति वर्ष 24,000-25,000 रुपये की आर्थिक सहायता।',
   },
   jurisdiction: 'andhra_pradesh',
   category: 'livelihood',
@@ -60,6 +80,7 @@ const SAMPLE_NEW_SCHEME_TEMPLATE: SchemeDefinition = {
   },
   officialSourceUrl: 'https://ap.gov.in/',
   lastChecked: '2026-12-27',
+  verificationStatus: 'unverified',
   department: {
     en: 'Department of Handlooms and Textiles, Govt. of Andhra Pradesh',
     te: 'చేనేత మరియు జౌళి శాఖ, ఆంధ్రప్రదేశ్ ప్రభుత్వం',
@@ -69,7 +90,7 @@ const SAMPLE_NEW_SCHEME_TEMPLATE: SchemeDefinition = {
   requiredDocuments: [
     {
       name: {
-        en: 'Handloom Weaver ID & Aadhaar Card + AP Rice Card',
+        en: 'Handloom Weaver ID, Aadhaar Card & AP Rice Card',
         te: 'చేనేత కార్మిక ID, ఆధార్ కార్డు & AP రైస్ కార్డు',
         hi: 'बुनकर पहचान पत्र, आधार कार्ड व चावल कार्ड',
       },
@@ -128,51 +149,161 @@ const SAMPLE_NEW_SCHEME_TEMPLATE: SchemeDefinition = {
   },
 };
 
-export function AdminDashboard({ language, onSchemeAdded }: AdminDashboardProps) {
+export function AdminDashboard({ language, schemes, onSchemeAdded }: AdminDashboardProps) {
   const t = UI_STRINGS[language];
   const [analytics, setAnalytics] = useState<AdminAnalyticsSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const [passcode, setPasscode] = useState('batch16-admin-verify');
+  // Admin passcode is NEVER hardcoded in the client bundle; unlocked via sessionStorage per browser tab
+  const [passcodeInput, setPasscodeInput] = useState('');
+  const [unlockedPasscode, setUnlockedPasscode] = useState<string>(() => {
+    try {
+      return window.sessionStorage.getItem(ADMIN_SESSION_KEY) ?? '';
+    } catch {
+      return '';
+    }
+  });
+  const [authStatus, setAuthStatus] = useState<string | null>(null);
+
   const [schemeJson, setSchemeJson] = useState(
     JSON.stringify(SAMPLE_NEW_SCHEME_TEMPLATE, null, 2)
   );
   const [saveStatus, setSaveStatus] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [rowBusyId, setRowBusyId] = useState<string | null>(null);
 
-  const loadAnalytics = async () => {
-    setLoading(true);
-    setError(null);
+  const loadAnalytics = useCallback(
+    async (codeOverride?: string) => {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await fetchAdminAnalytics(codeOverride ?? (unlockedPasscode || undefined));
+        setAnalytics(data);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Unable to fetch analytics');
+      } finally {
+        setLoading(false);
+      }
+    },
+    [unlockedPasscode]
+  );
+
+  useEffect(() => {
+    void loadAnalytics();
+  }, [loadAnalytics]);
+
+  const handleUnlock = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthStatus(null);
+    const candidate = passcodeInput.trim();
+    if (!candidate) return;
+    const ok = await verifyAdminPasscode(candidate);
+    if (!ok) {
+      setAuthStatus('Invalid admin passcode.');
+      return;
+    }
+    setUnlockedPasscode(candidate);
+    setPasscodeInput('');
     try {
-      const data = await fetchAdminAnalytics();
-      setAnalytics(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to fetch analytics');
-    } finally {
-      setLoading(false);
+      window.sessionStorage.setItem(ADMIN_SESSION_KEY, candidate);
+    } catch {
+      // Ignore storage error
+    }
+    setAuthStatus('Admin controls unlocked for this session.');
+    await loadAnalytics(candidate);
+  };
+
+  const handleLock = () => {
+    setUnlockedPasscode('');
+    setAuthStatus('Admin controls locked.');
+    try {
+      window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch {
+      // Ignore storage error
     }
   };
 
-  useEffect(() => {
-    loadAnalytics();
-  }, []);
-
   const handleSaveScheme = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!unlockedPasscode) {
+      setSaveStatus('Please unlock admin controls with the server ADMIN_PASSCODE first.');
+      return;
+    }
     setSaving(true);
     setSaveStatus(null);
     try {
       const parsed = JSON.parse(schemeJson) as SchemeDefinition;
-      await createOrUpdateScheme(parsed, passcode);
-      setSaveStatus(`Saved "${parsed.id}" into DynamoDB and S3 successfully.`);
+      const res = await createOrUpdateScheme(parsed, unlockedPasscode);
+      const statusNote =
+        (res.scheme.verificationStatus ?? 'unverified') === 'verified'
+          ? 'active (verified)'
+          : 'blocked pending verification';
+      setSaveStatus(`Saved "${res.scheme.id}" (${statusNote}).`);
       onSchemeAdded();
-      await loadAnalytics();
+      await loadAnalytics(unlockedPasscode);
     } catch (err) {
       setSaveStatus(err instanceof Error ? `Error: ${err.message}` : 'Failed to save scheme JSON');
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleVerificationChange = async (
+    schemeId: string,
+    verificationStatus: VerificationStatus
+  ) => {
+    if (!unlockedPasscode) {
+      setSaveStatus('Unlock admin controls first to change verification status.');
+      return;
+    }
+    setRowBusyId(schemeId);
+    setSaveStatus(null);
+    try {
+      await updateSchemeVerification(
+        schemeId,
+        {
+          verificationStatus,
+          verifiedBy: verificationStatus === 'verified' ? 'Admin Reviewer' : undefined,
+        },
+        unlockedPasscode
+      );
+      setSaveStatus(`Updated "${schemeId}" status to "${verificationStatus}".`);
+      onSchemeAdded();
+      await loadAnalytics(unlockedPasscode);
+    } catch (err) {
+      setSaveStatus(err instanceof Error ? `Error: ${err.message}` : 'Verification update failed');
+    } finally {
+      setRowBusyId(null);
+    }
+  };
+
+  const handleDeleteScheme = async (schemeId: string) => {
+    if (!unlockedPasscode) return;
+    if (!window.confirm(`Delete scheme "${schemeId}" from the rule catalog?`)) return;
+    setRowBusyId(schemeId);
+    setSaveStatus(null);
+    try {
+      await deleteScheme(schemeId, unlockedPasscode);
+      setSaveStatus(`Deleted "${schemeId}" from the catalog.`);
+      onSchemeAdded();
+      await loadAnalytics(unlockedPasscode);
+    } catch (err) {
+      setSaveStatus(err instanceof Error ? `Error: ${err.message}` : 'Delete failed');
+    } finally {
+      setRowBusyId(null);
+    }
+  };
+
+  const handleExportAnalytics = () => {
+    if (!analytics) return;
+    const blob = new Blob([JSON.stringify(analytics, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gsa-analytics-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const langChartData = analytics
@@ -189,6 +320,8 @@ export function AdminDashboard({ language, onSchemeAdded }: AdminDashboardProps)
     eligible: s.eligibleCount,
   }));
 
+  const isUnlocked = Boolean(unlockedPasscode);
+
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-civic-border pb-6">
@@ -199,15 +332,77 @@ export function AdminDashboard({ language, onSchemeAdded }: AdminDashboardProps)
           <p className="mt-1 text-base text-civic-slate">{t.adminSubtitle}</p>
         </div>
 
-        <button
-          type="button"
-          onClick={loadAnalytics}
-          disabled={loading}
-          className="inline-flex items-center gap-2 rounded-xl border border-civic-border bg-white px-4 py-2 text-xs font-semibold text-civic-ink shadow-sm transition-colors hover:border-civic-saffron hover:text-civic-saffron"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-          Refresh Telemetry
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {analytics && (
+            <button
+              type="button"
+              onClick={handleExportAnalytics}
+              className="inline-flex items-center gap-2 rounded-xl border border-civic-border bg-white px-4 py-2 text-xs font-semibold text-civic-ink shadow-sm transition-colors hover:border-civic-saffron hover:text-civic-saffron"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Export JSON
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => loadAnalytics()}
+            disabled={loading}
+            className="inline-flex items-center gap-2 rounded-xl border border-civic-border bg-white px-4 py-2 text-xs font-semibold text-civic-ink shadow-sm transition-colors hover:border-civic-saffron hover:text-civic-saffron"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+            Refresh Telemetry
+          </button>
+        </div>
+      </div>
+
+      {/* Admin Unlock Control */}
+      <div className="rounded-2xl border border-civic-border bg-white p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-sm font-semibold text-civic-ink">
+            {isUnlocked ? (
+              <Unlock className="h-4 w-4 text-civic-emerald" />
+            ) : (
+              <Lock className="h-4 w-4 text-civic-slate" />
+            )}
+            <span>
+              {isUnlocked
+                ? 'Rule Authoring & Verification Unlocked'
+                : 'Rule Editing & Verification Locked (Read-Only View)'}
+            </span>
+          </div>
+
+          {isUnlocked ? (
+            <button
+              type="button"
+              onClick={handleLock}
+              className="rounded-lg border border-civic-border px-3 py-1.5 text-xs font-semibold text-civic-slate hover:border-civic-ruby hover:text-civic-ruby"
+            >
+              Lock Admin Controls
+            </button>
+          ) : (
+            <form onSubmit={handleUnlock} className="flex items-center gap-2">
+              <label className="sr-only" htmlFor="admin-pass-unlock">
+                Admin passcode
+              </label>
+              <input
+                id="admin-pass-unlock"
+                type="password"
+                value={passcodeInput}
+                onChange={(e) => setPasscodeInput(e.target.value)}
+                placeholder="Enter server ADMIN_PASSCODE"
+                className="rounded-lg border border-civic-border bg-civic-cream/50 px-3 py-1.5 text-xs outline-none focus:border-civic-saffron"
+              />
+              <button
+                type="submit"
+                className="rounded-lg bg-civic-ink px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-civic-saffron"
+              >
+                Unlock
+              </button>
+            </form>
+          )}
+        </div>
+        {authStatus && <p className="mt-2 text-xs font-medium text-civic-slate">{authStatus}</p>}
       </div>
 
       {error && (
@@ -270,6 +465,39 @@ export function AdminDashboard({ language, onSchemeAdded }: AdminDashboardProps)
             })}
           </div>
 
+          {/* Rule Verification Health Strip */}
+          {analytics.catalogHealth && (
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4">
+                <ShieldCheck className="h-5 w-5 text-civic-emerald" />
+                <div>
+                  <p className="text-xs font-semibold text-civic-emerald">Verified Active Rules</p>
+                  <p className="text-xl font-bold text-civic-ink">
+                    {analytics.catalogHealth.verifiedSchemes} / {analytics.catalogHealth.totalSchemes}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4">
+                <AlertTriangle className="h-5 w-5 text-amber-700" />
+                <div>
+                  <p className="text-xs font-semibold text-amber-800">Needs Review (Blocked)</p>
+                  <p className="text-xl font-bold text-civic-ink">
+                    {analytics.catalogHealth.needsReviewSchemes}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 rounded-2xl border border-slate-300 bg-slate-100/80 p-4">
+                <ShieldAlert className="h-5 w-5 text-slate-700" />
+                <div>
+                  <p className="text-xs font-semibold text-slate-700">Unverified (Blocked)</p>
+                  <p className="text-xl font-bold text-civic-ink">
+                    {analytics.catalogHealth.unverifiedSchemes}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Charts */}
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="rounded-3xl border border-civic-border bg-white p-6 shadow-card lg:col-span-7">
@@ -278,7 +506,7 @@ export function AdminDashboard({ language, onSchemeAdded }: AdminDashboardProps)
               </h2>
               {schemeChartData.length === 0 ? (
                 <div className="flex h-60 items-center justify-center text-xs text-civic-slate">
-                  Run a few eligibility checks in the Assistant tab to see live DynamoDB scheme trends.
+                  Run a few eligibility checks in the Assistant tab to see scheme query trends.
                 </div>
               ) : (
                 <div className="h-64">
@@ -338,13 +566,13 @@ export function AdminDashboard({ language, onSchemeAdded }: AdminDashboardProps)
 
           {/* AWS Service Status */}
           <div className="rounded-3xl border border-civic-border bg-white p-6 shadow-card">
-            <div className="mb-4 flex items-center gap-2">
+            <div className="mb-4 flex flex-wrap items-center gap-2">
               <Cloud className="h-5 w-5 text-civic-saffron" />
               <h2 className="font-serif text-lg font-semibold text-civic-ink">
                 {t.awsInfraTitle}
               </h2>
               <span className="ml-auto rounded-full bg-civic-sand px-3 py-1 text-xs font-semibold text-civic-navy">
-                Region: {analytics.awsStatus.region} ({analytics.awsStatus.mode.toUpperCase()})
+                Region: {analytics.awsStatus.region} ({analytics.awsStatus.storageMode ?? analytics.awsStatus.mode})
               </span>
             </div>
 
@@ -372,6 +600,110 @@ export function AdminDashboard({ language, onSchemeAdded }: AdminDashboardProps)
             </div>
           </div>
 
+          {/* Scheme Rule Verification Governance Table */}
+          <div className="rounded-3xl border border-civic-border bg-white p-6 shadow-card">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif text-lg font-semibold text-civic-ink">
+                Scheme Rule Verification Registry ({schemes.length})
+              </h2>
+              <p className="text-xs text-civic-slate">
+                Unverified or needs-review rules are automatically blocked from citizen verdicts.
+              </p>
+            </div>
+
+            <div className="civic-scroll max-h-96 overflow-auto rounded-2xl border border-civic-border">
+              <table className="w-full min-w-[720px] border-collapse text-left text-xs">
+                <thead className="sticky top-0 bg-civic-cream text-civic-ink">
+                  <tr>
+                    <th className="px-4 py-3 font-semibold">Scheme</th>
+                    <th className="px-3 py-3 font-semibold">Jurisdiction</th>
+                    <th className="px-3 py-3 font-semibold">Status</th>
+                    <th className="px-3 py-3 font-semibold">Last Checked</th>
+                    <th className="px-4 py-3 text-right font-semibold">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-civic-border/70">
+                  {schemes.map((scheme) => {
+                    const status = scheme.verificationStatus ?? 'unverified';
+                    const busy = rowBusyId === scheme.id;
+                    return (
+                      <tr key={scheme.id} className="hover:bg-civic-cream/40">
+                        <td className="px-4 py-3">
+                          <p className="font-semibold text-civic-ink">{scheme.name[language]}</p>
+                          <p className="font-mono text-[11px] text-civic-slate">{scheme.id}</p>
+                        </td>
+                        <td className="px-3 py-3 capitalize text-civic-slate">
+                          {scheme.jurisdiction.replace('_', ' ')}
+                        </td>
+                        <td className="px-3 py-3">
+                          <span
+                            className={`inline-flex rounded px-2 py-0.5 font-semibold ${
+                              status === 'verified'
+                                ? 'bg-emerald-50 text-civic-emerald'
+                                : status === 'needs_review'
+                                  ? 'bg-amber-50 text-amber-800'
+                                  : 'bg-slate-100 text-slate-700'
+                            }`}
+                          >
+                            {status}
+                          </span>
+                        </td>
+                        <td className="px-3 py-3 text-civic-slate">{scheme.lastChecked}</td>
+                        <td className="px-4 py-3">
+                          <div className="flex items-center justify-end gap-1.5">
+                            <button
+                              type="button"
+                              disabled={!isUnlocked || busy || status === 'verified'}
+                              onClick={() => handleVerificationChange(scheme.id, 'verified')}
+                              className="rounded border border-emerald-300 bg-emerald-50 px-2 py-1 font-semibold text-civic-emerald disabled:opacity-40"
+                            >
+                              Verify
+                            </button>
+                            <button
+                              type="button"
+                              disabled={!isUnlocked || busy || status === 'needs_review'}
+                              onClick={() => handleVerificationChange(scheme.id, 'needs_review')}
+                              className="rounded border border-amber-300 bg-amber-50 px-2 py-1 font-semibold text-amber-800 disabled:opacity-40"
+                            >
+                              Review
+                            </button>
+                            <button
+                              type="button"
+                              disabled={!isUnlocked || busy || status === 'unverified'}
+                              onClick={() => handleVerificationChange(scheme.id, 'unverified')}
+                              className="rounded border border-slate-300 bg-slate-100 px-2 py-1 font-semibold text-slate-700 disabled:opacity-40"
+                            >
+                              Block
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSchemeJson(JSON.stringify(scheme, null, 2));
+                                setSaveStatus(`Loaded "${scheme.id}" into editor below.`);
+                              }}
+                              className="rounded border border-civic-border bg-white px-2 py-1 font-semibold text-civic-ink hover:border-civic-saffron"
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              aria-label={`Delete ${scheme.id}`}
+                              disabled={!isUnlocked || busy}
+                              onClick={() => handleDeleteScheme(scheme.id)}
+                              className="rounded border border-red-200 bg-red-50 p-1 text-civic-ruby disabled:opacity-40"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           {/* Dynamic Data-Driven Rule Insertion */}
           <form
             onSubmit={handleSaveScheme}
@@ -384,22 +716,13 @@ export function AdminDashboard({ language, onSchemeAdded }: AdminDashboardProps)
                   {t.addSchemeTitle}
                 </h2>
               </div>
-
-              <div className="flex items-center gap-2">
-                <label className="text-xs font-semibold text-civic-slate" htmlFor="admin-pass">
-                  Admin Passcode:
-                </label>
-                <input
-                  id="admin-pass"
-                  type="password"
-                  value={passcode}
-                  onChange={(e) => setPasscode(e.target.value)}
-                  className="rounded-xl border border-civic-border bg-civic-cream/50 px-3 py-1.5 text-xs outline-none focus:border-civic-saffron"
-                />
-              </div>
+              <span className="text-xs font-medium text-civic-slate">
+                {isUnlocked ? 'Authenticated' : 'Unlock admin controls above to save'}
+              </span>
             </div>
 
             <textarea
+              aria-label="Scheme JSON definition"
               value={schemeJson}
               onChange={(e) => setSchemeJson(e.target.value)}
               rows={12}
@@ -408,14 +731,14 @@ export function AdminDashboard({ language, onSchemeAdded }: AdminDashboardProps)
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-civic-slate">
-                Submitting persists the scheme JSON directly to DynamoDB and S3 so it evaluates immediately without code changes.
+                Validated strictly against SchemeDefinitionSchema. New schemes without verificationStatus default to unverified (blocked) until reviewed.
               </p>
               <button
                 type="submit"
-                disabled={saving}
+                disabled={saving || !isUnlocked}
                 className="rounded-full bg-civic-navy px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-civic-saffron disabled:opacity-50"
               >
-                {saving ? 'Saving...' : 'Save Scheme Rule to DynamoDB + S3'}
+                {saving ? 'Saving...' : 'Save Scheme Rule'}
               </button>
             </div>
 

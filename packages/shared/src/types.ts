@@ -136,6 +136,8 @@ export interface OfficeInfo {
   timingNote?: LocalizedText;
 }
 
+export type VerificationStatus = 'verified' | 'unverified' | 'needs_review';
+
 export interface SchemeDefinition {
   id: string;
   name: LocalizedText;
@@ -146,6 +148,10 @@ export interface SchemeDefinition {
   benefitSummary: LocalizedText;
   officialSourceUrl: string;
   lastChecked: string;
+  verificationStatus?: VerificationStatus;
+  verifiedBy?: string;
+  verifiedAt?: string;
+  reviewNote?: string;
   department: LocalizedText;
   targetTags: string[];
   requiredDocuments: RequiredDocument[];
@@ -155,7 +161,11 @@ export interface SchemeDefinition {
   priorityQuestionOrder?: string[];
 }
 
-export type EligibilityStatus = 'eligible' | 'not_eligible' | 'needs_more_info';
+export type EligibilityStatus =
+  | 'eligible'
+  | 'not_eligible'
+  | 'needs_more_info'
+  | 'blocked_unverified';
 
 export interface RuleEvaluationTrace {
   ruleId: string;
@@ -178,6 +188,10 @@ export interface SchemeEvaluationResult {
   benefitSummary: LocalizedText;
   officialSourceUrl: string;
   lastChecked: string;
+  verificationStatus: VerificationStatus;
+  verifiedBy?: string;
+  verifiedAt?: string;
+  blockedReason?: LocalizedText;
   department: LocalizedText;
   passedRules: RuleEvaluationTrace[];
   failedRules: RuleEvaluationTrace[];
@@ -267,6 +281,7 @@ export interface ChatTurnResponse {
     eligibleCount: number;
     needsInfoCount: number;
     notEligibleCount: number;
+    blockedCount: number;
   };
   messages: ConversationMessage[];
 }
@@ -281,6 +296,13 @@ export interface AdminAnalyticsSummary {
     eligible: number;
     needsMoreInfo: number;
     notEligible: number;
+    blocked: number;
+  };
+  catalogHealth: {
+    totalSchemes: number;
+    verifiedSchemes: number;
+    unverifiedSchemes: number;
+    needsReviewSchemes: number;
   };
   topQueriedSchemes: Array<{
     schemeId: string;
@@ -302,6 +324,7 @@ export interface AdminAnalyticsSummary {
   }>;
   awsStatus: {
     mode: 'local' | 'aws';
+    storageMode: 'aws' | 'local-aws-emulators' | 'local-file';
     region: string;
     services: Record<string, { configured: boolean; provider: string }>;
   };

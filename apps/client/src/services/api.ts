@@ -6,6 +6,7 @@ import type {
   PrimitiveFieldValue,
   SchemeDefinition,
   SupportedLanguage,
+  VerificationStatus,
 } from '@gsa/shared';
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? '';
@@ -27,8 +28,14 @@ export async function fetchHealth() {
   return handleJson<{
     status: string;
     awsMode: 'local' | 'aws';
+    storageMode?: 'aws' | 'local-aws-emulators' | 'local-file';
     region: string;
-    catalog: { schemesCount: number; fieldsCount: number };
+    catalog: {
+      schemesCount: number;
+      verifiedSchemesCount?: number;
+      unverifiedSchemesCount?: number;
+      fieldsCount: number;
+    };
     services: Record<string, unknown>;
   }>(res);
 }
@@ -42,11 +49,13 @@ export async function fetchFieldSchema(): Promise<FieldDefinition[]> {
 export async function fetchSchemes(params?: {
   jurisdiction?: string;
   category?: string;
+  verificationStatus?: string;
   search?: string;
 }): Promise<SchemeDefinition[]> {
   const qs = new URLSearchParams();
   if (params?.jurisdiction) qs.set('jurisdiction', params.jurisdiction);
   if (params?.category) qs.set('category', params.category);
+  if (params?.verificationStatus) qs.set('verificationStatus', params.verificationStatus);
   if (params?.search) qs.set('search', params.search);
   const query = qs.toString();
   const res = await fetch(`${API_BASE}/api/schemes${query ? `?${query}` : ''}`);
@@ -116,9 +125,19 @@ export async function synthesizeVoice(text: string, language: SupportedLanguage)
   }>(res);
 }
 
-export async function fetchAdminAnalytics(): Promise<AdminAnalyticsSummary> {
-  const res = await fetch(`${API_BASE}/api/admin/analytics`);
+export async function fetchAdminAnalytics(passcode?: string): Promise<AdminAnalyticsSummary> {
+  const headers: Record<string, string> = {};
+  if (passcode) headers['x-admin-passcode'] = passcode;
+  const res = await fetch(`${API_BASE}/api/admin/analytics`, { headers });
   return handleJson<AdminAnalyticsSummary>(res);
+}
+
+export async function verifyAdminPasscode(passcode: string): Promise<boolean> {
+  const res = await fetch(`${API_BASE}/api/admin/auth/verify`, {
+    method: 'POST',
+    headers: { 'x-admin-passcode': passcode },
+  });
+  return res.ok;
 }
 
 export async function createOrUpdateScheme(scheme: SchemeDefinition, passcode: string) {
@@ -131,4 +150,35 @@ export async function createOrUpdateScheme(scheme: SchemeDefinition, passcode: s
     body: JSON.stringify(scheme),
   });
   return handleJson<{ saved: boolean; scheme: SchemeDefinition }>(res);
+}
+
+export async function updateSchemeVerification(
+  schemeId: string,
+  patch: {
+    verificationStatus: VerificationStatus;
+    verifiedBy?: string;
+    reviewNote?: string;
+    lastChecked?: string;
+  },
+  passcode: string
+) {
+  const res = await fetch(`${API_BASE}/api/schemes/${encodeURIComponent(schemeId)}/verification`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-admin-passcode': passcode,
+    },
+    body: JSON.stringify(patch),
+  });
+  return handleJson<{ updated: boolean; scheme: SchemeDefinition }>(res);
+}
+
+export async function deleteScheme(schemeId: string, passcode: string) {
+  const res = await fetch(`${API_BASE}/api/schemes/${encodeURIComponent(schemeId)}`, {
+    method: 'DELETE',
+    headers: {
+      'x-admin-passcode': passcode,
+    },
+  });
+  return handleJson<{ deleted: boolean; schemeId: string }>(res);
 }

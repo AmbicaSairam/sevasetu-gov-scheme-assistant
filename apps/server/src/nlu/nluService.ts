@@ -40,8 +40,8 @@ export class NluService {
           ...bedrockParsed,
           provider: `aws-bedrock:${this.config.bedrockModelId}`,
         };
-      } catch {
-        // Safe fallback to deterministic local schema-driven multilingual parser
+      } catch (err) {
+        console.warn('[NluService] AWS Bedrock extraction failed; falling back to local schema NLU:', err);
       }
     }
 

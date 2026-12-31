@@ -7,6 +7,7 @@ import {
   Loader2,
   Mic,
   MicOff,
+  Printer,
   RotateCcw,
   Send,
   UserCheck,
@@ -476,6 +477,8 @@ export function AssistantWorkspace({
 
           {renderComposer(true)}
 
+          <p className="text-center text-xs font-medium text-civic-slate">{t.privacyNotice}</p>
+
           <div className="space-y-3 pt-2">
             <div className="flex items-center justify-between">
               <p className="text-xs font-bold uppercase tracking-wider text-civic-slate">
@@ -621,6 +624,8 @@ export function AssistantWorkspace({
 
           {/* Messages */}
           <div
+            aria-live="polite"
+            aria-relevant="additions"
             className="civic-scroll flex-1 space-y-4 overflow-y-auto p-5"
             style={{ maxHeight: '420px', minHeight: '260px' }}
           >
@@ -713,6 +718,25 @@ export function AssistantWorkspace({
                       type="text"
                       value={correctionInput}
                       onChange={(e) => setCorrectionInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          const raw = correctionInput.trim();
+                          if (!raw) return;
+                          const def = fieldMap.get(pendingConfirm.field);
+                          const parsedVal =
+                            def?.type === 'number' && !Number.isNaN(Number(raw)) ? Number(raw) : raw;
+                          handleSendText(raw, {
+                            confirmations: [
+                              {
+                                field: pendingConfirm.field,
+                                accepted: false,
+                                correctedValue: parsedVal,
+                              },
+                            ],
+                          });
+                        }
+                      }}
                       placeholder={t.enterExactValue}
                       className="flex-1 rounded-lg border border-civic-border bg-white px-3 py-1.5 text-sm outline-none focus:border-civic-saffron"
                     />
@@ -852,7 +876,7 @@ export function AssistantWorkspace({
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-civic-border">
-                <div className="flex items-center gap-6">
+                <div className="flex flex-wrap items-center gap-6">
                   {(
                     [
                       {
@@ -873,7 +897,17 @@ export function AssistantWorkspace({
                         count: turnState.summary.notEligibleCount,
                         dotColor: 'bg-civic-ruby',
                       },
-                    ] as const
+                      ...((turnState.summary.blockedCount ?? 0) > 0
+                        ? [
+                            {
+                              status: 'blocked_unverified' as const,
+                              label: t.tabBlocked,
+                              count: turnState.summary.blockedCount,
+                              dotColor: 'bg-slate-500',
+                            },
+                          ]
+                        : []),
+                    ]
                   ).map((tab) => {
                     const isActive = activeResultTab === tab.status;
                     return (
@@ -906,6 +940,15 @@ export function AssistantWorkspace({
                     );
                   })}
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="no-print mb-2 inline-flex items-center gap-1.5 rounded-lg border border-civic-border bg-white px-3 py-1.5 text-xs font-semibold text-civic-ink transition-colors hover:border-civic-saffron hover:text-civic-saffron"
+                >
+                  <Printer className="h-3.5 w-3.5" />
+                  <span>{t.printReportLabel}</span>
+                </button>
               </div>
 
               <div className="space-y-4">
@@ -915,7 +958,9 @@ export function AssistantWorkspace({
                       ? t.emptyEligible
                       : activeResultTab === 'needs_more_info'
                         ? t.emptyNeedsInfo
-                        : t.emptyNotEligible}
+                        : activeResultTab === 'blocked_unverified'
+                          ? t.emptyBlocked
+                          : t.emptyNotEligible}
                   </div>
                 ) : (
                   filteredEvaluations.map((ev, idx) => (

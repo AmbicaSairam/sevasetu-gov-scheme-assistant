@@ -274,6 +274,7 @@ export class ConversationService {
         eligibleCount: evaluations.filter((e) => e.status === 'eligible').length,
         needsInfoCount: evaluations.filter((e) => e.status === 'needs_more_info').length,
         notEligibleCount: evaluations.filter((e) => e.status === 'not_eligible').length,
+        blockedCount: evaluations.filter((e) => e.status === 'blocked_unverified').length,
       },
       messages,
     };
@@ -374,6 +375,7 @@ export class ConversationService {
         eligibleCount: evaluations.filter((e) => e.status === 'eligible').length,
         needsInfoCount: evaluations.filter((e) => e.status === 'needs_more_info').length,
         notEligibleCount: evaluations.filter((e) => e.status === 'not_eligible').length,
+        blockedCount: evaluations.filter((e) => e.status === 'blocked_unverified').length,
       },
       messages: sessionRecord.messages,
     };

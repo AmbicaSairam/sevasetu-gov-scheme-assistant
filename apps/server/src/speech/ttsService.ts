@@ -54,8 +54,11 @@ export class TtsService {
           const buffer = Buffer.from(bytes);
           return await this.persistAndReturn(buffer, 'audio/mpeg', 'aws-polly-neural');
         }
-      } catch {
-        // Fallback smoothly to neural-edge or browser speech synthesis
+      } catch (err) {
+        console.warn(
+          '[TtsService] Amazon Polly synthesis failed; falling back:',
+          err instanceof Error ? err.message : err
+        );
       }
     }
 
@@ -67,8 +70,11 @@ export class TtsService {
           'audio/mpeg',
           language === 'te' ? 'neural-edge-telugu' : 'neural-edge'
         );
-      } catch {
-        // Offline or network blocked fallback
+      } catch (err) {
+        console.warn(
+          '[TtsService] Edge neural TTS failed; falling back to browser speechSynthesis:',
+          err instanceof Error ? err.message : err
+        );
       }
     }
 

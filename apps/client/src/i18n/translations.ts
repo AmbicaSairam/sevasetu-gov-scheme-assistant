@@ -41,9 +41,19 @@ export interface UiStrings {
   tabEligible: string;
   tabNeedsInfo: string;
   tabNotEligible: string;
+  tabBlocked: string;
   emptyEligible: string;
   emptyNeedsInfo: string;
   emptyNotEligible: string;
+  emptyBlocked: string;
+  blockedRuleBadge: string;
+  verifiedRuleBadge: string;
+  needsReviewBadge: string;
+  unverifiedBadge: string;
+  largeTextLabel: string;
+  printReportLabel: string;
+  privacyNotice: string;
+  allVerificationStatuses: string;
   docsTitle: string;
   stepsTitle: string;
   officeTitle: string;
@@ -81,8 +91,8 @@ export interface UiStrings {
 
 export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
   en: {
-    brandTitle: 'SevaSetu',
-    brandSubtitle: 'Central, Andhra Pradesh & Telangana Scheme Assistant',
+    brandTitle: 'Government Scheme Eligibility Assistant',
+    brandSubtitle: 'Central, Andhra Pradesh & Telangana',
     eyebrowJurisdictions: 'Central Government · Andhra Pradesh · Telangana',
     navAssistant: 'Eligibility Assistant',
     navExplorer: 'Scheme Directory',
@@ -123,9 +133,19 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     tabEligible: 'Eligible',
     tabNeedsInfo: 'Need More Info',
     tabNotEligible: 'Not Eligible',
+    tabBlocked: 'Blocked / Unverified',
     emptyEligible: 'Share a few more details in chat or voice to unlock matching eligible schemes.',
     emptyNeedsInfo: 'All candidate schemes have been resolved.',
     emptyNotEligible: 'No schemes ruled out yet.',
+    emptyBlocked: 'All scheme rules are currently verified.',
+    blockedRuleBadge: 'Assessment Blocked',
+    verifiedRuleBadge: 'Verified Rule',
+    needsReviewBadge: 'Needs Review',
+    unverifiedBadge: 'Unverified Rule',
+    largeTextLabel: 'Larger Text',
+    printReportLabel: 'Print Report',
+    privacyNotice: 'No login or Aadhaar upload required. AI extracts spoken/typed details only; verified official rules decide eligibility.',
+    allVerificationStatuses: 'All Rule Statuses',
     docsTitle: 'Documents to Carry',
     stepsTitle: 'Steps to Apply',
     officeTitle: 'Office & Portal to Visit',
@@ -176,7 +196,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     viewDetails: 'Inspect Rules & Documents',
     close: 'Close',
     adminTitle: 'System Analytics & AWS Telemetry',
-    adminSubtitle: 'Live DynamoDB usage metrics, queried scheme trends, and rule dataset management.',
+    adminSubtitle: 'Live usage metrics, queried scheme trends, and rule verification management.',
     totalSessions: 'Citizen Sessions',
     totalTurns: 'Queries Checked',
     voiceTurns: 'Voice Queries',
@@ -187,8 +207,8 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     addSchemeTitle: 'Add Data-Driven Scheme Rule (Zero Code Change)',
   },
   te: {
-    brandTitle: 'సేవాసేతు',
-    brandSubtitle: 'కేంద్ర, ఆంధ్రప్రదేశ్ & తెలంగాణ ప్రభుత్వ పథకాల సహాయకుడు',
+    brandTitle: 'ప్రభుత్వ పథకాల అర్హత సహాయకుడు',
+    brandSubtitle: 'కేంద్ర, ఆంధ్రప్రదేశ్ & తెలంగాణ',
     eyebrowJurisdictions: 'కేంద్ర ప్రభుత్వం · ఆంధ్రప్రదేశ్ · తెలంగాణ',
     navAssistant: 'అర్హత తనిఖీ',
     navExplorer: 'పథకాల జాబితా',
@@ -229,9 +249,19 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     tabEligible: 'అర్హులైనవి',
     tabNeedsInfo: 'మరింత సమాచారం కావాలి',
     tabNotEligible: 'అర్హత లేనివి',
+    tabBlocked: 'ధృవీకరణ పెండింగ్',
     emptyEligible: 'మీకు అర్హత ఉన్న పథకాలను చూడటానికి దయచేసి మరికొన్ని వివరాలు తెలపండి.',
     emptyNeedsInfo: 'ప్రస్తుతం అదనపు సమాచారం అవసరం ఉన్న పథకాలు లేవు.',
     emptyNotEligible: 'ఇప్పటివరకు ఏ పథకమూ తిరస్కరించబడలేదు.',
+    emptyBlocked: 'ప్రస్తుతం అన్ని పథకాల నియమాలు ధృవీకరించబడ్డాయి.',
+    blockedRuleBadge: 'తనిఖీ నిలిపివేయబడింది',
+    verifiedRuleBadge: 'ధృవీకరించబడిన నియమం',
+    needsReviewBadge: 'పునఃపరిశీలన అవసరం',
+    unverifiedBadge: 'ధృవీకరించని నియమం',
+    largeTextLabel: 'పెద్ద అక్షరాలు',
+    printReportLabel: 'నివేదిక ప్రింట్',
+    privacyNotice: 'లాగిన్ లేదా ఆధార్ అప్‌లోడ్ అవసరం లేదు. AI కేవలం మీ వివరాలను మాత్రమే గుర్తిస్తుంది; అధికారిక నియమాలే అర్హతను నిర్ణయిస్తాయి.',
+    allVerificationStatuses: 'అన్ని నియమ స్థితులు',
     docsTitle: 'తీసుకెళ్ళవలసిన పత్రాలు',
     stepsTitle: 'దరఖాస్తు విధానం',
     officeTitle: 'సంప్రదించాల్సిన కార్యాలయం & పోర్టల్',
@@ -282,7 +312,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     viewDetails: 'నియమాలు & పత్రాలు చూడండి',
     close: 'మూసివేయండి',
     adminTitle: 'సిస్టమ్ విశ్లేషణ & AWS డేటా',
-    adminSubtitle: 'DynamoDB వినియోగ గణాంకాలు, ఎక్కువగా అడిగిన పథకాలు మరియు నియమాల నిర్వహణ.',
+    adminSubtitle: 'వినియోగ గణాంకాలు, ఎక్కువగా అడిగిన పథకాలు మరియు నియమాల ధృవీకరణ నిర్వహణ.',
     totalSessions: 'మొత్తం సెషన్లు',
     totalTurns: 'మొత్తం ప్రశ్నలు',
     voiceTurns: 'వాయిస్ ప్రశ్నలు',
@@ -293,8 +323,8 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     addSchemeTitle: 'కొత్త పథకం నియమాన్ని డేటా ద్వారా జోడించండి',
   },
   hi: {
-    brandTitle: 'सेवासेतु',
-    brandSubtitle: 'केंद्रीय, आंध्र प्रदेश एवं तेलंगाना सरकारी योजना सहायक',
+    brandTitle: 'सरकारी योजना पात्रता सहायक',
+    brandSubtitle: 'केंद्रीय, आंध्र प्रदेश एवं तेलंगाना',
     eyebrowJurisdictions: 'केंद्र सरकार · आंध्र प्रदेश · तेलंगाना',
     navAssistant: 'पात्रता जांच',
     navExplorer: 'योजना निर्देशिका',
@@ -335,9 +365,19 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     tabEligible: 'पात्र योजनाएं',
     tabNeedsInfo: 'अधिक जानकारी चाहिए',
     tabNotEligible: 'अपात्र',
+    tabBlocked: 'सत्यापन लंबित',
     emptyEligible: 'पात्र योजनाएं देखने के लिए कृपया कुछ और विवरण साझा करें।',
     emptyNeedsInfo: 'सभी संभावित योजनाओं का मूल्यांकन पूरा हो चुका है।',
     emptyNotEligible: 'अभी तक कोई योजना अस्वीकृत नहीं हुई है।',
+    emptyBlocked: 'वर्तमान में सभी योजना नियम सत्यापित हैं।',
+    blockedRuleBadge: 'जांच अवरुद्ध',
+    verifiedRuleBadge: 'सत्यापित नियम',
+    needsReviewBadge: 'पुनः समीक्षा आवश्यक',
+    unverifiedBadge: 'असत्यापित नियम',
+    largeTextLabel: 'बड़े अक्षर',
+    printReportLabel: 'रिपोर्ट प्रिंट करें',
+    privacyNotice: 'लॉगिन या आधार अपलोड की आवश्यकता नहीं है। AI केवल विवरण समझता है; पात्रता का निर्णय सत्यापित आधिकारिक नियमों से होता है।',
+    allVerificationStatuses: 'सभी नियम स्थितियां',
     docsTitle: 'आवश्यक दस्तावेज',
     stepsTitle: 'आवेदन करने के चरण',
     officeTitle: 'संपर्क कार्यालय एवं पोर्टल',
@@ -388,7 +428,7 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     viewDetails: 'नियम और दस्तावेज देखें',
     close: 'बंद करें',
     adminTitle: 'सिस्टम विश्लेषण एवं AWS टेलीमेट्री',
-    adminSubtitle: 'लाइव DynamoDB उपयोग आंकड़े, सर्वाधिक पूछी गई योजनाएं और नियम डेटाबेस।',
+    adminSubtitle: 'लाइव उपयोग आंकड़े, सर्वाधिक पूछी गई योजनाएं और नियम सत्यापन प्रबंधन।',
     totalSessions: 'कुल सत्र',
     totalTurns: 'कुल जांच',
     voiceTurns: 'आवाज द्वारा जांच',

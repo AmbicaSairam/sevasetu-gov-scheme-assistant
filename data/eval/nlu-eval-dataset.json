@@ -1,0 +1,290 @@
+{
+  "version": "1.0.0",
+  "description": "Manually authored golden NLU extraction benchmark across English, Telugu, Hindi, and code-mixed utterances (zero PII).",
+  "cases": [
+    {
+      "id": "abstract-example-en",
+      "language": "en",
+      "text": "I am 65 years old, I live alone and I have no pension.",
+      "expected": {
+        "age": 65,
+        "maritalStatus": "single",
+        "receivesOtherGovtPension": false
+      }
+    },
+    {
+      "id": "ap-senior-full-en",
+      "language": "en",
+      "text": "I am 65 years old in Andhra Pradesh, I have 2 acres of land, White Ration Card, I do not pay income tax, no government employee in family, no pension, rural income Rs 7000 per month",
+      "expected": {
+        "age": 65,
+        "state": "andhra_pradesh",
+        "totalLandAcres": 2,
+        "isBplOrWhiteRationCard": true,
+        "isIncomeTaxPayer": false,
+        "isGovtEmployeeOrPensionerInFamily": false,
+        "receivesOtherGovtPension": false,
+        "residenceArea": "rural",
+        "monthlyHouseholdIncome": 7000
+      }
+    },
+    {
+      "id": "en-spoken-compound-and-fraction",
+      "language": "en",
+      "text": "I am sixty five years old farmer in Andhra Pradesh with half an acre of land and annual income 1.5 lakhs",
+      "expected": {
+        "age": 65,
+        "occupation": "farmer",
+        "state": "andhra_pradesh",
+        "totalLandAcres": 0.5,
+        "annualHouseholdIncome": 150000
+      }
+    },
+    {
+      "id": "en-two-and-half-acres",
+      "language": "en",
+      "text": "I am a farmer in Telangana with two and a half acres of land",
+      "expected": {
+        "occupation": "farmer",
+        "state": "telangana",
+        "totalLandAcres": 2.5
+      }
+    },
+    {
+      "id": "en-hectares-conversion",
+      "language": "en",
+      "text": "I own 1 hectare of agricultural land in Andhra Pradesh",
+      "expected": {
+        "state": "andhra_pradesh",
+        "totalLandAcres": 2.47
+      }
+    },
+    {
+      "id": "en-family-govt-employee",
+      "language": "en",
+      "text": "I am a student in Telangana and my father is a government employee",
+      "expected": {
+        "occupation": "student",
+        "state": "telangana",
+        "isGovtEmployeeOrPensionerInFamily": true
+      }
+    },
+    {
+      "id": "en-senior-pmjay",
+      "language": "en",
+      "text": "I am 72 years old and not covered by CGHS or ECHS",
+      "expected": {
+        "age": 72,
+        "coveredByPublicHealthScheme": false
+      }
+    },
+    {
+      "id": "en-widow-bpl",
+      "language": "en",
+      "text": "I am a 48 year old widow living alone in Andhra Pradesh with a BPL card and no pension",
+      "expected": {
+        "age": 48,
+        "gender": "female",
+        "maritalStatus": "widow",
+        "state": "andhra_pradesh",
+        "isBplOrWhiteRationCard": true,
+        "receivesOtherGovtPension": false
+      }
+    },
+    {
+      "id": "en-no-land-no-disability",
+      "language": "en",
+      "text": "I have no land, no disability, and no car in Telangana",
+      "expected": {
+        "ownsAgriculturalLand": false,
+        "totalLandAcres": 0,
+        "disabilityPercentage": 0,
+        "ownsFourWheelerPrivate": false,
+        "state": "telangana"
+      }
+    },
+    {
+      "id": "en-disability-percent",
+      "language": "en",
+      "text": "I have 60% disability SADAREM certificate and live in Andhra Pradesh",
+      "expected": {
+        "disabilityPercentage": 60,
+        "state": "andhra_pradesh"
+      }
+    },
+    {
+      "id": "en-confirm-with-extra",
+      "language": "en",
+      "text": "Yes, correct, and I live in Telangana",
+      "pendingConfirmations": [
+        {
+          "id": "p-land",
+          "field": "totalLandAcres",
+          "proposedValue": 2,
+          "displayValue": "2",
+          "prompt": {
+            "en": "You said you have 2 acres of land, correct?",
+            "te": "మీకు 2 ఎకరాల భూమి ఉందని చెప్పారు, సరైనదేనా?",
+            "hi": "आपने कहा कि आपके पास 2 एकड़ जमीन है, क्या यह सही है?"
+          }
+        }
+      ],
+      "expectedConfirmation": { "field": "totalLandAcres", "accepted": true },
+      "expected": {
+        "state": "telangana"
+      }
+    },
+    {
+      "id": "en-confirm-reject-correct",
+      "language": "en",
+      "text": "No, actually 3 acres",
+      "pendingConfirmations": [
+        {
+          "id": "p-land",
+          "field": "totalLandAcres",
+          "proposedValue": 2,
+          "displayValue": "2",
+          "prompt": {
+            "en": "You said you have 2 acres of land, correct?",
+            "te": "మీకు 2 ఎకరాల భూమి ఉందని చెప్పారు, సరైనదేనా?",
+            "hi": "आपने कहा कि आपके पास 2 एकड़ जमीन है, क्या यह सही है?"
+          }
+        }
+      ],
+      "expectedConfirmation": { "field": "totalLandAcres", "accepted": false, "correctedValue": 3 },
+      "expected": {
+        "totalLandAcres": 3
+      }
+    },
+    {
+      "id": "te-senior-ap",
+      "language": "te",
+      "text": "నా వయస్సు 65 సంవత్సరాలు, నేను ఆంధ్రప్రదేశ్ రైతును, నాకు 2 ఎకరాల భూమి ఉంది, పింఛను లేదు",
+      "expected": {
+        "age": 65,
+        "state": "andhra_pradesh",
+        "occupation": "farmer",
+        "totalLandAcres": 2,
+        "receivesOtherGovtPension": false
+      }
+    },
+    {
+      "id": "te-compound-and-fraction",
+      "language": "te",
+      "text": "నా వయస్సు అరవై ఐదు సంవత్సరాలు, నాకు రెండున్నర ఎకరాల భూమి ఉంది",
+      "expected": {
+        "age": 65,
+        "totalLandAcres": 2.5
+      }
+    },
+    {
+      "id": "te-tg-farmer-elec",
+      "language": "te",
+      "text": "నేను తెలంగాణ రైతును, నాకు 3 ఎకరాల భూమి ఉంది, తెల్ల రేషన్ కార్డు మరియు 150 యూనిట్ల కరెంట్ బిల్లు",
+      "expected": {
+        "state": "telangana",
+        "occupation": "farmer",
+        "totalLandAcres": 3,
+        "isBplOrWhiteRationCard": true,
+        "monthlyElectricityUnits": 150
+      }
+    },
+    {
+      "id": "te-family-govt-employee",
+      "language": "te",
+      "text": "నేను ఆంధ్రప్రదేశ్ విద్యార్థిని, మా నాన్న ప్రభుత్వ ఉద్యోగి",
+      "expected": {
+        "state": "andhra_pradesh",
+        "occupation": "student",
+        "isGovtEmployeeOrPensionerInFamily": true
+      }
+    },
+    {
+      "id": "te-student-income",
+      "language": "te",
+      "text": "నేను ఆంధ్రప్రదేశ్ లో బీసీ వర్గానికి చెందిన బీటెక్ విద్యార్థిని, కన్వీనర్ కోటాలో చదువుతున్నాను, వార్షిక ఆదాయం రూ. 1.8 లక్షలు",
+      "expected": {
+        "state": "andhra_pradesh",
+        "socialCategory": "obc",
+        "occupation": "student",
+        "studentCourseLevel": "ug_degree_prof",
+        "isRegularCollegeMode": true,
+        "annualHouseholdIncome": 180000
+      }
+    },
+    {
+      "id": "hi-farmer-lakh",
+      "language": "hi",
+      "text": "मेरी उम्र 45 साल है, मैं आंध्र प्रदेश का किसान हूँ, मेरे पास 3 एकड़ जमीन है और वार्षिक आय 1.5 लाख रुपये है",
+      "expected": {
+        "age": 45,
+        "state": "andhra_pradesh",
+        "occupation": "farmer",
+        "totalLandAcres": 3,
+        "annualHouseholdIncome": 150000
+      }
+    },
+    {
+      "id": "hi-compound-and-fractions",
+      "language": "hi",
+      "text": "मेरी उम्र पैंसठ साल है, मेरे पास ढाई एकड़ जमीन है और वार्षिक आय डेढ़ लाख रुपये है",
+      "expected": {
+        "age": 65,
+        "totalLandAcres": 2.5,
+        "annualHouseholdIncome": 150000
+      }
+    },
+    {
+      "id": "hi-tg-household",
+      "language": "hi",
+      "text": "मैं तेलंगाना का किसान हूँ, मेरे पास 3 एकड़ जमीन, सफेद राशन कार्ड और 150 यूनिट बिजली खपत है",
+      "expected": {
+        "state": "telangana",
+        "occupation": "farmer",
+        "totalLandAcres": 3,
+        "isBplOrWhiteRationCard": true,
+        "monthlyElectricityUnits": 150
+      }
+    },
+    {
+      "id": "hi-no-pension-alone",
+      "language": "hi",
+      "text": "मेरी उम्र 65 साल है, मैं अकेले रहता हूँ और मुझे कोई पेंशन नहीं मिलती",
+      "expected": {
+        "age": 65,
+        "maritalStatus": "single",
+        "receivesOtherGovtPension": false
+      }
+    },
+    {
+      "id": "hi-family-govt-employee",
+      "language": "hi",
+      "text": "मैं तेलंगाना में छात्र हूँ और मेरे पिता सरकारी कर्मचारी हैं",
+      "expected": {
+        "state": "telangana",
+        "occupation": "student",
+        "isGovtEmployeeOrPensionerInFamily": true
+      }
+    },
+    {
+      "id": "tenglish-code-mix",
+      "language": "te",
+      "text": "nenu raythu in Andhra Pradesh, naaku 2 ekaraalu bhoomi undi",
+      "expected": {
+        "occupation": "farmer",
+        "state": "andhra_pradesh",
+        "totalLandAcres": 2
+      }
+    },
+    {
+      "id": "hinglish-code-mix",
+      "language": "hi",
+      "text": "mera umar 65 saal hai, main kisan hoon, 2 ekad zameen",
+      "expected": {
+        "age": 65,
+        "occupation": "farmer",
+        "totalLandAcres": 2
+      }
+    }
+  ]
+}

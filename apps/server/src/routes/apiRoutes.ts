@@ -1,12 +1,14 @@
 import {
   ChatTurnRequestSchema,
+  EvaluateRequestSchema,
   ProfileUpdateRequestSchema,
   SUPPORTED_LANGUAGES,
+  SchemeDefinitionSchema,
+  SchemeVerificationPatchSchema,
   VoiceSynthesizeRequestSchema,
-  type PrimitiveFieldValue,
-  type SchemeDefinition,
   type SupportedLanguage,
 } from '@gsa/shared';
+import crypto from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import type { AppConfig } from '../config/env.js';
 import { evaluateAllSchemes } from '../engine/ruleEvaluator.js';
@@ -14,6 +16,7 @@ import type { ConversationService } from '../services/conversationService.js';
 import type { AsrService } from '../speech/asrService.js';
 import type { TtsService } from '../speech/ttsService.js';
 import type { AwsRepository } from '../storage/awsRepository.js';
+import type { TranslateService } from '../translation/translateService.js';
 
 export interface RouteDependencies {
   config: AppConfig;
@@ -21,6 +24,14 @@ export interface RouteDependencies {
   conversation: ConversationService;
   asr: AsrService;
   tts: TtsService;
+  translator: TranslateService;
+}
+
+function isValidAdminPasscode(provided: unknown, expected: string): boolean {
+  if (typeof provided !== 'string' || !provided || !expected) return false;
+  const a = crypto.createHash('sha256').update(provided).digest();
+  const b = crypto.createHash('sha256').update(expected).digest();
+  return crypto.timingSafeEqual(a, b);
 }
 
 export async function registerApiRoutes(
@@ -30,18 +41,33 @@ export async function registerApiRoutes(
   app.get('/api/health', async () => {
     const schemes = await deps.repo.getAllSchemes();
     const fields = await deps.repo.getFieldSchema();
+    const verifiedCount = schemes.filter((s) => (s.verificationStatus ?? 'unverified') === 'verified').length;
+    const unverifiedCount = schemes.length - verifiedCount;
     return {
       status: 'ok',
       timestamp: new Date().toISOString(),
       awsMode: deps.config.awsMode,
+      storageMode: deps.repo.getStorageMode(),
       region: deps.config.awsRegion,
       catalog: {
         schemesCount: schemes.length,
+        verifiedSchemesCount: verifiedCount,
+        unverifiedSchemesCount: unverifiedCount,
         fieldsCount: fields.length,
       },
       services: {
-        dynamodb: deps.config.awsMode === 'local' ? deps.config.dynamodbEndpoint : 'aws-cloud',
-        s3: deps.config.awsMode === 'local' ? deps.config.s3Endpoint : deps.config.s3Bucket,
+        dynamodb:
+          deps.repo.getStorageMode() === 'aws'
+            ? 'aws-cloud'
+            : deps.repo.getStorageMode() === 'local-aws-emulators'
+              ? deps.config.dynamodbEndpoint
+              : 'local-file-store',
+        s3:
+          deps.repo.getStorageMode() === 'aws'
+            ? deps.config.s3Bucket
+            : deps.repo.getStorageMode() === 'local-aws-emulators'
+              ? deps.config.s3Endpoint
+              : 'bundled-data-dir',
         bedrock: deps.config.useBedrock,
         transcribe: deps.config.useTranscribe,
         serverAsrAvailable: deps.asr.isServerAsrSafe(),
@@ -57,10 +83,15 @@ export async function registerApiRoutes(
   });
 
   app.get<{
-    Querystring: { jurisdiction?: string; category?: string; search?: string };
+    Querystring: {
+      jurisdiction?: string;
+      category?: string;
+      verificationStatus?: string;
+      search?: string;
+    };
   }>('/api/schemes', async (request) => {
     let schemes = await deps.repo.getAllSchemes();
-    const { jurisdiction, category, search } = request.query;
+    const { jurisdiction, category, verificationStatus, search } = request.query;
 
     if (jurisdiction && jurisdiction !== 'all') {
       schemes = schemes.filter((s) => s.jurisdiction === jurisdiction);
@@ -68,14 +99,22 @@ export async function registerApiRoutes(
     if (category && category !== 'all') {
       schemes = schemes.filter((s) => s.category === category);
     }
+    if (verificationStatus && verificationStatus !== 'all') {
+      schemes = schemes.filter(
+        (s) => (s.verificationStatus ?? 'unverified') === verificationStatus
+      );
+    }
     if (search && search.trim()) {
       const q = search.trim().toLowerCase();
       schemes = schemes.filter(
         (s) =>
+          s.id.toLowerCase().includes(q) ||
           s.name.en.toLowerCase().includes(q) ||
           s.name.te.toLowerCase().includes(q) ||
           s.name.hi.toLowerCase().includes(q) ||
           s.shortDescription.en.toLowerCase().includes(q) ||
+          s.shortDescription.te.toLowerCase().includes(q) ||
+          s.shortDescription.hi.toLowerCase().includes(q) ||
           s.targetTags.some((t) => t.toLowerCase().includes(q))
       );
     }
@@ -84,8 +123,7 @@ export async function registerApiRoutes(
   });
 
   app.get<{ Params: { id: string } }>('/api/schemes/:id', async (request, reply) => {
-    const schemes = await deps.repo.getAllSchemes();
-    const scheme = schemes.find((s) => s.id === request.params.id);
+    const scheme = await deps.repo.getSchemeById(request.params.id);
     if (!scheme) {
       return reply.status(404).send({ error: 'Scheme not found' });
     }
@@ -94,17 +132,81 @@ export async function registerApiRoutes(
 
   app.post('/api/schemes', async (request, reply) => {
     const passcode = request.headers['x-admin-passcode'];
-    if (passcode !== deps.config.adminPasscode) {
-      return reply.status(401).send({ error: 'Invalid admin passcode' });
+    if (!isValidAdminPasscode(passcode, deps.config.adminPasscode)) {
+      return reply.status(401).send({ error: 'Invalid or missing admin passcode' });
     }
 
-    const body = request.body as SchemeDefinition;
-    if (!body?.id || !body?.name?.en || !body?.eligibilityRule || !body?.officialSourceUrl) {
-      return reply.status(400).send({ error: 'Invalid scheme definition payload' });
+    const parsed = SchemeDefinitionSchema.safeParse(request.body);
+    if (!parsed.success) {
+      return reply.status(400).send({
+        error: 'Invalid scheme definition payload',
+        details: parsed.error.flatten(),
+      });
     }
 
-    await deps.repo.saveScheme(body);
-    return reply.status(201).send({ saved: true, scheme: body });
+    // Fail-closed rule safety: newly authored schemes default to 'unverified' unless explicitly marked
+    const verificationStatus = parsed.data.verificationStatus ?? 'unverified';
+    const scheme = {
+      ...parsed.data,
+      verificationStatus,
+      verifiedAt:
+        verificationStatus === 'verified'
+          ? parsed.data.verifiedAt ?? new Date().toISOString()
+          : undefined,
+      verifiedBy:
+        verificationStatus === 'verified'
+          ? parsed.data.verifiedBy ?? 'Admin Reviewer'
+          : parsed.data.verifiedBy,
+    };
+
+    await deps.repo.saveScheme(scheme);
+    return reply.status(201).send({ saved: true, scheme });
+  });
+
+  app.patch<{ Params: { id: string } }>(
+    '/api/schemes/:id/verification',
+    async (request, reply) => {
+      const passcode = request.headers['x-admin-passcode'];
+      if (!isValidAdminPasscode(passcode, deps.config.adminPasscode)) {
+        return reply.status(401).send({ error: 'Invalid or missing admin passcode' });
+      }
+
+      const parsed = SchemeVerificationPatchSchema.safeParse(request.body);
+      if (!parsed.success) {
+        return reply.status(400).send({
+          error: 'Invalid verification update payload',
+          details: parsed.error.flatten(),
+        });
+      }
+
+      const updated = await deps.repo.updateSchemeVerification(request.params.id, parsed.data);
+      if (!updated) {
+        return reply.status(404).send({ error: 'Scheme not found' });
+      }
+
+      return { updated: true, scheme: updated };
+    }
+  );
+
+  app.delete<{ Params: { id: string } }>('/api/schemes/:id', async (request, reply) => {
+    const passcode = request.headers['x-admin-passcode'];
+    if (!isValidAdminPasscode(passcode, deps.config.adminPasscode)) {
+      return reply.status(401).send({ error: 'Invalid or missing admin passcode' });
+    }
+
+    const deleted = await deps.repo.deleteScheme(request.params.id);
+    if (!deleted) {
+      return reply.status(404).send({ error: 'Scheme not found' });
+    }
+    return { deleted: true, schemeId: request.params.id };
+  });
+
+  app.post('/api/admin/auth/verify', async (request, reply) => {
+    const passcode = request.headers['x-admin-passcode'];
+    if (!isValidAdminPasscode(passcode, deps.config.adminPasscode)) {
+      return reply.status(401).send({ authorized: false, error: 'Invalid admin passcode' });
+    }
+    return { authorized: true };
   });
 
   app.post<{ Querystring: { audio?: string } }>('/api/chat', async (request, reply) => {
@@ -122,18 +224,22 @@ export async function registerApiRoutes(
   });
 
   app.post('/api/evaluate', async (request, reply) => {
-    const body = request.body as { profile?: Record<string, PrimitiveFieldValue> };
-    if (!body || typeof body.profile !== 'object') {
-      return reply.status(400).send({ error: 'Profile object is required' });
+    const parsed = EvaluateRequestSchema.safeParse(request.body);
+    if (!parsed.success) {
+      return reply.status(400).send({
+        error: 'Invalid profile evaluation payload',
+        details: parsed.error.flatten(),
+      });
     }
     const schemes = await deps.repo.getAllSchemes();
-    const evaluations = evaluateAllSchemes(schemes, body.profile);
+    const evaluations = evaluateAllSchemes(schemes, parsed.data.profile);
     return {
       evaluations,
       summary: {
         eligibleCount: evaluations.filter((e) => e.status === 'eligible').length,
         needsInfoCount: evaluations.filter((e) => e.status === 'needs_more_info').length,
         notEligibleCount: evaluations.filter((e) => e.status === 'not_eligible').length,
+        blockedCount: evaluations.filter((e) => e.status === 'blocked_unverified').length,
       },
     };
   });
@@ -169,6 +275,22 @@ export async function registerApiRoutes(
     }
     const res = await deps.tts.synthesize(parsed.data.text, parsed.data.language);
     return res;
+  });
+
+  app.post('/api/translate', async (request, reply) => {
+    const body = request.body as {
+      text?: string;
+      sourceLang?: SupportedLanguage;
+      targetLang?: SupportedLanguage;
+    };
+    if (
+      !body?.text?.trim() ||
+      !SUPPORTED_LANGUAGES.includes(body.sourceLang as SupportedLanguage) ||
+      !SUPPORTED_LANGUAGES.includes(body.targetLang as SupportedLanguage)
+    ) {
+      return reply.status(400).send({ error: 'Invalid translation request' });
+    }
+    return await deps.translator.translateText(body.text, body.sourceLang!, body.targetLang!);
   });
 
   app.post('/api/voice/transcribe', async (request, reply) => {
@@ -232,7 +354,8 @@ export async function registerApiRoutes(
 
     if (!transcription.transcript) {
       return reply.status(422).send({
-        error: 'Could not transcribe clear speech from the recording. Please speak clearly and try again.',
+        error:
+          'Could not transcribe clear speech from the recording. Please speak clearly and try again.',
         transcription,
       });
     }
@@ -254,8 +377,17 @@ export async function registerApiRoutes(
   });
 
   app.get('/api/admin/analytics', async (request, reply) => {
-    const passcode = request.headers['x-admin-passcode'] ?? (request.query as { passcode?: string }).passcode;
-    if (passcode && passcode !== deps.config.adminPasscode) {
+    const rawPasscode =
+      request.headers['x-admin-passcode'] ?? (request.query as { passcode?: string }).passcode;
+    if (deps.config.requireAnalyticsAuth) {
+      if (!isValidAdminPasscode(rawPasscode, deps.config.adminPasscode)) {
+        return reply.status(401).send({ error: 'Invalid or missing admin passcode' });
+      }
+    } else if (
+      rawPasscode !== undefined &&
+      rawPasscode !== '' &&
+      !isValidAdminPasscode(rawPasscode, deps.config.adminPasscode)
+    ) {
       return reply.status(401).send({ error: 'Invalid admin passcode' });
     }
     const summary = await deps.repo.getAnalyticsSummary();

@@ -12,6 +12,9 @@ export async function handler(
     const { app } = await buildApp({
       configOverrides: {
         awsMode: 'aws',
+        nodeEnv: 'production',
+        skipStorageDdl: true,
+        persistLocalFallback: false,
       },
     });
     await app.ready();

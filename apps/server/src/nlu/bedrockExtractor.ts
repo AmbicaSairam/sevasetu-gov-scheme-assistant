@@ -129,7 +129,21 @@ export class BedrockExtractor {
 
     const rawFields = (toolInput.extractedFields ?? {}) as Record<string, PrimitiveFieldValue>;
     const updates: ExtractedFieldDelta[] = Object.entries(rawFields)
-      .filter(([, val]) => val !== undefined && val !== null && val !== '')
+      .filter(([field, val]) => {
+        if (val === undefined || val === null || val === '') return false;
+        const def = fieldMap.get(field);
+        if (!def) return false;
+        if (def.type === 'number') {
+          if (typeof val !== 'number' || !Number.isFinite(val)) return false;
+          if (def.min !== undefined && val < def.min) return false;
+          if (def.max !== undefined && val > def.max) return false;
+        }
+        if (def.type === 'boolean' && typeof val !== 'boolean') return false;
+        if (def.type === 'enum' && def.options) {
+          return def.options.some((o) => o.value === String(val));
+        }
+        return true;
+      })
       .map(([field, value]) => ({
         field,
         value,
@@ -137,15 +151,35 @@ export class BedrockExtractor {
         needsConfirmation: Boolean(fieldMap.get(field)?.requiresConfirmation),
       }));
 
+    // Match focused schemes deterministically from scheme titles/IDs
+    const lowerText = params.text.toLowerCase();
+    const focusedSchemeIds: string[] = [];
+    const focusedCategories = new Set<string>(
+      Array.isArray(toolInput.focusedCategories)
+        ? (toolInput.focusedCategories as string[])
+        : []
+    );
+    for (const scheme of params.schemes) {
+      const tokens = [
+        scheme.id.toLowerCase(),
+        scheme.name.en.toLowerCase(),
+        scheme.name.te.toLowerCase(),
+        scheme.name.hi.toLowerCase(),
+        scheme.id.replace(/-/g, ' '),
+      ];
+      if (tokens.some((tok) => lowerText.includes(tok))) {
+        focusedSchemeIds.push(scheme.id);
+        focusedCategories.add(scheme.category);
+      }
+    }
+
     const confAction = toolInput.confirmationAction as ParsedUtteranceResult['confirmationResponse'] | undefined;
 
     return {
       detectedLanguage,
       updates,
-      focusedCategories: Array.isArray(toolInput.focusedCategories)
-        ? (toolInput.focusedCategories as string[])
-        : [],
-      focusedSchemeIds: [],
+      focusedCategories: Array.from(focusedCategories),
+      focusedSchemeIds,
       confirmationResponse: confAction,
     };
   }

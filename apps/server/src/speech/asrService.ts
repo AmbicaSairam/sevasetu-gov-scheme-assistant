@@ -206,8 +206,8 @@ export class AsrService {
           return await this.transcribeWithAwsStreaming(params.audioBuffer, langHint);
         }
         return await this.transcribeWithAwsBatch(params.audioBuffer, params.mimeType, langHint);
-      } catch {
-        // Fallback to local Whisper ASR if live AWS credentials are unavailable
+      } catch (err) {
+        console.warn('[AsrService] AWS Transcribe failed; falling back to local Whisper ONNX:', err);
       }
     }
 
@@ -270,43 +270,59 @@ export class AsrService {
     mimeType: string,
     language: SupportedLanguage
   ): Promise<TranscriptionResult> {
-    const ext = mimeType.includes('webm') ? 'webm' : mimeType.includes('ogg') ? 'ogg' : 'mp3';
-    const key = `audio/uploads/asr-${Date.now()}.${ext}`;
-    await this.repo.uploadAudioAsset(key, audioBuffer, mimeType);
-    const jobName = `gsa-asr-${Date.now()}`;
+    const mt = mimeType.toLowerCase();
+    const ext = mt.includes('webm')
+      ? 'webm'
+      : mt.includes('ogg')
+        ? 'ogg'
+        : mt.includes('wav')
+          ? 'wav'
+          : mt.includes('flac')
+            ? 'flac'
+            : mt.includes('mp4') || mt.includes('m4a')
+              ? 'mp4'
+              : 'mp3';
+    const key = `audio/uploads/asr-${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
+    await this.repo.uploadAudioAsset(key, audioBuffer, mimeType, { includePresignedUrl: false });
+    const jobName = `gsa-asr-${Date.now()}-${crypto.randomUUID().slice(0, 6)}`;
 
-    await this.clients.transcribe.send(
-      new StartTranscriptionJobCommand({
-        TranscriptionJobName: jobName,
-        LanguageCode: AWS_LANG_MAP[language],
-        Media: { MediaFileUri: `s3://${this.config.s3Bucket}/${key}` },
-      })
-    );
-
-    for (let attempt = 0; attempt < 25; attempt++) {
-      await new Promise((r) => setTimeout(r, 1200));
-      const status = await this.clients.transcribe.send(
-        new GetTranscriptionJobCommand({ TranscriptionJobName: jobName })
+    try {
+      await this.clients.transcribe.send(
+        new StartTranscriptionJobCommand({
+          TranscriptionJobName: jobName,
+          LanguageCode: AWS_LANG_MAP[language],
+          Media: { MediaFileUri: `s3://${this.config.s3Bucket}/${key}` },
+        })
       );
-      const job = status.TranscriptionJob;
-      if (job?.TranscriptionJobStatus === 'COMPLETED' && job.Transcript?.TranscriptFileUri) {
-        const jsonResp = await fetch(job.Transcript.TranscriptFileUri);
-        const jsonData = (await jsonResp.json()) as {
-          results?: { transcripts?: Array<{ transcript?: string }> };
-        };
-        const transcript = jsonData.results?.transcripts?.[0]?.transcript ?? '';
-        return {
-          transcript: transcript.trim(),
-          detectedLanguage: language,
-          provider: 'aws-transcribe-batch',
-        };
-      }
-      if (job?.TranscriptionJobStatus === 'FAILED') {
-        throw new Error(job.FailureReason ?? 'AWS Transcribe job failed.');
-      }
-    }
 
-    throw new Error('AWS Transcribe batch job timed out.');
+      for (let attempt = 0; attempt < 25; attempt++) {
+        await new Promise((r) => setTimeout(r, 1200));
+        const status = await this.clients.transcribe.send(
+          new GetTranscriptionJobCommand({ TranscriptionJobName: jobName })
+        );
+        const job = status.TranscriptionJob;
+        if (job?.TranscriptionJobStatus === 'COMPLETED' && job.Transcript?.TranscriptFileUri) {
+          const jsonResp = await fetch(job.Transcript.TranscriptFileUri);
+          const jsonData = (await jsonResp.json()) as {
+            results?: { transcripts?: Array<{ transcript?: string }> };
+          };
+          const transcript = jsonData.results?.transcripts?.[0]?.transcript ?? '';
+          return {
+            transcript: transcript.trim(),
+            detectedLanguage: language,
+            provider: 'aws-transcribe-batch',
+          };
+        }
+        if (job?.TranscriptionJobStatus === 'FAILED') {
+          throw new Error(job.FailureReason ?? 'AWS Transcribe job failed.');
+        }
+      }
+
+      throw new Error('AWS Transcribe batch job timed out.');
+    } finally {
+      // Enforce privacy invariant: delete temporary citizen voice recording immediately after transcription
+      await this.repo.deleteAudioAsset(key);
+    }
   }
 
   private resolveModelName(): { model: string; isConstrainedHost: boolean } {
