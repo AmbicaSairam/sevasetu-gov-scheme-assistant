@@ -277,6 +277,19 @@ export function detectLanguageFromText(
   if (teHits >= 2 && teHits > hiHits) return 'te';
   if (hiHits >= 2 && hiHits > teHits) return 'hi';
 
+  // If user already selected Telugu or Hindi, do NOT flip back to English just because
+  // an utterance contains scheme acronyms or short English words (e.g. "BPL card, CGHS, AP").
+  if (fallback === 'te' || fallback === 'hi') {
+    const commonEnglishWords = [
+      'i', 'am', 'my', 'have', 'live', 'living', 'want', 'need', 'which', 'old', 'years',
+      'year', 'with', 'from', 'for', 'are', 'do', 'not', 'no', 'yes', 'the', 'and', 'in',
+      'farmer', 'student', 'widow', 'pension', 'income', 'monthly', 'annual', 'acres',
+    ];
+    const englishHits = commonEnglishWords.filter((w) => new RegExp(`\\b${w}\\b`, 'i').test(lower)).length;
+    if (englishHits >= 5) return 'en';
+    return fallback;
+  }
+
   // If user explicitly typed a substantive English sentence (3+ ASCII words, no Indic chars), return 'en'
   const latinWords = (text.match(/\b[a-zA-Z]{2,}\b/g) ?? []).length;
   if (latinWords >= 3) return 'en';

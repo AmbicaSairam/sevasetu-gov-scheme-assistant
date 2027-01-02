@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  ArrowRight,
+  AlertTriangle,
   Check,
   Edit3,
   Loader2,
@@ -10,6 +10,8 @@ import {
   Printer,
   RotateCcw,
   Send,
+  ShieldCheck,
+  Sparkles,
   UserCheck,
   Volume2,
   VolumeX,
@@ -24,7 +26,10 @@ import type {
   SchemeEvaluationResult,
   SupportedLanguage,
 } from '@gsa/shared';
-import { useAudioPlayer } from '../../hooks/useAudioPlayer.ts';
+import {
+  detectSpeechLanguageFromText,
+  useAudioPlayer,
+} from '../../hooks/useAudioPlayer.ts';
 import { useVoiceRecorder } from '../../hooks/useVoiceRecorder.ts';
 import { UI_STRINGS } from '../../i18n/translations.ts';
 import {
@@ -34,6 +39,9 @@ import {
   updateProfilePatch,
 } from '../../services/api.ts';
 import { transcribeInBrowserWorker } from '../../services/browserAsr.ts';
+import { CountUp } from '../common/CountUp.tsx';
+import { ConfettiBurst } from './ConfettiBurst.tsx';
+import { HeroExperience } from './HeroExperience.tsx';
 import { SchemeResultCard } from './SchemeResultCard.tsx';
 import { VoiceWaveform } from './VoiceWaveform.tsx';
 
@@ -41,19 +49,21 @@ interface AssistantWorkspaceProps {
   language: SupportedLanguage;
   onLanguageDetected: (lang: SupportedLanguage) => void;
   fieldDefinitions: FieldDefinition[];
+  schemesCount?: number;
   serverAsrAvailable?: boolean;
 }
 
-function handleSurfaceMouseMove(e: MouseEvent<HTMLElement>) {
-  const rect = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
-}
+const LANG_LABEL: Record<SupportedLanguage, string> = {
+  en: 'EN',
+  te: 'TE',
+  hi: 'HI',
+};
 
 export function AssistantWorkspace({
   language,
   onLanguageDetected,
   fieldDefinitions,
+  schemesCount = 29,
   serverAsrAvailable = true,
 }: AssistantWorkspaceProps) {
   const t = UI_STRINGS[language];
@@ -64,6 +74,7 @@ export function AssistantWorkspace({
 
   const [sessionId, setSessionId] = useState<string | undefined>(undefined);
   const [inputText, setInputText] = useState('');
+  const [inputFocused, setInputFocused] = useState(false);
   const [loading, setLoading] = useState(false);
   const [voiceProcessing, setVoiceProcessing] = useState(false);
   const [voiceStageText, setVoiceStageText] = useState<string | null>(null);
@@ -72,17 +83,31 @@ export function AssistantWorkspace({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [turnState, setTurnState] = useState<ChatTurnResponse | null>(null);
   const [activeResultTab, setActiveResultTab] = useState<EligibilityStatus>('eligible');
+  const [celebrationKey, setCelebrationKey] = useState(0);
+  const prevEligibleRef = useRef(0);
+  const hadTurnStateRef = useRef(false);
 
   const [editingConfirmationField, setEditingConfirmationField] = useState<string | null>(null);
   const [correctionInput, setCorrectionInput] = useState('');
 
-  const chatEndRef = useRef<HTMLDivElement | null>(null);
+  const chatScrollRef = useRef<HTMLDivElement | null>(null);
   const recorder = useVoiceRecorder(language);
   const player = useAudioPlayer();
 
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const el = chatScrollRef.current;
+    if (el) {
+      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    }
   }, [turnState?.messages.length, loading]);
+
+  useEffect(() => {
+    const hasTurnState = Boolean(turnState);
+    if (hasTurnState && !hadTurnStateRef.current) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    hadTurnStateRef.current = hasTurnState;
+  }, [turnState]);
 
   const applyTurnResponse = (
     res: ChatTurnResponse,
@@ -94,21 +119,28 @@ export function AssistantWorkspace({
     setEditingConfirmationField(null);
     setCorrectionInput('');
 
+    const replyLang = detectSpeechLanguageFromText(res.replyText, res.language ?? language);
     if (res.language && res.language !== language) {
       onLanguageDetected(res.language);
     }
 
     if (res.summary.eligibleCount > 0) {
       setActiveResultTab('eligible');
+      if (
+        res.pendingConfirmations.length === 0 &&
+        res.summary.eligibleCount > prevEligibleRef.current
+      ) {
+        setCelebrationKey((k) => k + 1);
+      }
     } else if (res.summary.needsInfoCount > 0) {
       setActiveResultTab('needs_more_info');
     } else {
       setActiveResultTab('not_eligible');
     }
+    prevEligibleRef.current = res.pendingConfirmations.length === 0 ? res.summary.eligibleCount : 0;
 
     const verificationPending = res.pendingConfirmations.length > 0;
     if (verificationPending) {
-      // Never speak aloud while asking for verification
       player.stop();
       return;
     }
@@ -123,10 +155,10 @@ export function AssistantWorkspace({
           audioUrl: res.audioUrl,
           mimeType: res.audioMimeType,
           fallbackText: res.replyText,
-          language: res.language,
+          language: replyLang,
         });
       } else {
-        void synthesizeVoice(res.replyText, res.language)
+        void synthesizeVoice(res.replyText, replyLang)
           .then((tts) =>
             player.playBase64OrUrl({
               messageId: lastMsgId,
@@ -134,14 +166,15 @@ export function AssistantWorkspace({
               audioUrl: tts.audioUrl,
               mimeType: tts.mimeType,
               fallbackText: res.replyText,
-              language: res.language,
+              language: tts.resolvedLanguage ?? replyLang,
+              voiceName: tts.voiceName,
             })
           )
           .catch(() =>
             player.playBase64OrUrl({
               messageId: lastMsgId,
               fallbackText: res.replyText,
-              language: res.language,
+              language: replyLang,
             })
           );
       }
@@ -164,6 +197,7 @@ export function AssistantWorkspace({
     if (!clean || loading) return;
 
     setErrorMsg(null);
+    player.clearVoiceNotice();
     if (!textToSend) setInputText('');
     setLoading(true);
     const modality = extraOptions?.modality ?? 'text';
@@ -187,6 +221,7 @@ export function AssistantWorkspace({
 
   const handleVoiceToggle = async () => {
     setErrorMsg(null);
+    player.clearVoiceNotice();
     recorder.clearError();
     setMicTapKey((k) => k + 1);
     if (!recorder.isRecording) {
@@ -229,7 +264,6 @@ export function AssistantWorkspace({
           });
           applyTurnResponse(res, 'voice', true);
         } catch (serverErr) {
-          // If server Whisper is unavailable in constrained RAM mode, fall back cleanly to browser WASM
           if (pcm16k.length > 0 && serverErr instanceof Error && /503|low-memory|unavailable/i.test(serverErr.message)) {
             await runBrowserWhisper();
           } else {
@@ -247,28 +281,43 @@ export function AssistantWorkspace({
     }
   };
 
-  const handlePlayMessage = async (msgId: string, text: string, lang: SupportedLanguage) => {
+  const handlePlayMessage = async (msgId: string, text: string, msgLang: SupportedLanguage) => {
     if (player.isPlaying && player.activeMessageId === msgId) {
       player.stop();
       return;
     }
+    player.clearVoiceNotice();
+    // Always infer language from actual script first so Telugu text NEVER routes to an English voice
+    const trueLang = detectSpeechLanguageFromText(text, msgLang);
     try {
-      const tts = await synthesizeVoice(text, lang);
+      const tts = await synthesizeVoice(text, trueLang);
       await player.playBase64OrUrl({
         messageId: msgId,
         audioBase64: tts.audioBase64,
         audioUrl: tts.audioUrl,
         mimeType: tts.mimeType,
         fallbackText: text,
-        language: lang,
+        language: tts.resolvedLanguage ?? trueLang,
+        voiceName: tts.voiceName,
       });
     } catch {
       await player.playBase64OrUrl({
         messageId: msgId,
         fallbackText: text,
-        language: lang,
+        language: trueLang,
       });
     }
+  };
+
+  const handleReadScheme = (ev: SchemeEvaluationResult) => {
+    const schemeMsgId = `scheme-${ev.schemeId}`;
+    const summaryText =
+      language === 'te'
+        ? `${ev.schemeName.te}. ${ev.benefitAmount.te}. ${ev.benefitSummary.te}`
+        : language === 'hi'
+          ? `${ev.schemeName.hi}। ${ev.benefitAmount.hi}। ${ev.benefitSummary.hi}`
+          : `${ev.schemeName.en}. ${ev.benefitAmount.en}. ${ev.benefitSummary.en}`;
+    void handlePlayMessage(schemeMsgId, summaryText, language);
   };
 
   const handleRemoveProfileField = async (fieldKey: string) => {
@@ -290,11 +339,13 @@ export function AssistantWorkspace({
 
   const handleReset = () => {
     player.stop();
+    player.clearVoiceNotice();
     setSessionId(undefined);
     setTurnState(null);
     setInputText('');
     setErrorMsg(null);
     setEditingConfirmationField(null);
+    prevEligibleRef.current = 0;
   };
 
   const evaluations = turnState?.evaluations ?? [];
@@ -309,7 +360,9 @@ export function AssistantWorkspace({
   const formatFieldChipValue = (key: string, val: PrimitiveFieldValue): string => {
     const def = fieldMap.get(key);
     if (typeof val === 'boolean') {
-      return val ? (language === 'te' ? 'అవును' : language === 'hi' ? 'हाँ' : 'Yes') : language === 'te' ? 'కాదు' : language === 'hi' ? 'नहीं' : 'No';
+      return val
+        ? language === 'te' ? 'అవును' : language === 'hi' ? 'हाँ' : 'Yes'
+        : language === 'te' ? 'కాదు' : language === 'hi' ? 'नहीं' : 'No';
     }
     if (def?.options) {
       const opt = def.options.find((o) => o.value === String(val));
@@ -324,231 +377,230 @@ export function AssistantWorkspace({
   const pendingConfirm = turnState?.pendingConfirmations?.[0];
   const followUp = turnState?.followUpQuestion;
 
-  // Reusable tactile Voice + Text Composer block
-  const renderComposer = (largeHero = false) => (
-    <div
-      onMouseMove={handleSurfaceMouseMove}
-      className={`spotlight-surface rounded-2xl border border-civic-border bg-white transition-all duration-200 focus-within:border-civic-saffron/60 focus-within:shadow-composer ${
-        largeHero ? 'p-4 shadow-composer sm:p-5' : 'p-3 shadow-sm'
-      }`}
-    >
-      {(recorder.error || errorMsg) && (
-        <p className="mb-3 rounded-xl bg-red-50 px-3.5 py-2 text-xs font-medium text-civic-ruby">
-          {recorder.error === 'mic_unsupported'
-            ? t.voiceUnsupportedError
-            : recorder.error === 'mic_denied'
-              ? t.voicePermissionError
-              : recorder.error
-                ? t.voiceEmptyError
-                : errorMsg}
-        </p>
-      )}
-
-      {!turnState && (voiceProcessing || loading) && !recorder.isRecording && (
-        <p className="mb-3 flex items-center gap-2 rounded-xl border border-civic-border bg-civic-cream/70 px-3.5 py-2 text-xs font-medium text-civic-slate">
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-civic-saffron" />
-          <span>{voiceProcessing ? voiceStageText ?? t.processingSpeech : t.checkingRules}</span>
-        </p>
-      )}
-
-      <AnimatePresence>
-        {recorder.isRecording && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="mb-3 flex items-center justify-between overflow-hidden rounded-xl border border-orange-200 bg-orange-50/75 px-4 py-2.5"
-          >
-            <div className="min-w-0 flex-1 pr-3">
-              <p className="text-xs font-semibold text-civic-saffron">{t.recordingHint}</p>
-              {!recorder.liveTranscript ? (
-                <p className="mt-0.5 text-[11px] text-civic-slate">{t.listeningLanguageNote}</p>
-              ) : (
-                <p className="mt-0.5 truncate text-sm text-civic-ink">{recorder.liveTranscript}</p>
-              )}
-            </div>
-            <VoiceWaveform levels={recorder.audioLevels} active={recorder.isRecording} />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleSendText();
-        }}
-        className="flex flex-col gap-3 sm:flex-row sm:items-center"
-      >
-        <div className="flex flex-1 items-center gap-3">
-          {/* Magnetic Tactile Mic Button with Tap Ripple */}
-          <div className="relative flex items-center justify-center">
-            {recorder.isRecording && (
-              <>
-                <span className="mic-ripple-1 pointer-events-none absolute inset-0 rounded-full bg-civic-ruby/35" />
-                <span className="mic-ripple-2 pointer-events-none absolute inset-0 rounded-full bg-civic-saffron/40" />
-              </>
-            )}
-            <AnimatePresence>
-              {micTapKey > 0 && (
-                <motion.span
-                  key={micTapKey}
-                  initial={{ scale: 0.8, opacity: 0.7 }}
-                  animate={{ scale: 1.9, opacity: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.5, ease: 'easeOut' }}
-                  className="pointer-events-none absolute inset-0 rounded-full border-2 border-civic-saffron"
-                />
-              )}
-            </AnimatePresence>
-
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.07, y: -1 }}
-              whileTap={{ scale: 0.88 }}
-              transition={{ type: 'spring', stiffness: 450, damping: 20 }}
-              onClick={handleVoiceToggle}
-              disabled={voiceProcessing || loading}
-              data-testid="voice-mic-button"
-              aria-label={recorder.isRecording ? t.recordingHint : t.speakPrompt}
-              className={`relative z-10 flex items-center justify-center rounded-full transition-colors duration-200 ${
-                largeHero ? 'h-12 w-12' : 'h-11 w-11'
-              } ${
-                recorder.isRecording
-                  ? 'bg-civic-ruby text-white shadow-lg shadow-red-500/25'
-                  : 'bg-civic-sand text-civic-ink ring-1 ring-civic-border hover:bg-orange-50 hover:text-civic-saffron hover:ring-civic-saffron/50'
-              }`}
-            >
-              {recorder.isRecording ? (
-                <MicOff className="h-5 w-5" />
-              ) : (
-                <Mic className="h-5 w-5" />
-              )}
-            </motion.button>
-          </div>
-
-          <input
-            type="text"
-            value={inputText}
-            onChange={(e) => setInputText(e.target.value)}
-            placeholder={t.placeholder}
-            data-testid="chat-input"
-            className={`w-full bg-transparent text-civic-ink placeholder:text-civic-slate/75 focus:outline-none ${
-              largeHero ? 'py-2 text-base' : 'py-1.5 text-sm sm:text-base'
-            }`}
-          />
-        </div>
-
-        <motion.button
-          type="submit"
-          disabled={loading || voiceProcessing || !inputText.trim()}
-          whileHover={{ scale: 1.02, y: -1 }}
-          whileTap={{ scale: 0.96 }}
-          data-testid="chat-submit"
-          className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-civic-ink px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-civic-saffron disabled:cursor-not-allowed disabled:opacity-45"
-        >
-          <span>{t.send}</span>
-          <Send className="h-4 w-4" />
-        </motion.button>
-      </form>
-    </div>
-  );
-
-  // Focused, Breathable Entry Screen before first turn
-  if (!turnState) {
+  const renderVoiceNoticeBanner = () => {
+    if (!player.voiceNotice) return null;
+    const message =
+      player.voiceNotice.code === 'missing_local_voice'
+        ? player.voiceNotice.language === 'te'
+          ? t.missingTeluguVoiceNotice
+          : t.missingHindiVoiceNotice
+        : t.playbackErrorNotice;
     return (
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35 }}
-          className="space-y-8"
+      <motion.div
+        initial={{ opacity: 0, y: -6 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -6 }}
+        className="mb-3 flex items-start gap-2.5 rounded-xl border border-amber-400/40 bg-amber-500/10 px-3.5 py-2.5 text-xs font-medium text-amber-900 dark:text-amber-200"
+      >
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+        <span className="flex-1 leading-relaxed">{message}</span>
+        <button
+          type="button"
+          aria-label="Dismiss voice notice"
+          onClick={() => player.clearVoiceNotice()}
+          className="rounded p-0.5 hover:bg-amber-500/20"
         >
-          <div className="space-y-4">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-civic-saffron">
-              {t.eyebrowJurisdictions}
-            </p>
-            <h1 className="font-display text-3xl font-bold leading-[1.15] tracking-tight text-civic-ink sm:text-5xl">
-              {t.heroTitle}
-            </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-civic-slate sm:text-lg">
-              {t.heroSubtitle}
-            </p>
+          <X className="h-3.5 w-3.5" />
+        </button>
+      </motion.div>
+    );
+  };
+
+  const renderComposer = (largeHero = false) => {
+    const inner = (
+      <div
+        className={`glass-panel-strong rounded-[calc(1.75rem-2px)] transition-shadow duration-300 ${
+          largeHero ? 'p-3.5 shadow-composer sm:p-5' : 'rounded-2xl p-2.5 shadow-sm'
+        }`}
+      >
+        {renderVoiceNoticeBanner()}
+
+        {(recorder.error || errorMsg) && (
+          <p className="mb-3 rounded-xl border border-rose-500/25 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-civic-ruby">
+            {recorder.error === 'mic_unsupported'
+              ? t.voiceUnsupportedError
+              : recorder.error === 'mic_denied'
+                ? t.voicePermissionError
+                : recorder.error
+                  ? t.voiceEmptyError
+                  : errorMsg}
+          </p>
+        )}
+
+        {!turnState && (voiceProcessing || loading) && !recorder.isRecording && (
+          <div className="shimmer-bar mb-3 flex items-center gap-2.5 rounded-xl border border-civic-border bg-civic-sand/65 px-4 py-2.5 text-xs font-semibold text-civic-ink">
+            <Loader2 className="h-4 w-4 animate-spin text-civic-saffron" />
+            <span>{voiceProcessing ? voiceStageText ?? t.processingSpeech : t.checkingRules}</span>
           </div>
+        )}
 
-          {renderComposer(true)}
+        <AnimatePresence>
+          {recorder.isRecording && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="mb-3 flex items-center justify-between overflow-hidden rounded-xl border border-orange-400/40 bg-gradient-to-r from-orange-500/10 via-amber-400/10 to-emerald-500/10 px-4 py-2.5"
+            >
+              <div className="min-w-0 flex-1 pr-3">
+                <p className="flex items-center gap-2 text-xs font-bold text-civic-saffron">
+                  <span className="h-2 w-2 animate-ping rounded-full bg-civic-ruby" />
+                  {t.recordingHint}
+                </p>
+                {!recorder.liveTranscript ? (
+                  <p className="mt-0.5 text-[11px] text-civic-slate">{t.listeningLanguageNote}</p>
+                ) : (
+                  <p className="mt-0.5 truncate text-sm font-medium text-civic-ink">{recorder.liveTranscript}</p>
+                )}
+              </div>
+              <VoiceWaveform levels={recorder.audioLevels} active={recorder.isRecording} />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-          <p className="text-center text-xs font-medium text-civic-slate">{t.privacyNotice}</p>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void handleSendText();
+          }}
+          className="flex flex-col gap-3 sm:flex-row sm:items-center"
+        >
+          <div className="flex flex-1 items-center gap-3">
+            {/* Grand Magnetic Orb Mic Button */}
+            <div className="relative flex shrink-0 items-center justify-center">
+              {recorder.isRecording && (
+                <>
+                  <span className="mic-ripple-1 pointer-events-none absolute inset-0 rounded-full bg-rose-500/40" />
+                  <span className="mic-ripple-2 pointer-events-none absolute inset-0 rounded-full bg-orange-500/45" />
+                </>
+              )}
+              <AnimatePresence>
+                {micTapKey > 0 && (
+                  <motion.span
+                    key={micTapKey}
+                    initial={{ scale: 0.75, opacity: 0.8 }}
+                    animate={{ scale: 2.1, opacity: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.55, ease: 'easeOut' }}
+                    className="pointer-events-none absolute inset-0 rounded-full border-2 border-civic-saffron"
+                  />
+                )}
+              </AnimatePresence>
 
-          <div className="space-y-3 pt-2">
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-bold uppercase tracking-wider text-civic-slate">
-                {t.starterTitle}
-              </p>
-              <button
+              <motion.button
                 type="button"
-                onClick={() => setAutoSpeak((v) => !v)}
-                className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${
-                  autoSpeak ? 'text-civic-saffron' : 'text-civic-slate hover:text-civic-ink'
+                whileHover={{ scale: 1.09, y: -1 }}
+                whileTap={{ scale: 0.88 }}
+                transition={{ type: 'spring', stiffness: 450, damping: 18 }}
+                onClick={handleVoiceToggle}
+                disabled={voiceProcessing || loading}
+                data-testid="voice-mic-button"
+                aria-label={recorder.isRecording ? t.recordingHint : t.speakPrompt}
+                className={`relative z-10 flex items-center justify-center rounded-full transition-all duration-200 ${
+                  largeHero ? 'h-[52px] w-[52px]' : 'h-11 w-11'
+                } ${
+                  recorder.isRecording
+                    ? 'bg-gradient-to-br from-rose-500 to-orange-500 text-white shadow-lg shadow-rose-500/35'
+                    : 'bg-gradient-to-br from-orange-500/15 via-amber-400/15 to-emerald-500/15 text-civic-saffron ring-1 ring-civic-saffron/35 hover:from-orange-500 hover:to-amber-500 hover:text-white hover:shadow-glow'
                 }`}
               >
-                {autoSpeak ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-                <span>{t.autoSpeakLabel}</span>
-              </button>
+                {recorder.isRecording ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
+              </motion.button>
             </div>
 
-            <div className="divide-y divide-civic-border/80 rounded-2xl border border-civic-border bg-white/85">
-              {t.starters.map((starter, idx) => (
-                <motion.button
-                  key={idx}
-                  type="button"
-                  whileHover={{ x: 4 }}
-                  whileTap={{ scale: 0.995 }}
-                  onClick={() => handleSendText(starter.prompt)}
-                  className="group flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left transition-colors hover:bg-civic-cream/70"
-                >
-                  <div className="min-w-0 flex-1">
-                    <span className="text-sm font-semibold text-civic-ink group-hover:text-civic-saffron">
-                      {starter.label}
-                    </span>
-                    <p className="mt-0.5 truncate text-xs text-civic-slate sm:text-sm">
-                      {starter.prompt}
-                    </p>
-                  </div>
-                  <ArrowRight className="h-4 w-4 shrink-0 text-civic-slate transition-transform duration-200 group-hover:translate-x-1 group-hover:text-civic-saffron" />
-                </motion.button>
-              ))}
-            </div>
+            <input
+              type="text"
+              value={inputText}
+              onFocus={() => setInputFocused(true)}
+              onBlur={() => setInputFocused(false)}
+              onChange={(e) => setInputText(e.target.value)}
+              placeholder={largeHero ? t.placeholder : t.placeholderShort}
+              data-testid="chat-input"
+              className={`w-full bg-transparent font-medium text-civic-ink placeholder:text-civic-slate/70 focus:outline-none ${
+                largeHero ? 'py-2.5 text-base sm:text-lg' : 'py-1.5 text-sm sm:text-base'
+              }`}
+            />
           </div>
-        </motion.div>
+
+          <motion.button
+            type="submit"
+            disabled={loading || voiceProcessing || !inputText.trim()}
+            whileHover={{ scale: 1.03, y: -1 }}
+            whileTap={{ scale: 0.95 }}
+            data-testid="chat-submit"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#0F1B33] via-[#1C3663] to-[#0D5C53] px-5 text-sm font-bold text-white shadow-md transition-all hover:from-orange-600 hover:via-amber-500 hover:to-emerald-600 hover:shadow-glow disabled:cursor-not-allowed disabled:opacity-45 dark:from-orange-500 dark:via-amber-400 dark:to-teal-400 dark:text-[#070C18]"
+          >
+            <span>{t.send}</span>
+            <Send className="h-4 w-4" />
+          </motion.button>
+        </form>
       </div>
+    );
+
+    if (largeHero) {
+      return (
+        <div
+          className={`beam-border shadow-composer transition-transform duration-300 ${
+            inputFocused || recorder.isRecording ? 'beam-border-intense scale-[1.01]' : ''
+          }`}
+        >
+          {inner}
+        </div>
+      );
+    }
+    return inner;
+  };
+
+  if (!turnState) {
+    return (
+      <HeroExperience
+        language={language}
+        schemesCount={schemesCount}
+        autoSpeak={autoSpeak}
+        onToggleAutoSpeak={() => {
+          const next = !autoSpeak;
+          setAutoSpeak(next);
+          if (!next) player.stop();
+        }}
+        onSelectPrompt={(prompt) => void handleSendText(prompt)}
+        composerSlot={renderComposer(true)}
+      />
     );
   }
 
-  // Asymmetric 5 / 7 Consultation & Results Workspace
+  const totalChecked =
+    turnState.summary.eligibleCount +
+    turnState.summary.needsInfoCount +
+    turnState.summary.notEligibleCount +
+    (turnState.summary.blockedCount ?? 0);
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8">
-      <div className="grid items-start gap-8 lg:grid-cols-12">
-        {/* Left Column: Conversation Thread + Inline Verified Details + Composer */}
-        <section className="flex flex-col rounded-2xl border border-civic-border bg-white shadow-card lg:sticky lg:top-24 lg:col-span-5">
-          {/* Header bar */}
-          <div className="flex items-center justify-between border-b border-civic-border/80 px-5 py-3.5">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-civic-emerald" />
-              <h2 className="font-display text-base font-bold text-civic-ink">
+    <div className="mx-auto max-w-7xl px-4 pb-10 pt-6 sm:px-8">
+      <div className="grid items-start gap-7 lg:grid-cols-12">
+        {/* Left Chamber: Frosted Glass Consultation Thread */}
+        <section className="glass-panel-strong flex flex-col overflow-hidden rounded-3xl lg:sticky lg:top-28 lg:col-span-5 lg:max-h-[calc(100vh-8.25rem)]">
+          {/* Header */}
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-civic-border/70 bg-gradient-to-r from-orange-500/[0.06] via-transparent to-teal-500/[0.06] px-5 py-3">
+            <div className="flex items-center gap-2.5">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-civic-emerald opacity-75" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-civic-emerald" />
+              </span>
+              <h2 className="font-display text-sm font-bold text-civic-ink sm:text-base">
                 {t.navAssistant}
               </h2>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               {player.isPlaying && (
                 <motion.button
                   type="button"
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.88 }}
                   animate={{ opacity: 1, scale: 1 }}
                   whileTap={{ scale: 0.94 }}
                   data-testid="stop-voice-btn"
                   onClick={() => player.stop()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-civic-ruby px-2.5 py-1 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-red-800"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-rose-600 to-orange-500 px-2.5 py-1 text-xs font-bold text-white shadow-sm"
                 >
                   <VolumeX className="h-3.5 w-3.5" />
                   <span>{t.stopVoiceGlobal}</span>
@@ -563,9 +615,9 @@ export function AssistantWorkspace({
                   setAutoSpeak(next);
                   if (!next) player.stop();
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
                   autoSpeak
-                    ? 'bg-orange-50 text-civic-saffron'
+                    ? 'bg-civic-saffron/15 text-civic-saffron'
                     : 'text-civic-slate hover:bg-civic-sand hover:text-civic-ink'
                 }`}
               >
@@ -577,7 +629,7 @@ export function AssistantWorkspace({
                 type="button"
                 whileTap={{ scale: 0.94 }}
                 onClick={handleReset}
-                className="inline-flex items-center gap-1 rounded-lg border border-civic-border px-2.5 py-1 text-xs font-semibold text-civic-slate transition-colors hover:border-civic-ink/30 hover:text-civic-ink"
+                className="inline-flex items-center gap-1 rounded-lg border border-civic-border bg-civic-paper/80 px-2.5 py-1 text-xs font-semibold text-civic-slate transition-colors hover:border-civic-saffron/50 hover:text-civic-ink"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>{t.resetSession}</span>
@@ -585,10 +637,10 @@ export function AssistantWorkspace({
             </div>
           </div>
 
-          {/* Extracted Citizen Details Strip */}
+          {/* Verified Profile Details */}
           {profileEntries.length > 0 && (
-            <div className="border-b border-civic-border/70 bg-civic-cream/55 px-5 py-3">
-              <div className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-civic-slate">
+            <div className="civic-scroll max-h-24 shrink-0 overflow-y-auto border-b border-civic-border/60 bg-civic-sand/40 px-4 py-2.5">
+              <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-civic-slate">
                 <UserCheck className="h-3.5 w-3.5 text-civic-saffron" />
                 <span>{t.profileTitle}</span>
               </div>
@@ -599,19 +651,20 @@ export function AssistantWorkspace({
                     <motion.span
                       key={key}
                       layout
-                      initial={{ opacity: 0, scale: 0.92 }}
+                      initial={{ opacity: 0, scale: 0.85 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      className="inline-flex items-center gap-1 rounded-md border border-civic-border bg-white px-2.5 py-1 text-xs"
+                      transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                      className="inline-flex items-center gap-1 rounded-lg border border-civic-border bg-civic-paper/90 px-2.5 py-1 text-xs shadow-sm"
                     >
                       <span className="text-civic-slate">{label}:</span>
-                      <span className="font-semibold text-civic-ink">
+                      <span className="font-bold text-civic-ink">
                         {formatFieldChipValue(key, val as PrimitiveFieldValue)}
                       </span>
                       <button
                         type="button"
                         aria-label={`Remove ${label}`}
                         onClick={() => handleRemoveProfileField(key)}
-                        className="ml-0.5 rounded p-0.5 text-civic-slate transition-colors hover:bg-red-50 hover:text-civic-ruby"
+                        className="ml-0.5 rounded p-0.5 text-civic-slate transition-colors hover:bg-rose-500/15 hover:text-civic-ruby"
                       >
                         <X className="h-3 w-3" />
                       </button>
@@ -622,37 +675,40 @@ export function AssistantWorkspace({
             </div>
           )}
 
-          {/* Messages */}
+          {/* Conversation Messages */}
           <div
+            ref={chatScrollRef}
             aria-live="polite"
             aria-relevant="additions"
-            className="civic-scroll flex-1 space-y-4 overflow-y-auto p-5"
-            style={{ maxHeight: '420px', minHeight: '260px' }}
+            className="civic-scroll min-h-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-5"
+            style={{ minHeight: '160px' }}
           >
             <AnimatePresence initial={false}>
               {turnState.messages.map((msg) => {
                 const isUser = msg.role === 'user';
                 const isMsgPlaying = player.isPlaying && player.activeMessageId === msg.id;
+                const msgTrueLang = detectSpeechLanguageFromText(msg.text, msg.language);
 
                 return (
                   <motion.div
                     key={msg.id}
-                    initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                    initial={{ opacity: 0, y: 14, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    transition={{ type: 'spring', stiffness: 360, damping: 26 }}
                     className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[90%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                      className={`max-w-[92%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${
                         isUser
-                          ? 'rounded-br-sm bg-civic-ink text-white'
-                          : 'rounded-bl-sm border border-civic-border bg-civic-cream/70 text-civic-ink'
+                          ? 'rounded-br-sm bg-gradient-to-br from-[#0F1B33] via-[#1B335E] to-[#0D4D4A] text-white dark:from-orange-500 dark:via-amber-500 dark:to-teal-500 dark:text-[#070C18] dark:font-medium'
+                          : 'rounded-bl-sm border border-civic-border/90 border-l-[3px] border-l-civic-emerald bg-civic-paper/90 text-civic-ink'
                       }`}
                     >
                       <p className="whitespace-pre-line">{msg.text}</p>
                       {!isUser && (
-                        <div className="mt-2.5 flex items-center justify-between gap-3 border-t border-civic-border/60 pt-2">
-                          <span className="text-[11px] font-medium text-civic-slate">
+                        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-civic-border/60 pt-2">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-civic-slate">
+                            <ShieldCheck className="h-3 w-3 text-civic-emerald" />
                             {turnState.nluProvider?.includes('bedrock')
                               ? t.bedrockEngine
                               : t.verifiedEngine}
@@ -661,17 +717,24 @@ export function AssistantWorkspace({
                             type="button"
                             whileTap={{ scale: 0.94 }}
                             onClick={() => handlePlayMessage(msg.id, msg.text, msg.language)}
-                            className="inline-flex items-center gap-1 rounded-md border border-civic-border bg-white px-2.5 py-1 text-xs font-semibold text-civic-ink transition-colors hover:border-civic-saffron hover:text-civic-saffron"
+                            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-bold transition-all ${
+                              isMsgPlaying
+                                ? 'border-rose-500/40 bg-rose-500/10 text-civic-ruby'
+                                : 'border-civic-border bg-civic-sand/60 text-civic-ink hover:border-civic-saffron hover:bg-civic-saffron/10 hover:text-civic-saffron'
+                            }`}
                           >
                             {isMsgPlaying ? (
                               <>
-                                <VolumeX className="h-3 w-3 text-civic-ruby" />
-                                <span className="text-civic-ruby">{t.stopAudio}</span>
+                                <VolumeX className="h-3.5 w-3.5" />
+                                <span>{t.stopAudio}</span>
                               </>
                             ) : (
                               <>
-                                <Volume2 className="h-3 w-3" />
+                                <Volume2 className="h-3.5 w-3.5" />
                                 <span>{t.playAudio}</span>
+                                <span className="rounded bg-civic-paper px-1 py-[1px] text-[10px] font-extrabold text-civic-slate">
+                                  {LANG_LABEL[msgTrueLang]}
+                                </span>
                               </>
                             )}
                           </motion.button>
@@ -685,35 +748,35 @@ export function AssistantWorkspace({
 
             {(loading || voiceProcessing) && (
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="flex items-center gap-2 text-xs font-medium text-civic-slate"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="shimmer-bar inline-flex items-center gap-2.5 rounded-xl border border-civic-border bg-civic-sand/65 px-3.5 py-2 text-xs font-semibold text-civic-ink"
               >
                 <Loader2 className="h-4 w-4 animate-spin text-civic-saffron" />
                 <span>{voiceProcessing ? voiceStageText ?? t.processingSpeech : t.checkingRules}</span>
               </motion.div>
             )}
-            <div ref={chatEndRef} />
           </div>
 
-          {/* Speech / Critical Number Confirmation Banner */}
+          {/* Critical Number / Read-Back Confirmation Card */}
           <AnimatePresence>
             {pendingConfirm && (
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 8 }}
-                className="mx-4 mb-3 rounded-xl border border-orange-200 bg-orange-50/90 p-3.5"
+                initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                className="mx-4 mb-3 rounded-2xl border border-orange-400/50 bg-gradient-to-br from-orange-500/[0.12] via-amber-400/10 to-civic-paper/90 p-4 shadow-glow"
               >
-                <p className="text-[11px] font-bold uppercase tracking-wider text-civic-saffron">
+                <p className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-civic-saffron">
+                  <Sparkles className="h-3.5 w-3.5" />
                   {t.confirmHeading}
                 </p>
-                <p className="mt-1 text-sm font-semibold text-civic-ink">
+                <p className="mt-1.5 text-sm font-bold text-civic-ink">
                   {pendingConfirm.prompt[language]}
                 </p>
 
                 {editingConfirmationField === pendingConfirm.field ? (
-                  <div className="mt-2.5 flex items-center gap-2">
+                  <div className="mt-3 flex items-center gap-2">
                     <input
                       type="text"
                       value={correctionInput}
@@ -726,7 +789,7 @@ export function AssistantWorkspace({
                           const def = fieldMap.get(pendingConfirm.field);
                           const parsedVal =
                             def?.type === 'number' && !Number.isNaN(Number(raw)) ? Number(raw) : raw;
-                          handleSendText(raw, {
+                          void handleSendText(raw, {
                             confirmations: [
                               {
                                 field: pendingConfirm.field,
@@ -738,7 +801,7 @@ export function AssistantWorkspace({
                         }
                       }}
                       placeholder={t.enterExactValue}
-                      className="flex-1 rounded-lg border border-civic-border bg-white px-3 py-1.5 text-sm outline-none focus:border-civic-saffron"
+                      className="flex-1 rounded-xl border border-civic-border bg-civic-paper px-3 py-2 text-sm font-medium text-civic-ink outline-none focus:border-civic-saffron"
                     />
                     <button
                       type="button"
@@ -746,8 +809,9 @@ export function AssistantWorkspace({
                         const raw = correctionInput.trim();
                         if (!raw) return;
                         const def = fieldMap.get(pendingConfirm.field);
-                        const parsedVal = def?.type === 'number' && !Number.isNaN(Number(raw)) ? Number(raw) : raw;
-                        handleSendText(raw, {
+                        const parsedVal =
+                          def?.type === 'number' && !Number.isNaN(Number(raw)) ? Number(raw) : raw;
+                        void handleSendText(raw, {
                           confirmations: [
                             {
                               field: pendingConfirm.field,
@@ -757,34 +821,36 @@ export function AssistantWorkspace({
                           ],
                         });
                       }}
-                      className="rounded-lg bg-civic-ink px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-civic-saffron"
+                      className="rounded-xl bg-civic-ink px-4 py-2 text-xs font-bold text-white hover:bg-civic-saffron"
                     >
                       {t.saveCorrection}
                     </button>
                   </div>
                 ) : (
-                  <div className="mt-2.5 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     <motion.button
                       type="button"
-                      whileTap={{ scale: 0.96 }}
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() =>
-                        handleSendText(t.confirmYes, {
+                        void handleSendText(t.confirmYes, {
                           confirmations: [{ field: pendingConfirm.field, accepted: true }],
                         })
                       }
-                      className="inline-flex items-center gap-1 rounded-lg bg-civic-emerald px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-emerald-800"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 px-4 py-2 text-xs font-bold text-white shadow-glow-emerald"
                     >
                       <Check className="h-3.5 w-3.5" />
                       {t.confirmYes}
                     </motion.button>
                     <motion.button
                       type="button"
-                      whileTap={{ scale: 0.96 }}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.95 }}
                       onClick={() => {
                         setEditingConfirmationField(pendingConfirm.field);
                         setCorrectionInput(String(pendingConfirm.proposedValue));
                       }}
-                      className="inline-flex items-center gap-1 rounded-lg border border-civic-border bg-white px-3.5 py-1.5 text-xs font-semibold text-civic-ink transition-colors hover:border-civic-saffron hover:text-civic-saffron"
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-civic-border bg-civic-paper px-4 py-2 text-xs font-bold text-civic-ink transition-colors hover:border-civic-saffron hover:text-civic-saffron"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
                       {t.confirmEdit}
@@ -795,25 +861,25 @@ export function AssistantWorkspace({
             )}
           </AnimatePresence>
 
-          {/* Quick Follow-Up Options */}
+          {/* Quick Follow-Up Chips */}
           {followUp?.options && followUp.options.length > 0 && !pendingConfirm && (
-            <div className="border-t border-civic-border/60 bg-civic-cream/40 px-4 py-2.5">
-              <div className="flex flex-wrap gap-2">
+            <div className="shrink-0 border-t border-civic-border/60 bg-civic-sand/35 px-4 py-2">
+              <div className="flex flex-wrap gap-1.5">
                 {followUp.options.map((opt) => (
                   <motion.button
                     key={opt.value}
                     type="button"
-                    whileHover={{ y: -1 }}
-                    whileTap={{ scale: 0.95 }}
+                    whileHover={{ y: -1.5, scale: 1.03 }}
+                    whileTap={{ scale: 0.94 }}
                     onClick={() => {
                       const def = fieldMap.get(followUp.field);
                       const typedVal: PrimitiveFieldValue =
                         def?.type === 'boolean' ? opt.value === 'true' : opt.value;
-                      handleSendText(opt.label, {
+                      void handleSendText(opt.label, {
                         profilePatch: { [followUp.field]: typedVal },
                       });
                     }}
-                    className="rounded-lg border border-civic-border bg-white px-3 py-1.5 text-xs font-semibold text-civic-ink shadow-sm transition-colors hover:border-civic-saffron hover:bg-orange-50 hover:text-civic-saffron"
+                    className="rounded-lg border border-civic-border bg-civic-paper/90 px-3 py-1.5 text-xs font-semibold text-civic-ink shadow-sm transition-all hover:border-civic-saffron hover:bg-civic-saffron/10 hover:text-civic-saffron"
                   >
                     {opt.label}
                   </motion.button>
@@ -822,24 +888,29 @@ export function AssistantWorkspace({
             </div>
           )}
 
-          {/* Active Voice Playback Control Bar */}
+          {/* Live Voice Playback Equalizer Strip */}
           <AnimatePresence>
             {player.isPlaying && (
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className="flex items-center justify-between border-t border-red-200 bg-red-50/80 px-4 py-2"
+                className="flex items-center justify-between gap-2 border-t border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-orange-500/10 px-4 py-2"
               >
-                <div className="flex items-center gap-2 text-xs font-semibold text-civic-ruby">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-civic-ruby" />
-                  <span>{t.speakingNow}</span>
+                <div className="flex min-w-0 items-center gap-2 text-xs font-bold text-civic-ink">
+                  <VoiceWaveform levels={[0.45, 0.9, 0.65, 1, 0.55, 0.82]} active tone="emerald" />
+                  <div className="min-w-0">
+                    <p className="truncate">{t.speakingNow}</p>
+                    <p className="truncate text-[10px] font-semibold text-civic-emerald">
+                      {LANG_LABEL[player.activeLanguage]} {player.activeVoiceLabel ? `· ${player.activeVoiceLabel}` : ''}
+                    </p>
+                  </div>
                 </div>
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.94 }}
                   onClick={() => player.stop()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-civic-ruby px-3 py-1 text-xs font-semibold text-white shadow-sm hover:bg-red-800"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-civic-ruby px-3 py-1.5 text-xs font-bold text-white shadow-sm"
                 >
                   <VolumeX className="h-3.5 w-3.5" />
                   <span>{t.stopVoiceGlobal}</span>
@@ -849,34 +920,92 @@ export function AssistantWorkspace({
           </AnimatePresence>
 
           {/* Docked Composer */}
-          <div className="border-t border-civic-border/80 p-3">{renderComposer(false)}</div>
+          <div className="shrink-0 border-t border-civic-border/70 p-3">{renderComposer(false)}</div>
         </section>
 
-        {/* Right Column: Spacious Eligibility Findings with Underline Tabs (held until verification completes) */}
-        <section className="space-y-5 lg:col-span-7">
+        {/* Right Stage: Eligibility Results Command Center */}
+        <section className="relative space-y-5 lg:col-span-7">
+          <ConfettiBurst triggerKey={celebrationKey} />
+
           {pendingConfirm ? (
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="rounded-2xl border border-orange-200 bg-white p-8 shadow-card"
+              initial={{ opacity: 0, y: 14, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              className="glass-panel-strong relative overflow-hidden rounded-3xl border border-orange-400/35 p-8 shadow-glow sm:p-10"
             >
-              <p className="text-xs font-bold uppercase tracking-wider text-civic-saffron">
-                {t.confirmHeading}
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-bold text-civic-ink">
-                {t.waitingVerificationTitle}
-              </h2>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-civic-slate">
-                {t.waitingVerificationDesc}
-              </p>
-              <div className="mt-5 rounded-xl border border-civic-border bg-civic-cream/70 p-4 text-sm font-semibold text-civic-ink">
-                {pendingConfirm.prompt[language]}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-gradient-to-br from-orange-500/20 to-amber-400/15 blur-3xl"
+              />
+              <div className="relative z-10 space-y-4">
+                <div className="inline-flex items-center gap-2 rounded-full bg-civic-saffron/[0.12] px-3.5 py-1 text-xs font-extrabold uppercase tracking-[0.12em] text-civic-saffron">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {t.confirmHeading}
+                </div>
+                <h2 className="font-display text-2xl font-extrabold text-civic-ink sm:text-3xl">
+                  {t.waitingVerificationTitle}
+                </h2>
+                <p className="max-w-xl text-sm leading-relaxed text-civic-slate sm:text-base">
+                  {t.waitingVerificationDesc}
+                </p>
+                <div className="rounded-2xl border border-orange-400/35 bg-civic-paper/85 p-5 text-base font-bold text-civic-ink shadow-sm">
+                  {pendingConfirm.prompt[language]}
+                </div>
               </div>
             </motion.div>
           ) : (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-civic-border">
-                <div className="flex flex-wrap items-center gap-6">
+              {/* Animated Eligibility Snapshot Banner */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="glass-panel relative overflow-hidden rounded-3xl p-5 sm:p-6"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <h2 className="font-display text-xl font-extrabold text-civic-ink sm:text-2xl">
+                      {t.summaryTitle}
+                    </h2>
+                    <p className="text-xs text-civic-slate sm:text-sm">
+                      {t.resultsReadySubtitle}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="no-print inline-flex items-center gap-1.5 rounded-xl border border-civic-border bg-civic-paper/85 px-3.5 py-2 text-xs font-bold text-civic-ink shadow-sm transition-all hover:border-civic-saffron hover:text-civic-saffron"
+                  >
+                    <Printer className="h-3.5 w-3.5" />
+                    <span>{t.printReportLabel}</span>
+                  </button>
+                </div>
+
+                {/* Mini Progress Distribution Bar */}
+                {totalChecked > 0 && (
+                  <div className="mt-4 flex h-2.5 w-full overflow-hidden rounded-full bg-civic-sand">
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${(turnState.summary.eligibleCount / totalChecked) * 100}%` }}
+                      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full bg-gradient-to-r from-emerald-500 to-teal-400"
+                    />
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${(turnState.summary.needsInfoCount / totalChecked) * 100}%` }}
+                      transition={{ duration: 0.7, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full bg-gradient-to-r from-amber-400 to-orange-400"
+                    />
+                    <motion.div
+                      initial={{ width: 0 }}
+                      animate={{ width: `${(turnState.summary.notEligibleCount / totalChecked) * 100}%` }}
+                      transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                      className="h-full bg-gradient-to-r from-rose-400 to-red-500"
+                    />
+                  </div>
+                )}
+
+                {/* Segmented Pill Result Tabs */}
+                <div className="mt-5 flex flex-wrap gap-2">
                   {(
                     [
                       {
@@ -884,18 +1013,21 @@ export function AssistantWorkspace({
                         label: t.tabEligible,
                         count: turnState.summary.eligibleCount,
                         dotColor: 'bg-civic-emerald',
+                        activeBg: 'from-emerald-600 to-teal-500',
                       },
                       {
                         status: 'needs_more_info' as const,
                         label: t.tabNeedsInfo,
                         count: turnState.summary.needsInfoCount,
                         dotColor: 'bg-amber-500',
+                        activeBg: 'from-amber-500 to-orange-500',
                       },
                       {
                         status: 'not_eligible' as const,
                         label: t.tabNotEligible,
                         count: turnState.summary.notEligibleCount,
                         dotColor: 'bg-civic-ruby',
+                        activeBg: 'from-rose-600 to-red-500',
                       },
                       ...((turnState.summary.blockedCount ?? 0) > 0
                         ? [
@@ -904,6 +1036,7 @@ export function AssistantWorkspace({
                               label: t.tabBlocked,
                               count: turnState.summary.blockedCount,
                               dotColor: 'bg-slate-500',
+                              activeBg: 'from-slate-600 to-slate-500',
                             },
                           ]
                         : []),
@@ -916,44 +1049,38 @@ export function AssistantWorkspace({
                         type="button"
                         data-testid={`result-tab-${tab.status}`}
                         onClick={() => setActiveResultTab(tab.status)}
-                        className={`relative flex items-center gap-2 pb-3.5 text-sm font-semibold transition-colors ${
-                          isActive ? 'text-civic-ink' : 'text-civic-slate hover:text-civic-ink'
+                        className={`relative inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-bold transition-all sm:text-sm ${
+                          isActive
+                            ? 'border-transparent text-white shadow-md'
+                            : 'border-civic-border bg-civic-paper/75 text-civic-slate hover:border-civic-ink/25 hover:text-civic-ink'
                         }`}
                       >
-                        <span className={`h-2 w-2 rounded-full ${tab.dotColor}`} />
-                        <span>{tab.label}</span>
-                        <span
-                          className={`rounded-md px-2 py-0.5 text-xs font-bold ${
-                            isActive ? 'bg-civic-ink text-white' : 'bg-civic-sand text-civic-slate'
-                          }`}
-                        >
-                          {tab.count}
-                        </span>
                         {isActive && (
                           <motion.span
-                            layoutId="resultTabUnderline"
-                            transition={{ type: 'spring', stiffness: 440, damping: 32 }}
-                            className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-civic-ink"
+                            layoutId="resultTabPill"
+                            transition={{ type: 'spring', stiffness: 460, damping: 32 }}
+                            className={`absolute inset-0 rounded-xl bg-gradient-to-r ${tab.activeBg}`}
                           />
                         )}
+                        <span className={`relative z-10 h-2 w-2 rounded-full ${isActive ? 'bg-white' : tab.dotColor}`} />
+                        <span className="relative z-10">{tab.label}</span>
+                        <span
+                          className={`relative z-10 rounded-md px-2 py-0.5 text-xs font-extrabold ${
+                            isActive ? 'bg-white/25 text-white' : 'bg-civic-sand text-civic-ink'
+                          }`}
+                        >
+                          <CountUp value={tab.count} duration={0.45} />
+                        </span>
                       </button>
                     );
                   })}
                 </div>
+              </motion.div>
 
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="no-print mb-2 inline-flex items-center gap-1.5 rounded-lg border border-civic-border bg-white px-3 py-1.5 text-xs font-semibold text-civic-ink transition-colors hover:border-civic-saffron hover:text-civic-saffron"
-                >
-                  <Printer className="h-3.5 w-3.5" />
-                  <span>{t.printReportLabel}</span>
-                </button>
-              </div>
-
+              {/* Result Cards */}
               <div className="space-y-4">
                 {filteredEvaluations.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-civic-border bg-white/70 p-10 text-center text-sm text-civic-slate">
+                  <div className="glass-panel rounded-3xl border-dashed p-12 text-center text-sm font-medium text-civic-slate">
                     {activeResultTab === 'eligible'
                       ? t.emptyEligible
                       : activeResultTab === 'needs_more_info'
@@ -963,15 +1090,19 @@ export function AssistantWorkspace({
                           : t.emptyNotEligible}
                   </div>
                 ) : (
-                  filteredEvaluations.map((ev, idx) => (
-                    <SchemeResultCard
-                      key={ev.schemeId}
-                      evaluation={ev}
-                      language={language}
-                      fieldMap={fieldMap}
-                      index={idx}
-                    />
-                  ))
+                  <AnimatePresence mode="popLayout">
+                    {filteredEvaluations.map((ev, idx) => (
+                      <SchemeResultCard
+                        key={ev.schemeId}
+                        evaluation={ev}
+                        language={language}
+                        fieldMap={fieldMap}
+                        index={idx}
+                        isSpeaking={player.isPlaying && player.activeMessageId === `scheme-${ev.schemeId}`}
+                        onReadAloud={() => handleReadScheme(ev)}
+                      />
+                    ))}
+                  </AnimatePresence>
                 )}
               </div>
             </>

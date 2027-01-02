@@ -121,6 +121,8 @@ export async function synthesizeVoice(text: string, language: SupportedLanguage)
     audioUrl?: string;
     mimeType: string;
     provider: string;
+    resolvedLanguage?: SupportedLanguage;
+    voiceName?: string;
     fallbackToBrowserSpeech: boolean;
   }>(res);
 }

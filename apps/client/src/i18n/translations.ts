@@ -10,6 +10,7 @@ export interface UiStrings {
   heroTitle: string;
   heroSubtitle: string;
   placeholder: string;
+  placeholderShort: string;
   send: string;
   speakPrompt: string;
   recordingHint: string;
@@ -54,6 +55,23 @@ export interface UiStrings {
   printReportLabel: string;
   privacyNotice: string;
   allVerificationStatuses: string;
+  voiceLangBadge: string;
+  missingTeluguVoiceNotice: string;
+  missingHindiVoiceNotice: string;
+  playbackErrorNotice: string;
+  heroBadgeCount: string;
+  heroHeadlinePrefix: string;
+  heroHeadlineAccent: string;
+  heroHeadlineSuffix: string;
+  journeySteps: Array<{ step: string; title: string; desc: string }>;
+  statsLabels: { schemes: string; languages: string; accuracy: string; login: string };
+  browseCategoryTitle: string;
+  categoryPrompts: Record<string, string>;
+  matchLabel: string;
+  listenSchemeLabel: string;
+  toggleThemeLabel: string;
+  summaryTitle: string;
+  resultsReadySubtitle: string;
   docsTitle: string;
   stepsTitle: string;
   officeTitle: string;
@@ -100,7 +118,8 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     heroTitle: 'Find government schemes you qualify for, in your own language.',
     heroSubtitle:
       'Speak or type naturally in English, Telugu, or Hindi. Decisions are verified strictly against official Central, Andhra Pradesh, and Telangana rules.',
-    placeholder: 'Describe your situation (e.g., age, state, land, income, occupation)...',
+    placeholder: 'Age, state, land, income, or occupation...',
+    placeholderShort: 'Ask or add details...',
     send: 'Check Eligibility',
     speakPrompt: 'Speak Now',
     recordingHint: 'Listening... Tap microphone to finish',
@@ -146,6 +165,40 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     printReportLabel: 'Print Report',
     privacyNotice: 'No login or Aadhaar upload required. AI extracts spoken/typed details only; verified official rules decide eligibility.',
     allVerificationStatuses: 'All Rule Statuses',
+    voiceLangBadge: 'Voice EN',
+    missingTeluguVoiceNotice: 'No Telugu voice is installed on this browser/device and cloud neural TTS is currently offline. Connect to the internet for crisp Shruti Telugu voice or install the Telugu OS speech pack.',
+    missingHindiVoiceNotice: 'No Hindi voice is installed on this browser/device and cloud neural TTS is currently offline. Connect to the internet for Swara Hindi voice or install the Hindi OS speech pack.',
+    playbackErrorNotice: 'Audio playback was interrupted. Please tap Listen to try again.',
+    heroBadgeCount: 'Verified Official Rules',
+    heroHeadlinePrefix: 'Discover welfare schemes you',
+    heroHeadlineAccent: 'truly qualify for,',
+    heroHeadlineSuffix: 'in your own voice.',
+    journeySteps: [
+      { step: '01', title: 'Speak or type naturally', desc: 'Use English, Telugu, or Hindi in your own words.' },
+      { step: '02', title: 'Confirm key numbers', desc: 'Read-back verification catches any speech slip.' },
+      { step: '03', title: 'Verified guidance + voice', desc: 'Documents, steps, office details, and spoken summary.' },
+    ],
+    statsLabels: {
+      schemes: 'Verified Schemes',
+      languages: 'Indian Languages',
+      accuracy: 'Rule-Verified Logic',
+      login: 'Login / Aadhaar Needed',
+    },
+    browseCategoryTitle: 'Jump in by benefit category',
+    categoryPrompts: {
+      pension: 'I am 65 years old, living alone with no pension. Which pension schemes can I get?',
+      farmer: 'I am a farmer in Andhra Pradesh with 2 acres of land and no income tax.',
+      health: 'I am 72 years old and not covered by CGHS or ECHS. Which health schemes fit me?',
+      education: 'I am a BC engineering student in convener quota with annual family income Rs 1.8 lakh.',
+      housing: 'I do not own a pucca house and have a White Ration Card. Which housing schemes apply?',
+      livelihood: 'I am a traditional artisan looking for government livelihood support.',
+      clean_energy: 'I have a White Ration Card and want to check LPG cylinder and electricity schemes.',
+    },
+    matchLabel: 'Rule match',
+    listenSchemeLabel: 'Read aloud',
+    toggleThemeLabel: 'Toggle theme',
+    summaryTitle: 'Your Eligibility Snapshot',
+    resultsReadySubtitle: 'Every verdict below is evaluated deterministically against verified official rules.',
     docsTitle: 'Documents to Carry',
     stepsTitle: 'Steps to Apply',
     officeTitle: 'Office & Portal to Visit',
@@ -216,7 +269,8 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     heroTitle: 'మీకు అర్హత ఉన్న ప్రభుత్వ పథకాలను మీ స్వంత భాషలో తెలుసుకోండి.',
     heroSubtitle:
       'తెలుగు, ఇంగ్లీష్ లేదా హిందీలో మాట్లాడండి లేదా టైప్ చేయండి. అర్హత నిర్ణయాలు అధికారిక కేంద్ర, ఆంధ్రప్రదేశ్ మరియు తెలంగాణ నియమాల ప్రకారమే జరుగుతాయి.',
-    placeholder: 'మీ వయస్సు, రాష్ట్రం, భూమి, ఆదాయం లేదా వృత్తిని ఇక్కడ తెలపండి...',
+    placeholder: 'వయస్సు, రాష్ట్రం, భూమి, ఆదాయం లేదా వృత్తి...',
+    placeholderShort: 'వివరాలు తెలపండి...',
     send: 'అర్హత తనిఖీ చేయండి',
     speakPrompt: 'మాట్లాడండి',
     recordingHint: 'వింటున్నాను... ఆపడానికి మైక్ నొక్కండి',
@@ -262,6 +316,40 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     printReportLabel: 'నివేదిక ప్రింట్',
     privacyNotice: 'లాగిన్ లేదా ఆధార్ అప్‌లోడ్ అవసరం లేదు. AI కేవలం మీ వివరాలను మాత్రమే గుర్తిస్తుంది; అధికారిక నియమాలే అర్హతను నిర్ణయిస్తాయి.',
     allVerificationStatuses: 'అన్ని నియమ స్థితులు',
+    voiceLangBadge: 'వాయిస్ TE',
+    missingTeluguVoiceNotice: 'ఈ పరికరంలో తెలుగు వాయిస్ అందుబాటులో లేదు మరియు క్లౌడ్ న్యూరల్ వాయిస్ ప్రస్తుతం ఆఫ్‌లైన్‌లో ఉంది. స్పష్టమైన తెలుగు స్వరం (Shruti) కోసం ఇంటర్నెట్ కనెక్ట్ చేయండి లేదా తెలుగు వాయిస్ ప్యాక్ ఇన్‌స్టాల్ చేయండి.',
+    missingHindiVoiceNotice: 'ఈ పరికరంలో హిందీ వాయిస్ అందుబాటులో లేదు మరియు క్లౌడ్ న్యూరల్ వాయిస్ ప్రస్తుతం ఆఫ్‌లైన్‌లో ఉంది.',
+    playbackErrorNotice: 'ఆడియో ప్లే చేయడంలో అంతరాయం కలిగింది. దయచేసి మళ్ళీ వినండి బటన్ నొక్కండి.',
+    heroBadgeCount: 'ధృవీకరించబడిన నియమాలు',
+    heroHeadlinePrefix: 'మీకు అర్హత ఉన్న సంక్షేమ పథకాలను',
+    heroHeadlineAccent: 'మీ స్వంత భాషలో,',
+    heroHeadlineSuffix: 'మీ గొంతుతో తెలుసుకోండి.',
+    journeySteps: [
+      { step: '01', title: 'మాట్లాడండి లేదా టైప్ చేయండి', desc: 'తెలుగు, ఇంగ్లీష్ లేదా హిందీలో సహజంగా చెప్పండి.' },
+      { step: '02', title: 'కీలక విలువలను నిర్ధారించండి', desc: 'భూమి, ఆదాయం వంటి వివరాలను సరిచూసుకోండి.' },
+      { step: '03', title: 'పూర్తి మార్గదర్శనం + వాయిస్', desc: 'పత్రాలు, దరఖాస్తు దశలు, కార్యాలయం మరియు తెలుగు వాయిస్.' },
+    ],
+    statsLabels: {
+      schemes: 'ధృవీకరించిన పథకాలు',
+      languages: 'భారతీయ భాషలు',
+      accuracy: 'అధికారిక నియమాల తనిఖీ',
+      login: 'లాగిన్ / ఆధార్ అవసరం',
+    },
+    browseCategoryTitle: 'విభాగాన్ని ఎంచుకొని ప్రారంభించండి',
+    categoryPrompts: {
+      pension: 'నా వయస్సు 65 సంవత్సరాలు, నేను ఆంధ్రప్రదేశ్‌లో ఒంటరిగా ఉంటున్నాను, నాకు పింఛను లేదు.',
+      farmer: 'నేను ఆంధ్రప్రదేశ్ రైతును, నాకు 2 ఎకరాల భూమి ఉంది, ఆదాయపు పన్ను కట్టను.',
+      health: 'నా వయస్సు 72 సంవత్సరాలు, CGHS లేదు. నాకు ఏ ఆరోగ్య పథకం వర్తిస్తుంది?',
+      education: 'నేను ఆంధ్రప్రదేశ్ లో బీసీ వర్గానికి చెందిన బీటెక్ విద్యార్థిని, కన్వీనర్ కోటా, వార్షిక ఆదాయం రూ. 1.8 లక్షలు.',
+      housing: 'నాకు పక్కా ఇల్లు లేదు మరియు తెల్ల రేషన్ కార్డు ఉంది. ఏ గృహ పథకాలు లభిస్తాయి?',
+      livelihood: 'నేను సంప్రదాయ చేతివృత్తిదారును, జీవనోపాధి పథకాలు చెప్పండి.',
+      clean_energy: 'నాకు తెల్ల రేషన్ కార్డు ఉంది, గ్యాస్ సిలిండర్ మరియు కరెంట్ పథకాలు చెక్ చేయండి.',
+    },
+    matchLabel: 'నియమ సరిపోలిక',
+    listenSchemeLabel: 'వినండి',
+    toggleThemeLabel: 'థీమ్ మార్చండి',
+    summaryTitle: 'మీ అర్హత సారాంశం',
+    resultsReadySubtitle: 'ప్రతి నిర్ణయం ధృవీకరించబడిన అధికారిక నియమాల ప్రకారమే లెక్కించబడింది.',
     docsTitle: 'తీసుకెళ్ళవలసిన పత్రాలు',
     stepsTitle: 'దరఖాస్తు విధానం',
     officeTitle: 'సంప్రదించాల్సిన కార్యాలయం & పోర్టల్',
@@ -332,7 +420,8 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     heroTitle: 'अपनी भाषा में जानें कि आप किन सरकारी योजनाओं के पात्र हैं।',
     heroSubtitle:
       'अंग्रेजी, तेलुगु या हिंदी में बोलें या लिखें। पात्रता का निर्णय पूरी तरह से सत्यापित आधिकारिक नियमों पर आधारित है।',
-    placeholder: 'अपनी आयु, राज्य, भूमि, आय या व्यवसाय के बारे में लिखें...',
+    placeholder: 'आयु, राज्य, भूमि, आय या व्यवसाय लिखें...',
+    placeholderShort: 'विवरण लिखें...',
     send: 'पात्रता जांचें',
     speakPrompt: 'बोलें',
     recordingHint: 'सुन रहा हूँ... समाप्त करने के लिए माइक दबाएं',
@@ -378,6 +467,40 @@ export const UI_STRINGS: Record<SupportedLanguage, UiStrings> = {
     printReportLabel: 'रिपोर्ट प्रिंट करें',
     privacyNotice: 'लॉगिन या आधार अपलोड की आवश्यकता नहीं है। AI केवल विवरण समझता है; पात्रता का निर्णय सत्यापित आधिकारिक नियमों से होता है।',
     allVerificationStatuses: 'सभी नियम स्थितियां',
+    voiceLangBadge: 'वॉयस HI',
+    missingTeluguVoiceNotice: 'इस डिवाइस पर तेलुगु आवाज़ उपलब्ध नहीं है और क्लाउड न्यूरल TTS ऑफ़लाइन है।',
+    missingHindiVoiceNotice: 'इस ब्राउज़र/डिवाइस पर हिंदी आवाज़ इंस्टॉल नहीं है और क्लाउड न्यूरल TTS ऑफ़लाइन है। स्पष्ट हिंदी आवाज़ (Swara) के लिए इंटरनेट से जुड़ें या हिंदी स्पीच पैक इंस्टॉल करें।',
+    playbackErrorNotice: 'ऑडियो चलाने में समस्या हुई। कृपया पुनः सुनें दबाएं।',
+    heroBadgeCount: 'सत्यापित आधिकारिक नियम',
+    heroHeadlinePrefix: 'अपनी भाषा में जानें कि आप',
+    heroHeadlineAccent: 'किन योजनाओं के पात्र हैं,',
+    heroHeadlineSuffix: 'सीधे अपनी आवाज़ से।',
+    journeySteps: [
+      { step: '01', title: 'बोलें या लिखें', desc: 'अंग्रेजी, तेलुगु या हिंदी में सरल रूप से बताएं।' },
+      { step: '02', title: 'मुख्य विवरण की पुष्टि', desc: 'भूमि, आय और आयु को एक बार सत्यापित करें।' },
+      { step: '03', title: 'सटीक मार्गदर्शन + आवाज़', desc: 'दस्तावेज, चरण, कार्यालय और आवाज में उत्तर।' },
+    ],
+    statsLabels: {
+      schemes: 'सत्यापित योजनाएं',
+      languages: 'भारतीय भाषाएं',
+      accuracy: 'नियम-आधारित निर्णय',
+      login: 'लॉगिन / आधार आवश्यक',
+    },
+    browseCategoryTitle: 'श्रेणी चुनकर तुरंत जांचें',
+    categoryPrompts: {
+      pension: 'मेरी उम्र 65 साल है, मैं अकेले रहता हूँ और मुझे कोई पेंशन नहीं मिलती।',
+      farmer: 'मैं आंध्र प्रदेश का किसान हूँ और मेरे पास 2 एकड़ जमीन है।',
+      health: 'मेरी उम्र 72 वर्ष है और मेरे पास CGHS नहीं है। कौन सी स्वास्थ्य योजना मिलेगी?',
+      education: 'मैं आंध्र प्रदेश में OBC इंजीनियरिंग छात्र हूँ और वार्षिक आय 1.8 लाख रुपये है।',
+      housing: 'मेरे पास पक्का मकान नहीं है और सफेद राशन कार्ड है। आवास योजनाएं बताएं।',
+      livelihood: 'मैं पारंपरिक कारीगर हूँ, आजीविका सहायता योजनाओं की जानकारी दें।',
+      clean_energy: 'मेरे पास सफेद राशन कार्ड है, गैस सिलेंडर और बिजली योजना जांचें।',
+    },
+    matchLabel: 'नियम मिलान',
+    listenSchemeLabel: 'सुनें',
+    toggleThemeLabel: 'थीम बदलें',
+    summaryTitle: 'आपका पात्रता सारांश',
+    resultsReadySubtitle: 'हर परिणाम सत्यापित आधिकारिक नियमों से निश्चित रूप से जांचा गया है।',
     docsTitle: 'आवश्यक दस्तावेज',
     stepsTitle: 'आवेदन करने के चरण',
     officeTitle: 'संपर्क कार्यालय एवं पोर्टल',
